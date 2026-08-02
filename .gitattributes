@@ -1,0 +1,7 @@
+# LF everywhere: repo blobs are already LF. Force LF working copies too, so
+# Windows git (system core.autocrlf=true) and WSL/Linux git agree on a clean
+# status instead of showing dozens of phantom EOL-only diffs.
+* text=auto eol=lf
+
+# cmd.exe batch files need CRLF to execute reliably.
+*.bat text eol=crlf

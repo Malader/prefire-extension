@@ -1,0 +1,1390 @@
+:host {
+  all: initial;
+  contain: layout style;
+}
+
+.shell {
+  --bg-deep: #0a0a0a;
+  --bg: #131313;
+  --surface: #1c1c1c;
+  --surface-2: #252525;
+  --surface-3: #2f2f2f;
+  --line: rgba(255, 255, 255, 0.06);
+  --line-strong: rgba(255, 255, 255, 0.12);
+  --ink: #ffffff;
+  --ink-2: #ebebeb;
+  --muted: #a3a3a3;
+  --muted-2: #7d7d7d;
+  --orange: #ff5500;
+  --orange-strong: #ff6a1f;
+  --orange-dim: rgba(255, 85, 0, 0.14);
+  --orange-edge: rgba(255, 85, 0, 0.4);
+  --focus: #ffa161;
+  --red: #e63946;
+  --red-dim: rgba(230, 57, 70, 0.14);
+  --success: #00d563;
+  --warn: #ffb800;
+  --info: #4aa3ff;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  width: 380px;
+  max-height: calc(100vh - 28px);
+  display: flex;
+  flex-direction: column;
+  z-index: 2147483647;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  /* Layered shadow: a close contact layer, a mid layer and a far diffuse one,
+     which gives natural depth over any FACEIT background. */
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 8px 24px rgba(0, 0, 0, 0.4),
+    0 24px 60px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  /* Dock move: transform only (compositor); JS computes the offset. */
+  transition: transform 420ms cubic-bezier(0.26, 0.9, 0.32, 1);
+}
+.shell.dock-left {
+  transform: translateX(var(--dock-shift, 0px));
+}
+.shell.no-anim {
+  transition: none !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shell {
+    animation: shell-in 240ms ease-out backwards;
+  }
+}
+@keyframes shell-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.shell * {
+  box-sizing: border-box;
+}
+
+/* ──────── HEADER ──────── */
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.brand > svg {
+  display: block;
+  flex: 0 0 auto;
+}
+.brand-suffix {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.brand-suffix:empty {
+  display: none;
+}
+.head-spacer {
+  flex: 1;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px 3px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.status-pill .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--muted-2);
+}
+.status-pill.ok {
+  color: var(--success);
+  background: rgba(0, 213, 99, 0.1);
+}
+.status-pill.ok .dot {
+  background: var(--success);
+}
+.status-pill.warn {
+  color: var(--warn);
+  background: rgba(255, 184, 0, 0.1);
+}
+.status-pill.warn .dot {
+  background: var(--warn);
+}
+.status-pill.err {
+  color: var(--red);
+  background: var(--red-dim);
+}
+.status-pill.err .dot {
+  background: var(--red);
+}
+/* The live status indicator breathes gently. */
+@media (prefers-reduced-motion: no-preference) {
+  .status-pill.ok .dot {
+    animation: dot-pulse 2.2s ease-in-out infinite;
+  }
+}
+@keyframes dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.icon-btn {
+  all: unset;
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 120ms linear, color 120ms linear,
+    transform 120ms ease;
+}
+/* The button is 28px visually, but a pseudo-element widens its hit area to
+   36x40, closer to the 40px minimum without overlapping its neighbours (the
+   spacing between header buttons is 28+8 = 36px). */
+.icon-btn::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36px;
+  height: 40px;
+  transform: translate(-50%, -50%);
+}
+.icon-btn:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.icon-btn:active {
+  transform: scale(0.96);
+}
+.icon-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.icon-btn.dock-btn svg {
+  transition: transform 300ms cubic-bezier(0.26, 0.9, 0.32, 1);
+}
+.icon-btn.dock-btn.flipped svg {
+  transform: scaleX(-1);
+}
+.icon-btn svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+/* ──────── BODY ──────── */
+.body {
+  position: relative; /* anchor for .soon-tip */
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-3) transparent;
+}
+.body::-webkit-scrollbar {
+  width: 6px;
+}
+.body::-webkit-scrollbar-thumb {
+  background: var(--surface-3);
+  border-radius: 999px;
+}
+
+/* ──────── IDENTITY CARD ──────── */
+.id-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 2px;
+}
+.id-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  position: relative;
+  text-transform: uppercase;
+  background-size: cover;
+  background-position: center;
+}
+.id-avatar .lvl-badge {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  background: var(--orange);
+  color: #000;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 5px;
+  border-radius: 4px;
+  border: 2px solid var(--bg);
+}
+.id-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+.id-name {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink);
+}
+.id-name .verified {
+  color: var(--orange);
+  font-size: 13px;
+}
+.id-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.id-sub .elo {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ──────── MAP TABS (underline style) ──────── */
+.map-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  margin: 0 -12px;
+  padding: 0 12px;
+  flex-shrink: 0;
+  min-height: 34px;
+  align-items: stretch;
+}
+.map-tabs::-webkit-scrollbar {
+  display: none;
+}
+.map-tab {
+  position: relative;
+  display: inline-block;
+  border: none;
+  background: transparent;
+  flex-shrink: 0;
+  padding: 8px 14px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  font-family: var(--sans);
+  cursor: pointer;
+  transition: color 140ms linear;
+  margin-bottom: -1px;
+  text-transform: capitalize;
+  line-height: 1.2;
+}
+/* The active tab underline uses transform: cheap and smooth. */
+.map-tab::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 180ms cubic-bezier(0.22, 0.8, 0.35, 1);
+}
+.map-tab:hover {
+  color: var(--ink-2);
+}
+.map-tab:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+.map-tab.active {
+  color: var(--orange);
+  font-weight: 600;
+}
+.map-tab.active::after {
+  transform: scaleX(1);
+}
+.map-tab.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+/* Maps outside the beta: muted, no hover response, with a tooltip explaining
+   why. */
+.map-tab.soon {
+  cursor: default;
+}
+.map-tab.soon:hover {
+  color: var(--muted);
+}
+
+/* The floating "coming later" tooltip (the node is created by soon-tip.ts). */
+.soon-tip {
+  position: absolute;
+  transform: translateX(-50%) translateY(-2px);
+  background: #282828;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-2);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  padding: 5px 9px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms linear, transform 140ms ease;
+  z-index: 20;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+.soon-tip.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ──────── CONTROLS ──────── */
+/* A fixed-width label plus a segment filling the remaining width: the buttons
+   share it evenly, with no empty gap between label and buttons. */
+.ctrl-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ctrl-label {
+  flex: 0 0 44px;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  gap: 0;
+}
+.ctrl-row .seg {
+  flex: 1;
+  display: flex;
+}
+.ctrl-row .seg button {
+  flex: 1;
+  text-align: center;
+}
+.seg button {
+  all: unset;
+  padding: 5px 11px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 5px;
+  transition: background-color 140ms linear, color 140ms linear,
+    transform 120ms ease;
+  cursor: pointer;
+  font-family: var(--sans);
+}
+.seg button:hover {
+  color: var(--ink-2);
+}
+.seg button:active {
+  transform: scale(0.96);
+}
+.seg button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -1px;
+}
+.seg button.on {
+  background: var(--orange);
+  color: #000;
+  font-weight: 600;
+}
+.seg.side-ct button.on {
+  background: var(--info);
+  color: #000;
+}
+.seg.side-t button.on {
+  background: var(--orange);
+  color: #000;
+}
+/* CT and T on one canvas: the active option carries both side colours. */
+.seg.side-both button.on {
+  background: linear-gradient(100deg, var(--info) 0%, var(--orange) 100%);
+  color: #000;
+}
+
+/* Sliding thumb for the segmented control: the active option is not recoloured;
+   a coloured pill slides underneath it instead. --n is the number of options and
+   --idx the index of the active one, both set by JS. */
+.seg.has-thumb {
+  position: relative;
+}
+.seg.has-thumb .seg-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / var(--n, 2));
+  border-radius: 5px;
+  background: var(--orange);
+  transform: translateX(calc(var(--idx, 0) * 100%));
+  transition:
+    transform 220ms cubic-bezier(0.22, 0.8, 0.35, 1),
+    background-color 160ms linear;
+  pointer-events: none;
+}
+.seg.has-thumb.side-ct .seg-thumb {
+  background: var(--info);
+}
+.seg.has-thumb.side-t .seg-thumb {
+  background: var(--orange);
+}
+.seg.has-thumb button {
+  position: relative;
+  z-index: 1;
+}
+.seg.has-thumb button.on {
+  background: transparent;
+  color: #000;
+}
+
+/* Sticky phase/side panel: sticks to the top of the scroll so phase and side
+   can be changed without losing sight of the heatmaps below. */
+.ctrl-block {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 -12px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border-bottom: 1px solid transparent;
+  transition: box-shadow 180ms ease, border-color 180ms ease;
+}
+.ctrl-block.stuck {
+  border-bottom-color: var(--line);
+  box-shadow: 0 10px 18px -10px rgba(0, 0, 0, 0.7);
+}
+
+/* ──────── STAT ROW ──────── */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-right: 1px solid var(--line);
+}
+.stat:last-child {
+  border-right: none;
+}
+.stat-val {
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.stat-val .stat-sub {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.stat-val.orange {
+  color: var(--orange);
+}
+.stat-val.warn {
+  color: var(--warn);
+}
+.stat-val.success {
+  color: var(--success);
+}
+.stat-label {
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* ──────── HEATMAP CARD ──────── */
+.heatmap-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.heatmap-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.heatmap-head h4 {
+  font-size: 12.5px;
+  font-weight: 600;
+  margin: 0;
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+}
+.heatmap-head .right {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+}
+.heatmap-canvas-wrap {
+  aspect-ratio: 1 / 1;
+  background: #050505;
+  padding: 6px;
+  position: relative;
+}
+.heatmap-canvas-wrap canvas,
+.team-heat-img canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* Concentric: the 10px map radius minus the wrapper's 6px padding = 4px. */
+  border-radius: 4px;
+}
+/* Heatmaps fade in after the first paint (the class is set by JS). */
+.heatmap-canvas-wrap canvas,
+.team-heat-img canvas {
+  opacity: 0;
+  transition: opacity 380ms ease;
+}
+.heatmap-canvas-wrap canvas.painted,
+.team-heat-img canvas.painted {
+  opacity: 1;
+}
+
+/* Cross-fade: a snapshot of the previous heatmap over the new one, created by
+   paintHeatmap and living for under a second. */
+.heat-ghost {
+  display: block;
+  position: absolute;
+  inset: 6px;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  border-radius: 4px;
+  opacity: 1;
+  transition: opacity 280ms ease;
+  pointer-events: none;
+}
+.team-heat-img .heat-ghost {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+}
+.heat-ghost.fade {
+  opacity: 0;
+}
+
+/* Placeholder inside the heatmap card: no data, or the profile is loading. */
+.heat-empty {
+  position: absolute;
+  inset: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted-2);
+  background: #050505;
+  border-radius: 4px;
+}
+.heat-empty.hidden {
+  display: none;
+}
+
+/* The nickname in the heatmap heading is not lowercased. */
+.heatmap-head h4 .hm-nick {
+  text-transform: none;
+}
+
+/* ──────── INSIGHT CARD ──────── */
+.insight-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.insight-card h4 {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.insight-card h4 .right {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.zone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.zone {
+  display: grid;
+  grid-template-columns: 1fr 60px 36px;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 2px;
+}
+.zone-name {
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.zone-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.zone-bar-fill {
+  height: 100%;
+  background: var(--orange);
+}
+.zone-bar-fill.ct {
+  background: var(--info);
+}
+.zone-bar-fill.t {
+  background: var(--orange);
+}
+.zone-val {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  text-align: right;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ──────── WARN CHIP ──────── */
+.warn-chip {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 12px;
+  background: rgba(255, 184, 0, 0.06);
+  border: 1px solid rgba(255, 184, 0, 0.18);
+  border-radius: 8px;
+  color: var(--warn);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.warn-chip svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ──────── BUILD / PENDING CHIP ──────── */
+/* Honest "profile is still being built" line. Subtler than warn-chip
+   (info-blue, no icon): the data IS rendered, and this only qualifies it. */
+.build-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(74, 163, 255, 0.06);
+  border: 1px solid rgba(74, 163, 255, 0.18);
+  border-radius: 8px;
+  color: var(--info);
+  font-size: 12px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.empty-state.building .empty-icon {
+  background: rgba(74, 163, 255, 0.1);
+  color: var(--info);
+}
+
+/* ──────── STATES ──────── */
+.status {
+  font-size: 12.5px;
+  color: var(--muted);
+  padding: 8px 2px;
+  text-align: center;
+}
+.status.error {
+  color: var(--red);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 28px 12px;
+}
+.empty-state .empty-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(160, 160, 160, 0.08);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.empty-state .empty-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.empty-state.error .empty-icon {
+  background: var(--red-dim);
+  color: var(--red);
+}
+.empty-state h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 4px 0 0;
+  text-wrap: balance;
+}
+.empty-state p {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 0;
+  max-width: 32ch;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.empty-state .actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* Hierarchy: .btn.primary is the single main action in a group (filled);
+   .btn is secondary (outlined).
+   States: hover (highlight), active (press, translateY) and focus-visible (a
+   visible ring for keyboard users). Only colours and transform animate. */
+.btn {
+  all: unset;
+  background: var(--surface);
+  color: var(--ink-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition:
+    background-color 140ms linear,
+    border-color 140ms linear,
+    color 140ms linear,
+    transform 120ms ease;
+  font-family: var(--sans);
+  box-sizing: border-box;
+}
+.btn:hover {
+  background: var(--surface-2);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: var(--ink);
+}
+.btn:active {
+  transform: scale(0.96);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.btn.primary {
+  background: var(--orange);
+  color: #000;
+  border-color: var(--orange);
+  font-weight: 600;
+}
+.btn.primary:hover {
+  background: var(--orange-strong);
+  border-color: var(--orange-strong);
+  color: #000;
+}
+
+/* ──────── SKELETON ──────── */
+.skel {
+  background: linear-gradient(
+    90deg,
+    var(--surface) 0%,
+    var(--surface-2) 50%,
+    var(--surface) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: 8px;
+}
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ════════════ MATCH ROOM SCOUT ════════════ */
+.mr-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.mr-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.mr-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* Both teams' rosters were removed from the panel, as they duplicated the
+   lobby; the roster-grid, team-card and player-row styles went with them. */
+
+.scout-section {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.scout-team-toggle {
+  display: flex;
+  gap: 6px;
+}
+.scout-team-toggle button {
+  all: unset;
+  box-sizing: border-box;
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    border-color 140ms linear,
+    background-color 140ms linear,
+    color 140ms linear;
+}
+.scout-team-toggle button:hover {
+  border-color: var(--line-strong);
+  color: var(--ink-2);
+}
+.scout-team-toggle button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.scout-team-toggle button .pip {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.7;
+}
+.scout-team-toggle button.you.on {
+  color: var(--info);
+  border-color: rgba(74, 163, 255, 0.5);
+  background: rgba(74, 163, 255, 0.1);
+}
+.scout-team-toggle button.enemy.on {
+  color: var(--red);
+  border-color: var(--red-edge, rgba(230, 57, 70, 0.4));
+  background: var(--red-dim);
+}
+
+.scout-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.player-chip {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px 5px 5px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 11.5px;
+  transition:
+    border-color 140ms linear,
+    background-color 140ms linear,
+    transform 120ms ease;
+}
+.player-chip:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+  transform: translateY(-1px);
+}
+.player-chip:active {
+  transform: translateY(0);
+}
+.player-chip:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.player-chip.on {
+  border-color: var(--orange);
+  background: var(--orange-dim);
+}
+.player-chip.no-data {
+  opacity: 0.55;
+}
+.player-chip .av {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: var(--surface-3);
+  background-size: cover;
+  background-position: center;
+  color: var(--ink-2);
+  font-size: 9.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  /* A thin inner outline (pure white on dark) separating a photo avatar from
+     the chip background, like an outline for images. */
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.player-chip .nm {
+  max-width: 84px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.player-chip .agg {
+  display: inline-flex;
+  align-items: center;
+}
+
+.scout-main,
+.scout-maps,
+.scout-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+/* Empty hosts (zones or patterns not yet rendered) do not create a gap. */
+.player-zones:empty,
+.threat:empty {
+  display: none;
+}
+
+.id-card.compact {
+  padding: 0;
+  background: transparent;
+  border: none;
+  margin-bottom: 2px;
+}
+.id-card.compact .id-avatar {
+  width: 34px;
+  height: 34px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+/* ELO and the level ring, to the right of the selected player's nickname. */
+.id-badges {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.id-badges .elo {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Team-level patterns */
+.threat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+}
+.threat h5 {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.threat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.threat-item {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  gap: 7px;
+  align-items: center;
+}
+.threat-item .pin {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  line-height: 1;
+  align-self: start;
+  margin-top: 2px;
+  text-align: center;
+}
+.threat-item .who {
+  grid-column: 2;
+  font-size: 10.5px;
+  color: var(--muted-2);
+  margin-top: 1px;
+}
+.threat-item.crit {
+  color: var(--ink);
+}
+.threat-item.crit .pin {
+  color: var(--red);
+  font-weight: 800;
+}
+.threat-empty {
+  font-size: 11.5px;
+  color: var(--muted-2);
+  padding: 4px 0;
+  line-height: 1.5;
+}
+
+/* ──────── TEAM HEATMAP CARD ──────── */
+.team-heat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.team-heat-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.team-heat-head h5 {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.team-heat-toggle {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+}
+.team-heat-toggle button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 140ms, color 140ms, border-color 140ms;
+}
+.team-heat-toggle button:hover {
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+.team-heat-toggle button.on {
+  background: var(--surface-3);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.team-heat-toggle .pip {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted-2);
+}
+.team-heat-toggle .pip.you {
+  background: #4aa3ff;
+}
+.team-heat-toggle .pip.enemy {
+  background: #ff5500;
+}
+.team-heat-toggle .pip.both {
+  background: linear-gradient(90deg, #4aa3ff 50%, #ff5500 50%);
+}
+.team-heat-img {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: #050505;
+  padding: 6px;
+}
+
+/* ──────── RISE-IN ANIMATION ──────── */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scout-main > *,
+  .scout-maps > *,
+  .scout-side > * {
+    animation: rise-in 200ms ease-out backwards;
+  }
+  .scout-maps > *:nth-child(2) { animation-delay: 40ms; }
+  .scout-side > *:nth-child(2) { animation-delay: 80ms; }
+}
+
+/* ──────── TACTICAL MAP (embedded viewer, content/shared/replay-embed.ts) ──────── */
+.replay-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.replay-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  user-select: none;
+}
+.replay-head h4 {
+  font-size: 12.5px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+.replay-toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 6px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 140ms, color 140ms;
+}
+.replay-head:hover .replay-toggle {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.replay-toggle svg {
+  transition: transform 240ms ease;
+}
+/* Collapsed: the chevron points down, meaning "expand". */
+.replay-card.collapsed .replay-toggle svg {
+  transform: rotate(-180deg);
+}
+/* Accordion on max-height: .replay-body holds its own height through
+   aspect-ratio, so the wrapper only needs clipping plus an animatable ceiling.
+   The headroom over the viewer's real height is deliberately small, so the
+   animation does not sit still at the start of a collapse. */
+.replay-fold {
+  overflow: hidden;
+  max-height: 500px;
+  transition: max-height 300ms ease;
+}
+.replay-card.collapsed .replay-fold {
+  max-height: 0;
+}
+/* A collapsed card is just the header row, with no empty line beneath it. */
+.replay-card.collapsed .replay-head {
+  border-bottom-color: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  .replay-fold,
+  .replay-toggle svg {
+    transition: none;
+  }
+}
+/* The viewer stacks the map and the timeline vertically, in the same ratio as
+   the lobby panel (room-replay-panel.ts). */
+.replay-body {
+  position: relative;
+  aspect-ratio: 1 / 1.3;
+  background: #121212;
+}
+.replay-body iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+/* Hidden until the viewer reports through postMessage that it has painted;
+   otherwise the browser's own error page flashes through the iframe. */
+.replay-body iframe.loading {
+  opacity: 0;
+  pointer-events: none;
+}
+.replay-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.replay-state b {
+  color: var(--orange-strong);
+}
+.replay-spin {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid var(--line-strong);
+  border-top-color: var(--orange);
+  animation: replay-spin 0.8s linear infinite;
+}
+@keyframes replay-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

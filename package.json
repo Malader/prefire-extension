@@ -1,0 +1,30 @@
+{
+  "name": "prefire-extension",
+  "version": "0.1.1",
+  "description": "Prefire — FACEIT pre-match scouting overlay for CS2",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE.md",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:dev": "tsc --noEmit && vite build --mode development",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@crxjs/vite-plugin": "^2.0.0-beta.30",
+    "@types/chrome": "^0.0.290",
+    "@types/node": "^22.10.0",
+    "@vitest/ui": "^2.1.0",
+    "happy-dom": "^15.0.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0",
+    "vitest": "^2.1.0"
+  },
+  "dependencies": {
+    "@sentry/browser": "^8.55.2"
+  }
+}
