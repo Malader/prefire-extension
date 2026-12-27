@@ -1,22 +1,12 @@
 node_modules/
 dist/
-.vite/
-*.log
-
-# local environment and secrets — never commit
 .env
 .env.*
-.DS_Store
-.vscode/
-.idea/
-.claude/
-
-# build output and temp files
-*.out
-vite.config.ts.timestamp-*.mjs
-*.tsbuildinfo
-
-# packaged extension archives and signing keys
-/prefire-*.zip
+*.log
+*.zip
 *.crx
 *.pem
+*.tsbuildinfo
+.DS_Store
+.idea/
+.vscode/

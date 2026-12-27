@@ -1,180 +1,64 @@
-# Prefire
+# <img src="public/icons/48.png" width="32" height="32" alt=""> Prefire for FACEIT
 
-Prefire scouts your CS2 opponents while you are still sitting in the FACEIT
-lobby. It reads the roster of the room you have open, asks my server for a report
-on each player, and draws the answer over the page: where they tend to hold, how
-often they take the opening duel, how they have been playing lately.
+Compare CS2 players before the first round. Prefire adds recent form, season peak ELO and shared match history to the FACEIT lobby. During veto, you can compare how both teams have played each map.
 
-Chrome and Edge, Manifest V3. TypeScript and Vite, no UI framework.
+**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/cmoigifngdjmkndajgkhdgemldlekfcn)** · [Build locally](#build-locally) · [Permissions](PRIVACY.md) · [Changelog](CHANGELOG.md)
 
-## Install
+![Prefire in a sample lobby with team ELO, player cards and the tactical map](docs/lobby.png)
 
-[Get it from the Chrome Web Store](https://chromewebstore.google.com/detail/faceit-prefire-cs2-heatma/cmoigifngdjmkndajgkhdgemldlekfcn),
-which is also how Edge users install it. More about the project at
-[prefirecs.com](https://prefirecs.com/).
+## Public build 2.16.2
 
-You can also build it yourself from this repository, which is what the Build
-section below covers.
+The browser client reads live data from FACEIT. Click a form badge to see a player's recent results, or open a shared match to see whether you played together or against each other. You can also enable **FACEIT on Steam** to see a player's linked account on their Steam profile.
 
-## Why the source is here
+**What does DEMO mean?** The public build uses a fictional map, fixed stats and sample routes for scouting reports, heatmaps and replays. The example stays the same when you select another player. The screenshots use fictional players throughout.
 
-I publish it because "trust me, it's fine" is not a reasonable thing to ask of
-anyone installing a browser extension. If you came here to find out what this
-thing does on your machine, read the next two sections and then go look at the
-files yourself.
+The public build makes no requests to Prefire servers. The store extension uses those services for match analysis, so building this repository won't reproduce the store package.
 
-## What leaves your browser
+[View the heatmap and form breakdown](docs/heatmap.png) · [View the player profile](docs/profile.png)
 
-The extension talks to exactly one server, and it sends only:
+## Build locally
 
-- the public FACEIT player IDs and nicknames of the people in the room you
-  currently have open, which anyone looking at that page can already see
-- the match ID and the map
+Use Node.js 24 and npm. The tests run locally with synthetic data, without a FACEIT account.
 
-Nothing else. The server answers with the scouting report, which it builds from
-public FACEIT records and public match demos.
-
-### What it does not do
-
-You never create an account, sign in, or paste a token anywhere. There is no
-login. When the backend needs something from the FACEIT API it uses its own
-credentials, never yours.
-
-It cannot see your browsing history, your other tabs, or any other site. The
-manifest asks for `faceit.com` and for the backend, and Chrome does not grant it
-anything beyond that.
-
-This build sends no analytics at all. `TELEMETRY_BASE_URL` and `SENTRY_DSN` in
-[`src/shared/constants.ts`](src/shared/constants.ts) are empty strings, and
-because they are empty string literals the bundler can prove the reporting code
-unreachable and drops it from the output. Switching that on would take a new host
-in the manifest and a new release, so it cannot happen quietly underneath an
-install you already have.
-
-No ad identifiers, no cross-site tracking, and I sell nothing to anybody. Your
-settings never leave your device.
-
-[PRIVACY.md](PRIVACY.md) has the full policy, including how the server side data
-gets built and how any player can have their own profile deleted.
-
-## Reading the code yourself
-
-There is not much to check. These are the files that matter:
-
-| Question | Where to look |
-|---|---|
-| What can it reach at all? | [`src/manifest.ts`](src/manifest.ts). Every permission has a comment saying why it is there |
-| What does it send, and where? | [`src/background/backend-api.ts`](src/background/backend-api.ts). Every backend request in the codebase lives in this one file |
-| What else touches the network? | [`src/content/room/faceit-internal-api.ts`](src/content/room/faceit-internal-api.ts), the one deliberate exception, which calls FACEIT's own public endpoints from the page |
-| What does it change on the page? | [`src/content/shared/injected-attrs.js`](src/content/shared/injected-attrs.js). Everything the extension injects is stamped with one of these markers |
-| What is stored on my machine? | [`src/background/settings.ts`](src/background/settings.ts) |
-| Is telemetry really off? | [`src/shared/telemetry.ts`](src/shared/telemetry.ts) and [`src/shared/sentry.ts`](src/shared/sentry.ts). Both do nothing while the base URL is empty |
-
-What makes this auditable at all is that content scripts never touch the network
-themselves, apart from that one exception. Everything else goes through the
-service worker, so `backend-api.ts` is the complete inventory of outbound
-traffic.
-
-The DOM footprint is declared too. Every element the extension adds carries a
-`data-prefire-*` attribute or a fixed host id, so a single selector finds all of
-it.
-
-## Features
-
-Everything lives in the match room or on a player page, each piece has its own
-toggle, and one master switch turns the lot off.
-
-- Match scout panel: per-player heatmaps and opening-duel aggression for the
-  whole lobby, plus an aggregated team view.
-- Roster strips: a compact row under each player card with matches, win rate,
-  K/D, ADR, RWS and rating over their recent games.
-- Tactical replay, an embedded viewer for a player's movement on a map.
-- Profile overlay, the same scouting data on a FACEIT profile page.
-- Have we met: flags anyone you have queued with or against before, with the
-  win-loss record and links back to those matches.
-- Average team ELO in the room header.
-- Map veto predictor: per-map win rate and average kills while the teams are
-  banning.
-- Quick callouts, saved messages you can drop into team chat in one click.
-- Auto-accept takes a found match after a countdown you can cancel. This one is
-  deliberately paranoid. It finds the accept button by its visible label instead
-  of FACEIT's CSS classes, and it refuses to click "Accept" on party invites,
-  friend requests, cookie banners and consent dialogs. If it cannot put a cancel
-  button somewhere you would actually see it, it does not accept at all.
-- Ad hider, a CSS rule that hides FACEIT's own promo banners.
-
-## Build
-
-```bash
-npm install
+```sh
+npm ci
+npm test
 npm run build
 ```
 
-Then open `chrome://extensions`, turn on developer mode, choose "Load unpacked"
-and point it at `dist/`.
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Select **Load unpacked** and choose the generated `dist` folder.
+3. If you have the store version installed, disable one copy. Reload your FACEIT tabs.
 
-### Checking a build against the published one
+> **Before you queue**
+> Auto-accept is on by default. Prefire clicks the ready button after three seconds unless you cancel or accept manually. If it can't read your settings, you'll need to accept the match yourself. You can turn off **Auto-accept match** under **Matchmaking**.
+>
+> Prefire can also copy the server command and send your saved position to team chat. If you have the same room open in two tabs, only one tab sends the message. Prefire leaves your drafts alone.
 
-The store build comes from this source. To compare them, unpack the installed
-extension (Chrome keeps it under your profile in `Extensions/<id>/<version>/`)
-and diff its `manifest.json` against the one `npm run build` writes. Permissions
-and host permissions should match exactly.
+## How a lobby card gets its data
 
-The bundled JavaScript is minified, so it will not diff line by line. The
-manifest is the part that decides what the extension is allowed to do, and that
-one is readable on both sides.
+1. The [room controller](src/content/room/index.ts) follows navigation inside FACEIT and stops watching a room when you leave it.
+2. The [roster](src/content/room/room-inline-layer.ts) matches each displayed nickname to a player card. If FACEIT doesn't return the roster, the cards stay hidden.
+3. The [request queue](src/content/room/faceit-requests.ts) shares pending lookups and respects server cooldowns. [Response parsers](src/content/room/faceit-internal-api.ts) turn the results into typed match records.
+4. The [stats calculation](src/content/room/recent-stats.ts) keeps missing values separate from zeros. The [renderer](src/content/room/room-inline.ts) updates each card as its data arrives.
 
-## Development
+On profile pages, the client looks for a unique nickname match in the local lobby cache. Without one, the header shows only the nickname.
 
-```bash
-npm run dev        # vite dev server, rebuilds dist/ as you edit
-npm test           # unit tests (vitest + happy-dom)
-npm run test:watch
-npm run lint       # tsc --noEmit
-```
+## Code guide
 
-Unpacked builds show a developer zone in the options page with a backend URL
-field, so you can point the extension at a backend running on your own machine.
-Store installs do not get it.
+| Area | Start here |
+| --- | --- |
+| Permissions and background tasks | [Manifest](src/manifest.ts) · [Service worker](src/background/index.ts) |
+| Auto-accept | [Settings and cancellation](src/content/auto-accept/index.ts) · [Ready check](src/content/auto-accept/ready-check.ts) · [Countdown](src/content/auto-accept/delayed-accept.ts) |
+| Team chat | [Map selection and tab coordination](src/content/room/position-picker.ts) · [Sending a message](src/content/room/chat-send.ts) |
+| Shared matches | [Cross-tab coordination](src/background/hwm-session.ts) · [Tests](tests/encounters.test.mjs) |
+| Player stats | [Recent matches](src/content/room/recent-stats.ts) · [Tests](tests/recent-stats.test.mjs) |
+| Settings | [Popup and drawer](src/options/options.ts) · [Storage](src/background/settings.ts) · [Map message tests](tests/map-messages.test.mjs) |
+| Steam profiles | [Widget](src/content/steam/widget.ts) · [Account lookup](src/background/steam-widget.ts) |
+| Local examples | [Sample report](src/background/sample.ts) · [Replay](src/replay/index.html) |
 
-### Layout
+## Feedback and license
 
-```
-src/
-  background/    MV3 service worker: all backend requests, settings, message router
-  content/       injected into FACEIT pages
-    room/        the match room: scout panel, roster strips, veto predictor
-    profile/     the player page overlay
-    auto-accept/ match-ready detection and the countdown
-    launcher/    the rail button and settings drawer
-    shared/      shadow-DOM shell, injected-node markers, feature gating
-  render/        pure renderers: heatmaps, meters, radar transforms. No page DOM
-  shared/        API types, constants, i18n, messaging
-  popup/         toolbar popup
-  options/       settings page
-tests/unit/      vitest
-```
+[Report a bug](CONTRIBUTING.md) or [report a security issue privately](SECURITY.md). The source is available under the [PolyForm Strict License 1.0.0](LICENSE.md).
 
-Renderers in `src/render/` take data and produce DOM or canvas, and know nothing
-about FACEIT's page. Page integration all lives in `src/content/`.
-
-## Reporting problems
-
-Bugs and feature requests go in an issue. For anything security related, read
-[SECURITY.md](SECURITY.md) first and please do not open a public issue.
-
-## License
-
-Source-available under the PolyForm Strict License 1.0.0. Full text in
-[LICENSE.md](LICENSE.md).
-
-Reading it, studying it, building it and running it yourself: all fine.
-Redistributing it, publishing a fork, or shipping your own product on top of it:
-not fine. The source is here so people can audit what they install, and it took
-months to write. If you want to do something the license does not allow, ask me.
-
-Patches are welcome and the license is not meant to scare them off.
-[CONTRIBUTING.md](CONTRIBUTING.md) explains how that works.
-
-Prefire is an independent project, not affiliated with, endorsed by, or sponsored
-by FACEIT or Valve.
+Prefire is an independent project. FACEIT and Valve do not sponsor or endorse it.

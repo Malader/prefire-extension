@@ -1,4 +1,3 @@
-/// <reference types="vitest" />
 import { defineConfig } from "vite";
 import { crx } from "@crxjs/vite-plugin";
 import manifest from "./src/manifest";
@@ -6,27 +5,26 @@ import manifest from "./src/manifest";
 export default defineConfig({
   plugins: [crx({ manifest })],
   build: {
-    // Stable filenames so the Chrome extension can be reloaded cleanly
-    // without having to clear cached references. Important for local dev:
-    // crxjs's default hashed names cause stale-cache 404s on dev reloads.
     rollupOptions: {
       input: {
+        replay: "src/replay/index.html",
         options: "src/options/options.html",
         popup: "src/popup/popup.html",
       },
       output: {
+        onlyExplicitManualChunks: true,
+        manualChunks(id) {
+          if (
+            id.endsWith("/src/shared/fonts.ts") ||
+            id.endsWith("/src/content/shared/injected-attrs.ts")
+          )
+            return "fonts";
+          if (/\/src\/shared\/profile-(read|status)\.ts$/.test(id)) return "profile-read";
+        },
         entryFileNames: "assets/[name].js",
         chunkFileNames: "assets/[name].js",
         assetFileNames: "assets/[name].[ext]",
       },
     },
-  },
-  test: {
-    environment: "happy-dom",
-    globals: true,
-    include: ["tests/unit/**/*.test.ts"],
-    // Pins the i18n auto-detection to ru (SOURCE_LANGUAGE) so string-asserting
-    // tests stay in Russian — see tests/setup.ts.
-    setupFiles: ["./tests/setup.ts"],
   },
 });

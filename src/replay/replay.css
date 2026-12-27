@@ -1,0 +1,120 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #121212;
+  color: #f1f1f1;
+  font:
+    700 12px/1.3 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+main {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(4px, 2vmin, 12px);
+  height: 100dvh;
+  padding: clamp(6px, 2.5vmin, 14px);
+}
+header,
+.controls,
+.sides {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.badge {
+  letter-spacing: 0.06em;
+  color: #ff8048;
+  border: 1px solid #944525;
+  border-radius: 4px;
+  padding: 3px 6px;
+  font-size: 11px;
+}
+.title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sides {
+  margin-left: auto;
+  gap: 4px;
+}
+button {
+  background: #282828;
+  color: #ccc;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  display: grid;
+  place-items: center;
+  height: clamp(26px, 9vmin, 36px);
+  width: clamp(34px, 12vmin, 50px);
+  cursor: pointer;
+  border-radius: 5px;
+}
+button:hover {
+  background: #393939;
+  color: #fff;
+}
+:focus-visible {
+  outline: 2px solid #ffa161;
+  outline-offset: 2px;
+}
+button[data-side="ct"][aria-pressed="true"] {
+  background: #226ca8;
+  color: #fff;
+}
+button[data-side="t"][aria-pressed="true"] {
+  background: #bf490e;
+  color: #fff;
+}
+.board {
+  min-height: 0;
+  border: 1px solid #282e35;
+  border-radius: 6px;
+  background: #10151c;
+}
+.board svg {
+  background: url("./board.svg") center/contain no-repeat;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#t {
+  color: #ffa53f;
+}
+#ct {
+  color: #60b8ff;
+}
+.trails path {
+  stroke: currentColor;
+  stroke-width: 4;
+  fill: none;
+  opacity: 0.8;
+}
+.trails circle {
+  stroke: #111923;
+  stroke-width: 2;
+  fill: currentColor;
+}
+#play svg {
+  fill: currentColor;
+}
+#play .pause,
+#play.playing .start {
+  display: none;
+}
+#play.playing .pause {
+  display: block;
+}
+input {
+  flex: 1;
+  min-width: 36px;
+  cursor: pointer;
+  accent-color: #ff5a1f;
+}
+output {
+  min-width: 36px;
+  text-align: right;
+}

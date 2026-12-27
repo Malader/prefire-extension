@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#301545"/><stop offset=".26" stop-color="#a54163"/><stop offset=".49" stop-color="#fc724d"/>
+      <stop offset=".68" stop-color="#ffc067"/><stop offset="1" stop-color="#922743"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#fff4af"/><stop offset=".45" stop-color="#ffa544" stop-opacity=".7"/><stop offset="1" stop-color="#ff7642" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#ff9e59"/><stop offset="1" stop-color="#50183a"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v900H0z"/>
+  <circle fill="url(#halo)" cx="680" cy="468" r="492"/>
+  <circle fill="#fff5bf" cx="680" cy="468" r="147"/>
+  <path fill="#ffc16b" d="m0 341 323 15 196-5 169 10-456 1-232 7Zm1131-52 160-17 309 6v14l-387-2-308 13Zm-564 134 194-4 60-7 231 7-381 5Zm-117 51 325-1 365 6-410 2Z"/>
+  <path fill="#c9434a" d="M0 455q180-6 310 41t259 62q212 19 368-66t275-72l388 81v399H0Z"/>
+  <path fill="#8d2949" d="M0 385 70 361 150 409 250 442 370 504 540 536 626 591 818 570 916 547 998 523 1100 506 1172 493 1226 417 1327 387 1476 400 1600 388V900H0Z"/>
+  <path fill="url(#lake)" d="M0 604h1600v296H0z"/>
+  <path stroke="#ffda91" stroke-width="4" d="M611 608h168m-207 9h138m47 0h45m-162 9h91m-132 11h154m-102 10h139m-189 21h82m46-11h38m-55 23h89m-182 25h98m-82 24h76m-16 20h60"/>
+  <path fill="#531939" d="M0 440q220 50 370 106t235 65L0 664Zm1600-130-167 51-51 64-82 13-65 59-142 42-144 70-161 14 342 37 470-2Z"/>
+  <path fill="#311330" d="m0 532 151 23 62 77 191 49 124 18-528 85Zm1600-132-140 97-124 20-134 100-166 64-216 17 467 47 313-33Z"/>
+  <path fill="#150e24" d="m0 587 208 97 310 64 152 88 210-53 258-51 69-28 247-105 146-89v390H0Z"/>
+  <path fill="none" stroke="#531939" stroke-width="5" d="M434 278q18-1 24 11 8-18 25-18m-99-9q14-3 21 8 3-12 16-14m443 107q15-1 22 8 7-14 21-13"/>
+</svg>

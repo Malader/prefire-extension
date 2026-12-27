@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prefire · Replay demo</title>
+    <link rel="stylesheet" href="./replay.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <span class="badge">DEMO</span>
+        <span class="title">Prefire</span>
+        <div class="sides" role="group" aria-label="Side">
+          <button type="button" data-side="t" aria-pressed="true">T</button>
+          <button type="button" data-side="ct" aria-pressed="false">CT</button>
+        </div>
+      </header>
+      <div class="board">
+        <svg viewBox="0 0 600 600" role="img" aria-label="Fictional practice map with sample paths">
+          <g class="trails" id="t">
+            <path d="M505 95H434V153H303V305H222" />
+            <path d="M505 105V315H462V365H411" />
+            <path d="M499 90H231V149H114V250" />
+          </g>
+          <g class="trails" id="ct">
+            <path d="M237 482H209V392H104V164" />
+            <path d="M248 471H291L316 448H392V368H471" />
+            <path d="M227 478H216V309H302V212" />
+          </g>
+        </svg>
+      </div>
+      <div class="controls">
+        <button type="button" id="play" aria-label="Play">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path class="start" d="M3 1L15 8L3 15Z" />
+            <path class="pause" d="M3 1H7V15H3ZM9 1H13V15H9Z" />
+          </svg>
+        </button>
+        <input type="range" min="0" max="20" step="1" value="10" aria-label="Time in seconds" />
+        <output>0:10</output>
+      </div>
+    </main>
+    <script type="module" src="./replay.ts"></script>
+  </body>
+</html>

@@ -1,31 +1,25 @@
-// Single source of truth for the available UI languages.
-//
-// Extensibility rule: adding a language is exactly two edits,
-//   (1) append an entry here,
-//   (2) add a `dictionaries/<code>.ts` translation.
-// Everything else (the options dropdown, auto-detection, stored-value
-// validation) reads this registry and picks the new language up automatically.
-
 export const LANGUAGES = [
-  { code: "ru", nativeLabel: "Русский" },
+  { code: "de", nativeLabel: "Deutsch" },
   { code: "en", nativeLabel: "English" },
+  { code: "nl", nativeLabel: "Nederlands" },
+  { code: "vi", nativeLabel: "Tiếng Việt" },
+  { code: "tr", nativeLabel: "Türkçe" },
+  { code: "es", nativeLabel: "español" },
+  { code: "fr", nativeLabel: "français" },
+  { code: "it", nativeLabel: "italiano" },
+  { code: "pl", nativeLabel: "polski" },
+  { code: "pt-BR", nativeLabel: "português (Brasil)" },
+  { code: "sv", nativeLabel: "svenska" },
+  { code: "cs", nativeLabel: "čeština" },
+  { code: "ru", nativeLabel: "русский" },
+  { code: "uk", nativeLabel: "українська" },
+  { code: "zh-CN", nativeLabel: "中文（中国）" },
 ] as const;
 
-/** Union of the registered language codes ("ru" | "en", widens itself). */
 export type LanguageCode = (typeof LANGUAGES)[number]["code"];
-
-/**
- * Language the message keys and their default values are authored in. `t()`
- * falls back to this dictionary for any key missing from the active language,
- * and the module default before setLanguage() runs is this code, which is why
- * the pure renderer unit tests (asserting Russian strings) pass unchanged.
- */
 export const SOURCE_LANGUAGE: LanguageCode = "ru";
-
-/** Auto-detection fallback when the browser language matches no registry code. */
 export const FALLBACK_LANGUAGE: LanguageCode = "en";
 
-/** Type guard: is `v` one of the registered language codes? */
 export function isLanguageCode(v: unknown): v is LanguageCode {
   return typeof v === "string" && LANGUAGES.some((l) => l.code === v);
 }

@@ -2,87 +2,111 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
-    <title>Настройки Prefire</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prefire PUBLIC</title>
     <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
-    <!-- Fonts are self-hosted (see @font-face in options.css + /fonts): this
-         page is iframed into faceit.com, so it must not call the Google Fonts
-         CDN (or any third party) on open. -->
+
     <link rel="stylesheet" href="./options.css" />
+    <link rel="stylesheet" href="./appearance.css" />
   </head>
   <body>
-    <!-- User-facing text carries data-i18n / data-i18n-html / data-i18n-attr
-         hooks; options.ts::applyI18n() fills them from the active language. The
-         inline Russian is the SOURCE fallback shown before the script runs. -->
     <div class="opt-shell">
       <aside class="opt-rail">
         <div class="opt-brand">
-          <svg class="opt-brand-mark" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <circle cx="16" cy="16" r="9" fill="none" stroke="#FF5A1F" stroke-width="0.6" opacity="0.35" />
+          <svg
+            class="opt-brand-mark"
+            viewBox="0 0 32 32"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <circle
+              cx="16"
+              cy="16"
+              r="9"
+              fill="none"
+              stroke="#FF5A1F"
+              stroke-width="0.6"
+              opacity="0.35"
+            />
             <path d="M16 16 L16 7 A9 9 0 0 1 22.4 9.6 Z" fill="#FF5A1F" opacity="0.25" />
             <line x1="16" y1="16" x2="22.4" y2="9.6" stroke="#FF5A1F" stroke-width="1" />
-            <circle cx="21" cy="11" r="1.1" fill="#FF5A1F" /><circle cx="11" cy="12" r="1" fill="#FF5A1F" />
-            <g fill="none" stroke="#FF5A1F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 11 L4 4 L11 4" /><path d="M21 4 L28 4 L28 11" /><path d="M28 21 L28 28 L21 28" /><path d="M11 28 L4 28 L4 21" /></g>
+            <circle cx="21" cy="11" r="1.1" fill="#FF5A1F" />
+            <circle cx="11" cy="12" r="1" fill="#FF5A1F" />
+            <g
+              fill="none"
+              stroke="#FF5A1F"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 11 L4 4 L11 4" />
+              <path d="M21 4 L28 4 L28 11" />
+              <path d="M28 21 L28 28 L21 28" />
+              <path d="M11 28 L4 28 L4 21" />
+            </g>
             <circle cx="16" cy="16" r="1.5" fill="#FF5A1F" />
           </svg>
-          <span class="opt-brand-word"><span class="opt-brand-word-pre">PRE</span><span class="opt-brand-word-fire">FIRE</span></span>
-          <span class="opt-brand-beta">BETA</span>
+          <span class="opt-brand-word"
+            ><span class="opt-brand-word-pre">PRE</span
+            ><span class="opt-brand-word-fire">FIRE</span></span
+          >
+          <span class="opt-brand-public">PUBLIC</span>
         </div>
-        <span id="prefire-online" class="online-chip" hidden>
-          <span class="online-dot"></span><span id="prefire-online-count">0</span> online
-        </span>
-
         <div class="opt-rail-section" data-i18n="options.rail.extension">Расширение</div>
         <button class="opt-rail-item is-active" data-section="matchmaking">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
           <span data-i18n="options.rail.matchmaking">Матчмейкинг</span>
           <span class="opt-rail-badge">new</span>
         </button>
         <button class="opt-rail-item" data-section="general">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+            />
+          </svg>
           <span data-i18n="options.rail.general">Общие</span>
         </button>
+        <button class="opt-rail-item" data-section="appearance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 0 18c4 0 0-5 4-5h1a4 4 0 0 0 4-4 9 9 0 0 0-9-9Z" />
+            <circle cx="7" cy="12" r=".7" />
+            <circle cx="10" cy="8" r=".7" />
+            <circle cx="15" cy="8" r=".7" />
+          </svg>
+          <span data-i18n="options.rail.appearance">Оформление</span>
+        </button>
         <button class="opt-rail-item" data-section="profile">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
           <span data-i18n="options.rail.profile">Профиль игрока</span>
         </button>
         <button class="opt-rail-item" data-section="match">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
           <span data-i18n="options.rail.match">Комната матча</span>
           <span class="opt-rail-badge">team</span>
         </button>
 
         <div class="opt-rail-section" data-i18n="options.rail.account">Аккаунт</div>
         <button class="opt-rail-item" data-section="help">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
           <span data-i18n="options.rail.help">Помощь</span>
         </button>
-
-        <!-- Pinned to the bottom of the rail: site + community links. Hrefs
-             come from shared/constants.ts via options.ts; the inline values are
-             the pre-script fallback. Discord follows DISCORD_URL: while the
-             constant holds an invite the icon is a normal link, and options.ts
-             demotes it to the disabled "coming soon" stub if it is emptied. -->
-        <div class="opt-rail-foot">
-          <a id="site-link" class="opt-rail-site" href="https://prefirecs.com" target="_blank" rel="noopener" data-i18n-attr="title:options.social.site;aria-label:options.social.site" title="Сайт Prefire">prefirecs.com</a>
-          <span class="opt-rail-social">
-            <a id="discord-link" class="opt-rail-social-btn" href="https://discord.gg/F9tDdEsjMj" target="_blank" rel="noopener" data-i18n-attr="title:options.social.discord;aria-label:options.social.discord" title="Наш Discord">
-              <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 0 0-4.8851-1.5152.0741.0741 0 0 0-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 0 0-.0785-.037 19.7363 19.7363 0 0 0-4.8852 1.515.0699.0699 0 0 0-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 0 0 .0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 0 0 .0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 0 0-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 0 1-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 0 1 .0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 0 1 .0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 0 1-.0066.1276 12.2986 12.2986 0 0 1-1.873.8914.0766.0766 0 0 0-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 0 0 .0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 0 0 .0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 0 0-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
-            </a>
-            <a id="telegram-link" class="opt-rail-social-btn" href="https://t.me/prefirecs" target="_blank" rel="noopener" data-i18n-attr="title:options.social.telegram;aria-label:options.social.telegram" title="Наш Telegram">
-              <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-            </a>
-            <a id="github-link" class="opt-rail-social-btn" href="https://github.com/Malader/prefire-extension" target="_blank" rel="noopener" data-i18n-attr="title:options.social.github;aria-label:options.social.github" title="Исходный код на GitHub">
-              <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23A11.52 11.52 0 0 1 12 5.803c1.02.005 2.047.138 3.006.405 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.873.118 3.176.77.84 1.233 1.91 1.233 3.22 0 4.61-2.807 5.625-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.898-.015 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-            </a>
-          </span>
-        </div>
       </aside>
 
       <main class="opt-main">
-        <!-- ─── MASTER KILL-SWITCH ───
-             Always visible above every section: turns the whole extension off.
-             Persisted as ExtensionSettings.extensionEnabled (typed settings). -->
         <div class="setting-row setting-row--master" id="master-row">
           <div class="setting-meta">
             <h4 class="setting-title" data-i18n="options.master.title">Расширение включено</h4>
@@ -90,115 +114,318 @@
               Главный выключатель Prefire. Пока выключен, на FACEIT ничего не показывается и не грузится.
             </p>
           </div>
-          <button class="switch is-on" id="extension-enabled-toggle" data-setting="extension-enabled" data-i18n-attr="aria-label:options.master.title" aria-label="Расширение включено"></button>
+          <button
+            class="switch is-on"
+            id="extension-enabled-toggle"
+            data-setting="extension-enabled"
+            data-i18n-attr="aria-label:options.master.title"
+            aria-label="Расширение включено"
+          ></button>
         </div>
 
-        <!-- ─── MATCHMAKING ─── -->
         <section class="opt-section is-active" data-section="matchmaking">
-          <div class="opt-breadcrumb"><span data-i18n="options.rail.extension">Расширение</span> <span class="chev">›</span> <b data-i18n="options.rail.matchmaking">Матчмейкинг</b></div>
+          <div class="opt-breadcrumb">
+            <span data-i18n="options.rail.extension">Расширение</span> <span class="chev">›</span>
+            <b data-i18n="options.rail.matchmaking">Матчмейкинг</b>
+          </div>
           <h2 class="opt-h" data-i18n="options.mm.h">Авто-принятие матча</h2>
-          <p class="opt-note" data-i18n="options.mm.note">Работает на любой странице FACEIT, пока ты в очереди.</p>
+          <p class="opt-note" data-i18n="options.mm.note">
+            Работает на любой странице FACEIT, пока ты в очереди.
+          </p>
 
           <div class="setting-row">
             <div class="setting-meta">
               <h4 class="setting-title" data-i18n="options.mm.autoAcceptTitle">Автопринятие матча</h4>
-              <p class="setting-desc" data-i18n="options.mm.autoAcceptDesc">Как только найдётся матч, сам нажмёт «Готов». На любой вкладке FACEIT.</p>
+              <p class="setting-desc" data-i18n="options.mm.autoAcceptDesc">
+                Как только найдётся матч, сам нажмёт «Готов». На любой вкладке FACEIT.
+              </p>
             </div>
-            <button class="switch is-on" data-setting="auto-accept-match" data-i18n-attr="aria-label:options.mm.autoAcceptTitle" aria-label="Автопринятие матча"></button>
+            <button
+              class="switch is-on"
+              data-setting="auto-accept-match"
+              data-i18n-attr="aria-label:options.mm.autoAcceptTitle"
+              aria-label="Автопринятие матча"
+            ></button>
           </div>
 
-          <!-- Delay before auto-accepting: the length of the countdown in the
-               match-found popup. "Immediately" clicks Ready straight away, with
-               no window to cancel in. Persisted as
-               ExtensionSettings.autoAcceptDelaySeconds; options.ts disables the
-               row while auto-accept is off and builds the option list from the
-               shared range constants with localised labels. -->
           <div class="setting-row" id="auto-accept-delay-row">
             <div class="setting-meta">
-              <h4 class="setting-title" id="auto-accept-delay-title" data-i18n="options.mm.delayTitle">Задержка перед принятием</h4>
-              <p class="setting-desc" data-i18n="options.mm.delayDesc">Сколько ждать после «Матч найден», прежде чем нажать «Готов». Пока идёт отсчёт, приём можно отменить. «Сразу» жмёт без окна отмены.</p>
+              <h4 class="setting-title" id="auto-accept-delay-title" data-i18n="options.mm.delayTitle">
+                Задержка перед принятием
+              </h4>
+              <p class="setting-desc" data-i18n="options.mm.delayDesc">
+                Сколько ждать после «Матч найден», прежде чем нажать «Готов». Пока идёт отсчёт, приём
+                можно отменить. «Сразу» жмёт без окна отмены.
+              </p>
             </div>
-            <select class="setting-select" id="auto-accept-delay" aria-labelledby="auto-accept-delay-title"></select>
+            <select
+              class="setting-select"
+              id="auto-accept-delay"
+              aria-labelledby="auto-accept-delay-title"
+            ></select>
           </div>
 
           <div class="opt-caution">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            <span data-i18n="options.mm.caution">Матч примется, даже когда ты отошёл от компа. Если тебя нет рядом, лучше выключи.</span>
+            <svg
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+              />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <span data-i18n="options.mm.caution"
+              >Матч примется, даже когда ты отошёл от компа. Если тебя нет рядом, лучше выключи.</span
+            >
           </div>
         </section>
 
-        <!-- ─── GENERAL ─── -->
         <section class="opt-section" data-section="general">
-          <div class="opt-breadcrumb"><span data-i18n="options.rail.extension">Расширение</span> <span class="chev">›</span> <b data-i18n="options.rail.general">Общие</b></div>
+          <div class="opt-breadcrumb">
+            <span data-i18n="options.rail.extension">Расширение</span> <span class="chev">›</span>
+            <b data-i18n="options.rail.general">Общие</b>
+          </div>
           <h2 class="opt-h" data-i18n="options.rail.general">Общие</h2>
 
-          <!-- Language picker. Options are populated from the LANGUAGES registry
-               by options.ts (native labels, so a new language appears on its
-               own). Persisted as ExtensionSettings.language. -->
           <div class="setting-row">
             <div class="setting-meta">
               <h4 class="setting-title" data-i18n="options.language.title">Язык</h4>
-              <p class="setting-desc" data-i18n="options.language.desc">Язык интерфейса Prefire. По умолчанию берётся из языка браузера.</p>
+              <p class="setting-desc" data-i18n="options.language.desc">
+                Язык интерфейса Prefire. По умолчанию берётся из языка браузера.
+              </p>
             </div>
-            <select class="setting-select" id="language-select" data-i18n-attr="aria-label:options.language.title" aria-label="Язык"></select>
+            <select
+              class="setting-select"
+              id="language-select"
+              data-i18n-attr="aria-label:options.language.title"
+              aria-label="Язык"
+            ></select>
           </div>
 
           <div class="setting-row">
-            <button class="switch is-on" id="hide-ads-toggle" data-setting="hide-ads"></button>
+            <button
+              class="switch is-on"
+              id="hide-ads-toggle"
+              data-setting="hide-ads"
+              data-i18n-attr="aria-label:options.general.hideAdsTitle"
+              aria-label="Скрывать рекламу FACEIT"
+            ></button>
             <div>
-              <div class="setting-title" data-i18n="options.general.hideAdsTitle">Скрывать рекламу FACEIT</div>
+              <div class="setting-title" data-i18n="options.general.hideAdsTitle">
+                Скрывать рекламу FACEIT
+              </div>
               <p class="setting-desc" data-i18n="options.general.hideAdsDesc">
-                Прячет баннеры «Go premium» и другую рекламу FACEIT на всех страницах, включая матчмейкинг и комнату матча.
+                Прячет баннеры «Go premium» и другую рекламу FACEIT на всех страницах, включая
+                матчмейкинг и комнату матча.
               </p>
             </div>
           </div>
 
-          <!-- Developer zone: hidden for store installs. options.ts shows it
-               only for unpacked builds, which have no update_url in the
-               manifest. An ordinary user never chooses a backend. English-only:
-               a developer surface, not localised. -->
-          <div id="dev-zone" hidden>
-            <div class="setting-row">
-              <div class="setting-meta">
-                <h4 class="setting-title">Backend URL <span class="dev-tag">dev only</span></h4>
-                <p class="setting-desc">Base URL of the Prefire backend. Use <code>http://127.0.0.1:8000</code> for local development.</p>
-                <div class="setting-control-row">
-                  <input id="backend-url" type="url" placeholder="http://127.0.0.1:8000" class="setting-input" />
-                  <button type="button" id="ping-btn" class="btn">Test</button>
-                  <span id="backend-status" class="status-pill"><span class="dot"></span>checking</span>
-                </div>
+          <div class="setting-row">
+            <button
+              class="switch is-on"
+              id="classic-levels-toggle"
+              data-setting="classic-levels"
+              data-i18n-attr="aria-label:options.general.classicLevelsTitle"
+              aria-label="Классические уровни"
+            ></button>
+            <div>
+              <div class="setting-title" data-i18n="options.general.classicLevelsTitle">
+                Классические уровни
               </div>
+              <p class="setting-desc" data-i18n="options.general.classicLevelsDesc">
+                Возвращает бейджам уровня прежний вид: цветная цифра вместо белой и прежние оттенки
+                тиров. Сам уровень и калибровку не меняет.
+              </p>
             </div>
-            <div class="opt-actions">
-              <button type="button" id="save-btn" class="btn btn--primary">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-                Save changes
-              </button>
-              <span id="save-status" class="status-msg"></span>
+          </div>
+
+          <div class="setting-row">
+            <button
+              class="switch is-on"
+              id="notification-match-link-toggle"
+              data-setting="notification-match-link"
+              data-i18n-attr="aria-label:options.general.notifMatchLinkTitle"
+              aria-label="Матч в уведомлениях"
+            ></button>
+            <div>
+              <div class="setting-title" data-i18n="options.general.notifMatchLinkTitle">
+                Матч в уведомлениях
+              </div>
+              <p class="setting-desc" data-i18n="options.general.notifMatchLinkDesc">
+                В колокольчике FACEIT добавляет кнопку к сообщениям о бане по твоему репорту и о возврате
+                ELO: за что бан и в каких твоих матчах этот игрок был.
+              </p>
             </div>
           </div>
         </section>
 
-        <!-- ─── PROFILE ─── -->
+        <section class="opt-section appearance" data-section="appearance">
+          <div class="appearance-line">
+            <h2 class="opt-h"><span data-i18n="options.rail.appearance">Оформление</span> FACEIT</h2>
+            <button
+              type="button"
+              class="appearance-action"
+              id="appearance-reset"
+              data-i18n="options.appearance.reset"
+            >
+              Сбросить
+            </button>
+          </div>
+          <div class="theme-preview" aria-hidden="true">
+            <div class="theme-scene"></div>
+            <div class="theme-nav"><i></i><i></i><i></i></div>
+            <strong>CS2 <small>5v5</small></strong>
+            <span class="theme-play" data-i18n="options.appearance.play">Играть</span>
+          </div>
+          <div class="appearance-line">
+            <h3 class="setting-title" id="accent-label" data-i18n="options.appearance.accent">
+              Цвет интерфейса
+            </h3>
+            <label class="theme-custom">
+              <input
+                id="theme-color"
+                type="color"
+                value="#ff4b00"
+                data-i18n-attr="aria-label:options.appearance.custom"
+              />
+              <output for="theme-color">#FF4B00</output>
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="m14 5 5 5M3 21l5-1L21 7a3 3 0 0 0-4-4L4 16Z" />
+              </svg>
+            </label>
+          </div>
+          <div id="accent-list" role="group" aria-labelledby="accent-label"></div>
+          <div class="appearance-line">
+            <h3 class="setting-title" id="wallpaper-label" data-i18n="options.appearance.wallpaper">
+              Фон сайта
+            </h3>
+            <button type="button" class="appearance-action" id="photo-upload">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M12 16V3m-6 6 6-6 6 6M4 15v5h16v-5" />
+              </svg>
+              <span data-i18n="options.appearance.upload">Загрузить фото</span>
+            </button>
+            <input id="theme-file" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+          </div>
+          <div id="wallpaper-list" role="group" aria-labelledby="wallpaper-label">
+            <button data-wallpaper="none" data-i18n="options.appearance.none">Без фона</button>
+            <button data-wallpaper="summit" data-i18n="options.appearance.summit">Вершины</button>
+            <button data-wallpaper="city" data-i18n="options.appearance.city">Неон</button>
+            <button data-wallpaper="forest" data-i18n="options.appearance.forest">Тайга</button>
+            <button data-wallpaper="sunset" data-i18n="options.appearance.sunset">Закат</button>
+            <button data-wallpaper="photo" data-i18n="options.appearance.photo" hidden>Моё фото</button>
+          </div>
+          <div class="appearance-line">
+            <label class="theme-dim" hidden>
+              <span data-i18n="options.appearance.dimming">Затемнение</span>
+              <input type="range" id="theme-dimming" min="0" max="90" value="40" />
+              <output for="theme-dimming">40%</output>
+            </label>
+            <button
+              type="button"
+              class="appearance-action"
+              id="photo-remove"
+              data-i18n="options.appearance.remove"
+              hidden
+            >
+              Удалить фото
+            </button>
+          </div>
+          <p role="alert" id="appearance-error" hidden></p>
+        </section>
+
         <section class="opt-section" data-section="profile">
-          <div class="opt-breadcrumb"><span data-i18n="options.rail.extension">Расширение</span> <span class="chev">›</span> <b data-i18n="options.rail.profile">Профиль игрока</b></div>
+          <div class="opt-breadcrumb">
+            <span data-i18n="options.rail.extension">Расширение</span> <span class="chev">›</span>
+            <b data-i18n="options.rail.profile">Профиль игрока</b>
+          </div>
           <h2 class="opt-h" data-i18n="options.profile.h">Оверлей профиля игрока</h2>
 
           <div class="setting-row">
             <div class="setting-meta">
-              <h4 class="setting-title" data-i18n="options.profile.enableTitle">Оверлей на странице игрока</h4>
-              <p class="setting-desc" data-i18n-html="options.profile.enableDesc">Открывает аналитику справа, когда заходишь на страницу игрока (<code>faceit.com/players/…</code>).</p>
+              <h4 class="setting-title" data-i18n="options.profile.steamWidgetTitle">FACEIT в Steam</h4>
+              <p class="setting-desc" data-i18n="options.profile.steamWidgetDesc">
+                Показывать уровень, ELO и статистику CS2 в профилях Steam. Для поиска аккаунта браузер
+                отправляет публичный Steam ID игрока только в FACEIT.
+              </p>
+              <p
+                class="setting-desc"
+                role="status"
+                id="steam-widget-denied"
+                data-i18n="options.profile.steamDenied"
+                hidden
+              >
+                Разреши доступ к Steam и обнови страницу профиля.
+              </p>
             </div>
-            <button class="switch is-on" data-setting="profile-enabled" data-i18n-attr="aria-label:options.profile.enableTitle" aria-label="Оверлей на странице игрока"></button>
+            <button
+              type="button"
+              class="switch"
+              role="switch"
+              aria-checked="false"
+              id="steam-widget"
+              data-setting="steam-widget"
+              data-i18n-attr="aria-label:options.profile.steamWidgetTitle"
+              disabled
+            ></button>
           </div>
 
           <div class="setting-row">
             <div class="setting-meta">
-              <h4 class="setting-title" data-i18n="options.profile.defaultStateTitle">Вид по умолчанию</h4>
-              <p class="setting-desc" data-i18n="options.profile.defaultStateDesc">Открывать полной панелью или начинать с мини-чипа</p>
+              <h4 class="setting-title" data-i18n="options.profile.enableTitle">
+                Оверлей на странице игрока
+              </h4>
+              <p class="setting-desc" data-i18n-html="options.profile.enableDesc">
+                Открывает аналитику справа, когда заходишь на страницу игрока
+                (<code>faceit.com/players/…</code>).
+              </p>
+            </div>
+            <button
+              class="switch is-on"
+              data-setting="profile-enabled"
+              data-i18n-attr="aria-label:options.profile.enableTitle"
+              aria-label="Оверлей на странице игрока"
+            ></button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-meta">
+              <h4 class="setting-title" data-i18n="options.profile.defaultStateTitle">
+                Вид по умолчанию
+              </h4>
+              <p class="setting-desc" data-i18n="options.profile.defaultStateDesc">
+                Открывать полной панелью или начинать с мини-чипа
+              </p>
             </div>
             <div class="seg-radio" data-setting="default-state">
-              <button class="is-on" data-value="sidebar" data-i18n="options.profile.stateSidebar">Панель</button>
+              <button class="is-on" data-value="sidebar" data-i18n="options.profile.stateSidebar">
+                Панель
+              </button>
               <button data-value="chip" data-i18n="options.profile.stateChip">Мини-чип</button>
               <button data-value="hidden" data-i18n="options.profile.stateHidden">Скрыто</button>
             </div>
@@ -206,8 +433,12 @@
 
           <div class="setting-row">
             <div class="setting-meta">
-              <h4 class="setting-title" data-i18n="options.profile.defaultSideTitle">Сторона по умолчанию</h4>
-              <p class="setting-desc" data-i18n="options.profile.defaultSideDesc">Какую сторону показывать первой на хитмапе</p>
+              <h4 class="setting-title" data-i18n="options.profile.defaultSideTitle">
+                Сторона по умолчанию
+              </h4>
+              <p class="setting-desc" data-i18n="options.profile.defaultSideDesc">
+                Какую сторону показывать первой на хитмапе
+              </p>
             </div>
             <div class="seg-radio" data-setting="default-side">
               <button data-value="ct">CT</button>
@@ -215,110 +446,275 @@
               <button class="is-on" data-value="both" data-i18n="controls.both">Обе</button>
             </div>
           </div>
-
-          <!-- The "low sample" warning (under 20 matches) is always shown; it no
-               longer has a toggle of its own (see render/player-card.ts). -->
         </section>
 
-        <!-- ─── MATCH ROOM ─── -->
         <section class="opt-section" data-section="match">
-          <div class="opt-breadcrumb"><span data-i18n="options.rail.extension">Расширение</span> <span class="chev">›</span> <b data-i18n="options.rail.match">Комната матча</b></div>
-          <h2 class="opt-h" data-i18n="options.match.h">Скаут команды в комнате</h2>
+          <div class="opt-breadcrumb">
+            <span data-i18n="options.rail.extension">Расширение</span> <span class="chev">›</span>
+            <b data-i18n="options.rail.match">Комната матча</b>
+          </div>
+          <h2 class="opt-h" data-i18n="options.match.h">Функции в лобби</h2>
 
           <div class="setting-row">
             <div class="setting-meta">
-              <h4 class="setting-title" data-i18n="options.match.autoShowTitle">Автопоказ скаута в комнате матча</h4>
-              <p class="setting-desc" data-i18n="options.match.autoShowDesc">Показывает скаут команды сам, как только откроешь комнату матча.</p>
+              <h4 class="setting-title" data-i18n="options.match.autoShowTitle">
+                Включить Prefire в комнате матча
+              </h4>
+              <p class="setting-desc" data-i18n="options.match.autoShowDesc">
+                Добавляет кнопку «Карта» на карточки игроков и включает выбранные ниже функции.
+              </p>
             </div>
-            <button class="switch is-on" data-setting="match-enabled" data-i18n-attr="aria-label:options.match.autoShowTitle" aria-label="Автопоказ скаута в комнате матча"></button>
+            <button
+              class="switch is-on"
+              data-setting="match-enabled"
+              data-i18n-attr="aria-label:options.match.autoShowTitle"
+              aria-label="Включить Prefire в комнате матча"
+            ></button>
           </div>
 
           <div class="setting-row">
             <div class="setting-meta">
-              <h4 class="setting-title" data-i18n="options.match.statsTitle">Статистика игроков в лобби</h4>
-              <p class="setting-desc" data-i18n="options.match.statsDesc">Строка по каждому игроку: матчи, винрейт, килы, K/D, K/R, ADR, RWS и рейтинг за последние 30 матчей FACEIT.</p>
+              <h4 class="setting-title" data-i18n="options.match.statsTitle">
+                Статистика игроков в лобби
+              </h4>
+              <p class="setting-desc" data-i18n="options.match.statsDesc">
+                Общее число матчей указано отдельно. Винрейт, убийства, K/D, K/R, ADR, RWS и рейтинг
+                FACEIT считаются по последним играм 5v5 (до 30 матчей). RWS и рейтинг могут появиться
+                позже.
+              </p>
             </div>
-            <button class="switch is-on" data-setting="room-stats" data-i18n-attr="aria-label:options.match.statsTitle" aria-label="Статистика игроков в лобби"></button>
+            <button
+              class="switch is-on"
+              data-setting="room-stats"
+              data-i18n-attr="aria-label:options.match.statsTitle"
+              aria-label="Статистика игроков в лобби"
+            ></button>
           </div>
 
           <div class="setting-row">
             <div class="setting-meta">
               <h4 class="setting-title" data-i18n="options.match.metTitle">«Мы встречались?»</h4>
-              <p class="setting-desc" data-i18n="options.match.metDesc">Показывает, играли ли вы раньше вместе или друг против друга, по последним матчам обоих.</p>
+              <p class="setting-desc" data-i18n="options.match.metDesc">
+                Показывает, сколько раз вы играли в одной команде и друг против друга за всю доступную
+                историю матчей CS2 на FACEIT.
+              </p>
             </div>
-            <button class="switch is-on" data-setting="have-we-met" data-i18n-attr="aria-label:options.match.metTitle" aria-label="Мы встречались"></button>
+            <button
+              class="switch is-on"
+              data-setting="have-we-met"
+              data-i18n-attr="aria-label:options.match.metTitle"
+              aria-label="Мы встречались"
+            ></button>
           </div>
 
           <div class="setting-row">
             <div class="setting-meta">
               <h4 class="setting-title" data-i18n="options.match.teamEloTitle">ELO команд</h4>
-              <p class="setting-desc" data-i18n="options.match.teamEloDesc">Суммарное и среднее ELO обеих команд над ростером в лобби.</p>
+              <p class="setting-desc" data-i18n="options.match.teamEloDesc">
+                Суммарное и среднее ELO обеих команд над ростером в лобби.
+              </p>
             </div>
-            <button class="switch is-on" data-setting="team-elo" data-i18n-attr="aria-label:options.match.teamEloTitle" aria-label="ELO команд"></button>
+            <button
+              class="switch is-on"
+              data-setting="team-elo"
+              data-i18n-attr="aria-label:options.match.teamEloTitle"
+              aria-label="ELO команд"
+            ></button>
           </div>
 
           <div class="setting-row">
             <div class="setting-meta">
-              <h4 class="setting-title" data-i18n="options.match.copyIpTitle">Авто-копирование IP сервера</h4>
-              <p class="setting-desc" data-i18n="options.match.copyIpDesc">Как только сервер матча готов, команда connect попадает в буфер обмена, останется вставить её в консоль CS2.</p>
+              <h4 class="setting-title" data-i18n="options.match.copyIpTitle">
+                Авто-копирование IP сервера
+              </h4>
+              <p class="setting-desc" data-i18n="options.match.copyIpDesc">
+                Как только сервер матча готов, команда connect попадает в буфер обмена, останется
+                вставить её в консоль CS2.
+              </p>
             </div>
-            <button class="switch is-on" data-setting="auto-copy-ip" data-i18n-attr="aria-label:options.match.copyIpTitle" aria-label="Авто-копирование IP сервера"></button>
+            <button
+              class="switch is-on"
+              data-setting="auto-copy-ip"
+              data-i18n-attr="aria-label:options.match.copyIpTitle"
+              aria-label="Авто-копирование IP сервера"
+            ></button>
           </div>
 
           <div class="setting-row">
             <div class="setting-meta">
               <h4 class="setting-title" data-i18n="options.match.flagTitle">Флаг региона</h4>
-              <p class="setting-desc" data-i18n="options.match.flagDesc">Флажок страны игрока перед его ником на карточке в лобби.</p>
+              <p class="setting-desc" data-i18n="options.match.flagDesc">
+                Флажок страны игрока перед его ником на карточке в лобби.
+              </p>
             </div>
-            <button class="switch is-on" data-setting="region-flag" data-i18n-attr="aria-label:options.match.flagTitle" aria-label="Флаг региона"></button>
+            <button
+              class="switch is-on"
+              data-setting="region-flag"
+              data-i18n-attr="aria-label:options.match.flagTitle"
+              aria-label="Флаг региона"
+            ></button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-meta">
+              <h4 class="setting-title" data-i18n="options.match.formTitle">Форма игрока</h4>
+              <p class="setting-desc" data-i18n="options.match.formDesc">
+                Показывает форму за последний игровой день (с 05:00 до 05:00 по местному времени). Оценка
+                появляется уже после первого матча и учитывает K/D, K/R и рейтинг FACEIT игрока. Победы и
+                поражения показаны отдельно.
+              </p>
+            </div>
+            <button
+              class="switch is-on"
+              data-setting="recent-form"
+              data-i18n-attr="aria-label:options.match.formTitle"
+              aria-label="Форма игрока"
+            ></button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-meta">
+              <h4 class="setting-title" data-i18n="options.match.ageTitle">Возраст аккаунта</h4>
+              <p class="setting-desc" data-i18n="options.match.ageDesc">
+                Сколько существует аккаунт игрока - подписью в строке «Последние 30 матчей». Берётся из
+                того же ответа FACEIT, что и флаг региона. Работает вместе со «Статистикой игроков в
+                лобби»: без неё этой строки на карточке нет.
+              </p>
+            </div>
+            <button
+              class="switch is-on"
+              data-setting="account-age"
+              data-i18n-attr="aria-label:options.match.ageTitle"
+              aria-label="Возраст аккаунта"
+            ></button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-meta">
+              <h4 class="setting-title" data-i18n="options.match.steamHoursTitle">
+                Часы в Counter-Strike
+              </h4>
+              <p class="setting-desc" data-i18n="options.match.steamHoursDesc">
+                Показывать на карточках игроков часы в CS:GO и CS2.
+              </p>
+              <div id="steam-permission-control" hidden>
+                <button
+                  type="button"
+                  class="btn"
+                  id="steam-permission-btn"
+                  data-i18n="steamHours.permission"
+                  disabled
+                >
+                  Разрешить доступ к Steam
+                </button>
+              </div>
+            </div>
+            <button
+              class="switch is-on"
+              data-setting="steam-hours"
+              data-i18n-attr="aria-label:options.match.steamHoursTitle"
+              aria-label="Часы в Counter-Strike"
+            ></button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-meta">
+              <h4 class="setting-title" data-i18n="options.match.peakTitle">Пик и просадка</h4>
+              <p class="setting-desc" data-i18n="options.match.peakDesc">
+                Карточка игрока и шапка профиля показывают пик ELO за сезон и просадку от пика. Во время
+                калибровки в лобби видны прежнее ELO и серый значок прежнего уровня. Если данных нет,
+                остаётся «?».
+              </p>
+            </div>
+            <button
+              class="switch is-on"
+              data-setting="season-peak"
+              data-i18n-attr="aria-label:options.match.peakTitle"
+              aria-label="Пик и просадка"
+            ></button>
           </div>
 
           <div class="setting-row">
             <div class="setting-meta">
               <h4 class="setting-title" data-i18n="options.match.predictTitle">Предикт карт</h4>
-              <p class="setting-desc" data-i18n="options.match.predictDesc">Оценка преимущества команды по карте на основе последних 30 матчей каждого игрока.</p>
+              <p class="setting-desc" data-i18n="options.match.predictDesc">
+                Оценка преимущества команды по карте на основе последних 30 матчей каждого игрока.
+              </p>
             </div>
-            <button class="switch is-on" data-setting="map-predictor" data-i18n-attr="aria-label:options.match.predictTitle" aria-label="Предикт карт"></button>
+            <button
+              class="switch is-on"
+              data-setting="map-predictor"
+              data-i18n-attr="aria-label:options.match.predictTitle"
+              aria-label="Предикт карт"
+            ></button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-meta">
+              <h4 class="setting-title" data-i18n="options.match.pingTitle">Пинг до сервера</h4>
+              <p class="setting-desc" data-i18n="options.match.pingDesc">
+                Бейдж с реальным пингом рядом с локацией сервера в комнате матча - ещё до входа в игру.
+                Замер идёт напрямую с твоего компьютера: до самого сервера матча, а пока он не выделен -
+                до опорного хоста в том же дата-центре.
+              </p>
+            </div>
+            <button
+              class="switch is-on"
+              data-setting="server-ping"
+              data-i18n-attr="aria-label:options.match.pingTitle"
+              aria-label="Пинг до сервера"
+            ></button>
           </div>
 
           <div class="setting-row">
             <div class="setting-meta">
               <h4 class="setting-title" data-i18n="options.match.pickerTitle">Быстрый пикер позиций</h4>
-              <p class="setting-desc" data-i18n="options.match.pickerDesc">Отправлять сохранённое сообщение в командный чат после выбора карты.</p>
+              <p class="setting-desc" data-i18n="options.match.pickerDesc">
+                Отправлять сохранённое сообщение в командный чат после выбора карты.
+              </p>
             </div>
-            <button class="switch is-on" data-setting="position-picker" data-i18n-attr="aria-label:options.match.pickerTitle" aria-label="Быстрый пикер позиций"></button>
+            <button
+              class="switch is-on"
+              data-setting="position-picker"
+              data-i18n-attr="aria-label:options.match.pickerTitle"
+              aria-label="Быстрый пикер позиций"
+            ></button>
           </div>
 
           <div class="setting-row" id="position-messages-row">
             <div class="setting-meta">
-              <h4 class="setting-title" id="position-messages-title" data-i18n="options.match.pickerMapsTitle">Сообщения по картам</h4>
-              <p class="setting-desc" data-i18n="options.match.pickerMapsDesc">Оставь карту пустой, чтобы пропустить её. Сообщение отправляется один раз за матч.</p>
-              <div id="map-messages-list" class="map-messages" aria-labelledby="position-messages-title"></div>
+              <h4
+                class="setting-title"
+                id="position-messages-title"
+                data-i18n="options.match.pickerMapsTitle"
+              >
+                Сообщения по картам
+              </h4>
+              <p class="setting-desc" data-i18n="options.match.pickerMapsDesc">
+                Оставь карту пустой, чтобы пропустить её. Сообщение отправляется один раз за матч.
+              </p>
+              <div
+                id="map-messages-list"
+                class="map-messages"
+                aria-labelledby="position-messages-title"
+              ></div>
             </div>
           </div>
-
-          <!-- The "Default team focus" and "Default heatmap mode" rows were
-               removed before release: those settings never existed as typed
-               keys, and a control in the form that does nothing misleads the
-               user. They will return with a real implementation. -->
         </section>
 
-        <!-- ─── HELP ─── -->
         <section class="opt-section" data-section="help">
-          <div class="opt-breadcrumb"><span data-i18n="options.rail.account">Аккаунт</span> <span class="chev">›</span> <b data-i18n="options.rail.help">Помощь</b></div>
+          <div class="opt-breadcrumb">
+            <span data-i18n="options.rail.account">Аккаунт</span> <span class="chev">›</span>
+            <b data-i18n="options.rail.help">Помощь</b>
+          </div>
           <h2 class="opt-h" data-i18n="options.help.h">Помощь и о расширении</h2>
 
           <div class="setting-row setting-row--cluster">
-            <h4 class="setting-title" style="margin-bottom:6px" data-i18n="options.help.title">Prefire, скаутинг-оверлей</h4>
-            <p class="setting-desc" data-i18n="options.help.desc">Разбор соперников прямо поверх faceit.com: как играют в агрессию, где держат позиции, хитмапы и тактическая карта. Всё ещё до начала матча.</p>
-            <div class="opt-links">
-              <a href="mailto:prefirecsdev@gmail.com">Support</a>
-              <!-- options.ts rewrites this href to ${backendUrl}/privacy, so the
-                   policy is served by the instance that actually processes the
-                   data. -->
-              <a id="privacy-link" href="https://api.prefirecs.com/privacy" target="_blank" rel="noopener" data-i18n="options.help.privacy">Политика конфиденциальности</a>
-            </div>
-            <p class="opt-note" id="version-note">версия 0.1.0</p>
+            <h4 class="setting-title" style="margin-bottom: 6px" data-i18n="options.help.title">
+              Prefire, скаутинг-оверлей
+            </h4>
+            <p class="setting-desc" data-i18n="options.help.desc"></p>
+            <p class="opt-note" id="version-note">2.16.2</p>
           </div>
         </section>
       </main>

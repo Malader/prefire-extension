@@ -1,19 +1,12 @@
-/* Self-hosted fonts (SIL OFL 1.1, license texts live next to the files in
-   /fonts). Vendored on purpose: options.html is iframed into faceit.com, so a
-   Google Fonts <link> would ping fonts.googleapis.com/fonts.gstatic.com with
-   the user's IP on every open, third parties PRIVACY.md doesn't name, and
-   would fail offline. Absolute /fonts/... paths resolve from public/ in dev
-   and from the extension root in the built dist (same convention as
-   /icons/favicon.svg). */
 @font-face {
   font-family: "Archivo Black";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
   src: url("/fonts/archivo-black-400-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
   font-family: "Archivo Black";
@@ -21,9 +14,9 @@
   font-weight: 400;
   font-display: swap;
   src: url("/fonts/archivo-black-400-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
-    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
-    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
   font-family: "JetBrains Mono";
@@ -31,35 +24,93 @@
   font-weight: 700;
   font-display: swap;
   src: url("/fonts/jetbrains-mono-700-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Prefire Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/geist-var-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Prefire Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/geist-var-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Prefire Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/geist-var-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Prefire Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/geist-var-cyrillic-ext.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Prefire Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/geist-mono-var-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Prefire Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/geist-mono-var-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
 :root {
   color-scheme: dark;
-  --bg-deep: #0a0a0a;
-  --bg: #131313;
-  --surface: #1c1c1c;
-  --surface-2: #252525;
-  --surface-3: #2f2f2f;
-  --line: rgba(255, 255, 255, 0.06);
+  --bg-deep: #060606;
+  --bg: #121212;
+  --surface: #1e1e1e;
+  --surface-2: #262626;
+  --surface-3: #383838;
+  --line: rgba(241, 241, 241, 0.08);
   --line-strong: rgba(255, 255, 255, 0.12);
-  --ink: #ffffff;
-  --ink-2: #ebebeb;
-  --muted: #9a9a9a;
-  --muted-2: #6a6a6a;
-  --orange: #ff5500;
-  --orange-strong: #ff6a1f;
-  --orange-dim: rgba(255, 85, 0, 0.14);
-  --orange-edge: rgba(255, 85, 0, 0.4);
+  --ink: #f1f1f1;
+  --ink-2: #ccc;
+  --muted: #a7a7a7;
+  --muted-2: #929292;
+  --orange: #ff4b00;
+  --orange-strong: #ff6221;
+  --orange-dim: rgba(255, 75, 0, 0.14);
+  --orange-edge: rgba(255, 75, 0, 0.4);
   --red: #e63946;
   --red-dim: rgba(230, 57, 70, 0.14);
   --success: #00d563;
   --warn: #ffb800;
   --info: #4aa3ff;
-  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans:
+    "Prefire Geist", "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
+    sans-serif;
+  --mono:
+    "Prefire Geist Mono", "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html,
@@ -75,14 +126,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-a {
-  color: var(--orange);
-  text-decoration: none;
-}
-a:hover {
-  text-decoration: underline;
-}
-
 code {
   font-family: var(--mono);
   font-size: 12px;
@@ -92,15 +135,14 @@ code {
   border-radius: 4px;
 }
 
-/* ──────── SHELL ──────── */
 .opt-shell {
   display: grid;
-  grid-template-columns: 240px 1fr;
+  grid-template-columns: 224px minmax(0, 1fr);
   min-height: 100vh;
 }
 
 .opt-rail {
-  background: #101010;
+  background: var(--bg);
   border-right: 1px solid var(--line);
   padding: 18px 0;
   display: flex;
@@ -108,22 +150,21 @@ code {
   position: sticky;
   top: 0;
   height: 100vh;
-  /* Include the 18px paddings in the 100vh so the rail matches the viewport
-     exactly, otherwise the pinned footer sits 36px below the fold. */
+  overflow: auto;
+
   box-sizing: border-box;
 }
 
 .opt-brand {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 4px 22px 22px;
+  gap: 8px;
+  padding: 4px 14px 22px;
 }
 .opt-brand-mark {
   width: 34px;
   height: 34px;
   flex: none;
-  filter: drop-shadow(0 0 10px rgba(255, 90, 31, 0.4));
 }
 .opt-brand-word {
   font-family: "Archivo Black", "Arial Black", sans-serif;
@@ -138,11 +179,11 @@ code {
 .opt-brand-word-fire {
   color: #f2f2f5;
 }
-.opt-brand-beta {
+.opt-brand-public {
   font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.05em;
   color: #ff5a1f;
   border: 1px solid rgba(255, 90, 31, 0.22);
   border-radius: 5px;
@@ -163,25 +204,31 @@ code {
   all: unset;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 9px 22px;
-  color: var(--muted);
-  font-size: 13.5px;
-  font-weight: 500;
-  font-family: var(--sans);
-  border-left: 2px solid transparent;
-  transition: color 120ms linear, background-color 120ms linear,
-    border-left-color 120ms linear;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  min-height: 40px;
+  gap: 8px;
+  padding: 8px 12px;
+  margin: 0 12px 8px;
+  color: var(--ink-2);
+  background: rgba(241, 241, 241, 0.05);
+  font: 700 14px/20px var(--sans);
+  border-radius: 8px;
+  transition:
+    color 120ms ease,
+    background-color 120ms ease;
   cursor: pointer;
 }
 .opt-rail-item:hover {
-  color: var(--ink-2);
-  background: rgba(255, 255, 255, 0.02);
+  color: var(--ink);
+  background: rgba(241, 241, 241, 0.1);
 }
 .opt-rail-item.is-active {
   color: var(--ink);
-  background: rgba(255, 85, 0, 0.06);
-  border-left-color: var(--orange);
+  background: var(--surface-3);
+}
+.opt-rail-item.is-active svg {
+  color: var(--orange);
 }
 .opt-rail-item svg {
   width: 16px;
@@ -203,155 +250,23 @@ code {
   color: var(--orange);
 }
 
-/* Rail footer: site + community links. `margin-top: auto` pins it to the
-   bottom of the full-height rail (options tab / popup); in the embedded
-   drawer the rail hugs its content, so the footer sits right below the nav. */
-.opt-rail-foot {
-  margin-top: auto;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  /* The site link carries 12px vertical padding of its own (hit target), so
-     the row itself keeps only a 2px top inset under the divider. */
-  padding: 2px 22px 0;
-  border-top: 1px solid var(--line);
-}
-/* One-shot staggered entrance: the two footer chunks (site link, then the
-   icon group) fade in with a small rise + blur. Keyframes are fine here,
-   it's a run-once sequence, not an interactive state change. */
-@keyframes opt-rail-foot-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-    filter: blur(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-.opt-rail-site,
-.opt-rail-social {
-  animation: opt-rail-foot-in 400ms ease-out backwards;
-}
-.opt-rail-social {
-  animation-delay: 100ms;
-}
-
-.opt-rail-site {
-  position: relative;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  letter-spacing: 0.02em;
-  color: var(--muted);
-  text-decoration: none;
-  /* Breathing room so the 11.5px text still has a ~40px-tall hit target. */
-  padding: 12px 0;
-  transition: color 120ms linear;
-}
-.opt-rail-site:hover {
-  color: var(--orange);
-}
-/* Underline slides in from the left on hover, transform-only, interruptible. */
-.opt-rail-site::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 9px;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
-}
-.opt-rail-site:hover::after {
-  transform: scaleX(1);
-}
-.opt-rail-social {
-  margin-left: auto;
-  display: flex;
-  /* 6px gap: each icon's hit-area pseudo extends 3px sideways, so the two
-     targets touch but never overlap. */
-  gap: 6px;
-}
-.opt-rail-social-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
-  color: var(--muted);
-  transition: color 120ms linear, background-color 120ms linear,
-    translate 150ms ease-out, scale 150ms ease-out;
-}
-/* Invisible hit-area extension: 26px visual → 40px-tall clickable target. */
-.opt-rail-social-btn::before {
-  content: "";
-  position: absolute;
-  inset: -7px -3px;
-}
-.opt-rail-social-btn svg {
-  width: 15px;
-  height: 15px;
-}
-.opt-rail-social-btn:hover {
-  color: var(--ink);
-  background: rgba(255, 255, 255, 0.04);
-  translate: 0 -1px;
-}
-.opt-rail-social-btn:active {
-  scale: 0.96;
-}
-/* Community that does not exist yet: dimmed, not clickable (no href), only
-   the localised "coming soon" tooltip. options.ts lifts the state once the
-   URL constant is filled in. */
-.opt-rail-social-btn.is-soon {
-  opacity: 0.45;
-  cursor: default;
-}
-.opt-rail-social-btn.is-soon:hover {
-  color: var(--muted);
-  background: none;
-  translate: none;
-}
-.opt-rail-social-btn.is-soon:active {
-  scale: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .opt-rail-site,
-  .opt-rail-social {
-    animation: none;
-  }
-  .opt-rail-social-btn:hover {
-    translate: none;
-  }
-}
-
-/* ──────── MAIN ──────── */
 .opt-main {
-  padding: 28px 36px;
+  padding: 24px;
   overflow: auto;
   max-width: 760px;
 }
 
-/* No visible scrollbars anywhere in the page (popup, drawer, options tab),
-   content still scrolls with the wheel/trackpad, the bar itself never shows. */
 html,
 body,
 .opt-main,
 .opt-rail {
-  scrollbar-width: none; /* Firefox */
+  scrollbar-width: none;
 }
 html::-webkit-scrollbar,
 body::-webkit-scrollbar,
 .opt-main::-webkit-scrollbar,
 .opt-rail::-webkit-scrollbar {
-  display: none; /* Chromium */
+  display: none;
 }
 
 .opt-section {
@@ -393,13 +308,6 @@ body::-webkit-scrollbar,
   text-wrap: pretty;
 }
 
-.opt-links {
-  display: flex;
-  gap: 14px;
-  margin: 10px 0;
-  font-size: 13px;
-}
-
 .opt-caution {
   display: flex;
   gap: 9px;
@@ -408,7 +316,7 @@ body::-webkit-scrollbar,
   padding: 11px 13px;
   background: rgba(255, 184, 0, 0.08);
   border: 1px solid rgba(255, 184, 0, 0.22);
-  border-radius: 10px;
+  border-radius: 8px;
   font-size: 12.5px;
   color: #c9b56a;
   line-height: 1.5;
@@ -419,16 +327,15 @@ body::-webkit-scrollbar,
   margin-top: 1px;
 }
 
-/* ──────── SETTING ROW ──────── */
 .setting-row {
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  padding: 16px 20px;
+  padding: 16px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  margin-bottom: 10px;
+  border-radius: 8px;
+  margin-bottom: 8px;
 }
 .setting-row--cluster {
   flex-direction: column;
@@ -436,12 +343,9 @@ body::-webkit-scrollbar,
   gap: 10px;
 }
 
-/* Master kill-switch: always visible above the sections, visually louder than
-   an ordinary setting row so it reads as THE switch that turns Prefire off. */
 .setting-row--master {
   border-color: var(--orange-edge);
-  background: linear-gradient(180deg, rgba(255, 85, 0, 0.07), rgba(255, 85, 0, 0.02)),
-    var(--surface);
+  background: var(--bg);
   margin-bottom: 24px;
 }
 .setting-row--master .setting-title {
@@ -449,11 +353,9 @@ body::-webkit-scrollbar,
 }
 .setting-row--master.is-off {
   border-color: rgba(230, 57, 70, 0.45);
-  background: linear-gradient(180deg, rgba(230, 57, 70, 0.08), rgba(230, 57, 70, 0.02)),
-    var(--surface);
+  background: var(--bg);
 }
-/* Everything else sleeps while the extension is off, dim the sections (still
-   clickable: feature toggles can be adjusted before switching back on). */
+
 body.pf-ext-off .opt-section {
   opacity: 0.45;
 }
@@ -464,8 +366,8 @@ body.pf-ext-off .opt-section {
 }
 
 .setting-title {
-  font-size: 14.5px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
   margin: 0 0 4px;
   color: var(--ink);
   display: flex;
@@ -482,18 +384,11 @@ body.pf-ext-off .opt-section {
   text-wrap: pretty;
 }
 
-.setting-control-row {
-  display: flex;
-  gap: 8px;
-  margin-top: 10px;
-  align-items: center;
-}
-
 .setting-input {
   flex: 1;
   background: var(--bg-deep);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 4px;
   padding: 9px 12px;
   color: var(--ink);
   font: inherit;
@@ -505,13 +400,7 @@ body.pf-ext-off .opt-section {
   border-color: var(--orange-edge);
   background: #050505;
 }
-.setting-input--mono {
-  font-family: var(--mono);
-  font-size: 12px;
-}
 
-/* Per-map messages for the position picker: a grid of cards using FACEIT's
- * votable cover art, with the name over the art and the message field below. */
 .map-messages {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -520,33 +409,32 @@ body.pf-ext-off .opt-section {
 }
 .map-messages .map-card {
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 8px;
   overflow: hidden;
   background: var(--bg-deep);
   transition-property: border-color;
   transition-duration: 0.12s;
   transition-timing-function: ease;
 }
-/* Focus in the field highlights the whole tile: the field occupies only the
- * bottom strip of a card, and an outline inside it alone was not enough to find
- * the active map among eight. */
+
 .map-messages .map-card:focus-within {
   border-color: var(--orange-edge);
 }
 @media (prefers-reduced-motion: reduce) {
-  .map-messages .map-card { transition: none; }
+  .map-messages .map-card {
+    transition: none;
+  }
 }
 .map-messages .map-thumb {
   position: relative;
-  /* The height comes from a padding trick rather than aspect-ratio, so the card
-   * holds its shape before the art loads and in older engines. */
+
   height: 0;
   padding-top: 44%;
   background-color: #14161b;
   background-size: cover;
   background-position: center;
 }
-/* The scrim only sits under artwork; on an empty tile it is redundant. */
+
 .map-messages .map-thumb.has-art::after {
   content: "";
   position: absolute;
@@ -565,9 +453,7 @@ body.pf-ext-off .opt-section {
   text-transform: uppercase;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
 }
-/* A map FACEIT serves no art for (it has dropped out of the pool) gets no card:
- * an empty tile would read as broken. The message field stays in the DOM, so
- * saved text survives a rotation of the pool. */
+
 .map-messages .map-card.is-artless {
   display: none;
 }
@@ -578,8 +464,7 @@ body.pf-ext-off .opt-section {
   border-radius: 0;
   background: transparent;
 }
-/* Outline the frame itself: on a field with no side borders, highlighting the
- * border-color left a one-pixel line at the top and focus was barely visible. */
+
 .map-messages .map-msg:focus {
   outline: 1px solid var(--orange);
   outline-offset: -1px;
@@ -587,19 +472,6 @@ body.pf-ext-off .opt-section {
   background: #050505;
 }
 
-.dev-tag {
-  font-family: var(--mono);
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--red);
-  background: var(--red-dim);
-  padding: 2px 7px;
-  border-radius: 4px;
-  text-transform: uppercase;
-}
-
-/* ──────── CONTROLS ──────── */
 .switch {
   width: 38px;
   height: 22px;
@@ -631,18 +503,11 @@ body.pf-ext-off .opt-section {
   transform: translateX(16px);
 }
 
-/* A setting row that depends on another toggle (e.g. the auto-accept delay
-   slider while auto-accept is off): same 0.45 dimming the master kill-switch
-   uses for sleeping sections, plus real inertness. */
 .setting-row.is-disabled {
   opacity: 0.45;
   pointer-events: none;
 }
 
-/* Compact native <select> in a row's right column, on the same rhythm as the
-   toggles: meta on the left, control on the right, vertically centred. The
-   chevron is an inline data URI, because this page runs in an iframe on
-   faceit.com and must not pull in external resources. */
 .setting-select {
   flex-shrink: 0;
   align-self: center;
@@ -652,7 +517,7 @@ body.pf-ext-off .opt-section {
     url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239a9a9a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
     no-repeat right 10px center;
   border: 1px solid var(--line-strong);
-  border-radius: 8px;
+  border-radius: 4px;
   padding: 7px 30px 7px 12px;
   color: var(--ink);
   font: inherit;
@@ -672,8 +537,7 @@ body.pf-ext-off .opt-section {
 .setting-select:disabled {
   cursor: default;
 }
-/* The dropdown list is drawn by the user agent: the dark background is set
-   explicitly so the options do not flash white. */
+
 .setting-select option {
   background: var(--surface-2);
   color: var(--ink);
@@ -688,9 +552,12 @@ body.pf-ext-off .opt-section {
   gap: 0;
   flex-shrink: 0;
   margin-top: 4px;
+  flex-wrap: wrap;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 .seg-radio button {
-  padding: 6px 14px;
+  padding: 6px 10px;
   border: none;
   background: transparent;
   cursor: pointer;
@@ -698,9 +565,11 @@ body.pf-ext-off .opt-section {
   font: inherit;
   font-size: 12.5px;
   font-weight: 500;
-  /* Concentric: the 8px wrapper minus 3px of padding = 5px. */
+
   border-radius: 5px;
-  transition: color 120ms linear, background-color 120ms linear,
+  transition:
+    color 120ms linear,
+    background-color 120ms linear,
     transform 120ms ease;
   font-family: var(--sans);
 }
@@ -712,7 +581,7 @@ body.pf-ext-off .opt-section {
 }
 .seg-radio button.is-on {
   background: var(--orange);
-  color: #000;
+  color: var(--ink);
   font-weight: 600;
 }
 
@@ -721,17 +590,22 @@ body.pf-ext-off .opt-section {
   background: var(--surface-2);
   color: var(--ink-2);
   border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 8px 14px;
+  border-radius: 4px;
+  padding: 8px 16px;
+  text-transform: uppercase;
+  min-height: 32px;
   font-family: var(--sans);
-  font-size: 12.5px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  transition: color 120ms linear, background-color 120ms linear,
-    border-color 120ms linear, transform 120ms ease;
+  transition:
+    color 120ms linear,
+    background-color 120ms linear,
+    border-color 120ms linear,
+    transform 120ms ease;
   box-sizing: border-box;
 }
 .btn:hover {
@@ -742,91 +616,7 @@ body.pf-ext-off .opt-section {
 .btn:active {
   transform: scale(0.96);
 }
-.btn--primary {
-  background: var(--orange);
-  color: #000;
-  border-color: var(--orange);
-  font-weight: 600;
-}
-.btn--primary:hover {
-  background: var(--orange-strong);
-  border-color: var(--orange-strong);
-  color: #000;
-}
-.btn--icon {
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  justify-content: center;
-}
-.btn svg {
-  width: 14px;
-  height: 14px;
-}
 
-/* ──────── STATUS ──────── */
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px 5px 8px;
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 600;
-  background: var(--surface-2);
-  color: var(--muted);
-  flex-shrink: 0;
-}
-.status-pill .dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--muted-2);
-}
-.status-pill.is-ok {
-  color: var(--success);
-  background: rgba(0, 213, 99, 0.1);
-}
-.status-pill.is-ok .dot {
-  background: var(--success);
-}
-.status-pill.is-warn {
-  color: var(--warn);
-  background: rgba(255, 184, 0, 0.1);
-}
-.status-pill.is-warn .dot {
-  background: var(--warn);
-}
-.status-pill.is-err {
-  color: var(--red);
-  background: var(--red-dim);
-}
-.status-pill.is-err .dot {
-  background: var(--red);
-}
-
-.opt-actions {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 18px;
-}
-
-.status-msg {
-  font-size: 12.5px;
-  color: var(--muted);
-}
-.status-msg.is-ok {
-  color: var(--success);
-}
-.status-msg.is-err {
-  color: var(--red);
-}
-
-/* ──────── EMBEDDED (settings drawer) ──────── */
-/* When framed inside the in-page settings drawer, the page sizes to its content
-   instead of filling the viewport, so the drawer can hug it. Grid stretch keeps
-   the rail the same height as the active section's content. */
 html.pf-embedded,
 html.pf-embedded body {
   min-height: 0;
@@ -836,26 +626,80 @@ html.pf-embedded .opt-shell {
 }
 html.pf-embedded .opt-rail {
   height: auto;
+  max-height: 100dvh;
 }
-
-/* ─── Online chip ─── */
-.online-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  color: #b8f5c8;
-}
-/* `display:inline-flex` above beats the UA's `[hidden] { display:none }`, so
-   the chip used to render a phantom "0 online" while telemetry is dormant.
-   Re-assert the hidden semantics explicitly. */
-.online-chip[hidden] {
+html.pf-embedded .opt-brand {
   display: none;
 }
-.online-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #38d36a;
-  box-shadow: 0 0 6px #38d36a;
+.opt-rail-item:focus-visible,
+.btn:focus-visible,
+.switch:focus-visible,
+.seg-radio button:focus-visible {
+  outline: 2px solid var(--orange-strong);
+  outline-offset: 2px;
+}
+.setting-row:has(.seg-radio) {
+  flex-wrap: wrap;
+}
+.setting-row:has(.seg-radio) .setting-meta {
+  flex-basis: 185px;
+}
+@media (max-width: 685px) {
+  .opt-shell {
+    display: block;
+  }
+  .opt-rail,
+  html.pf-embedded .opt-rail {
+    position: static;
+    height: auto;
+    max-height: none;
+    padding: 8px 12px;
+    flex-flow: row wrap;
+    gap: 6px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .opt-rail-section,
+  .opt-rail-badge {
+    display: none;
+  }
+  .opt-rail-item {
+    margin: 0;
+    min-height: 34px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .opt-brand {
+    width: 100%;
+    padding: 2px 0;
+  }
+  .opt-main {
+    padding: 16px 12px;
+  }
+  .setting-row {
+    padding: 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .setting-meta {
+    flex-basis: 145px;
+  }
+  .setting-row--cluster .setting-meta {
+    flex-basis: auto;
+  }
+  .setting-select {
+    max-width: 100%;
+  }
+  .map-messages {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opt-rail-item,
+  .switch,
+  .switch::after,
+  .btn,
+  .seg-radio button {
+    transition: none;
+  }
 }

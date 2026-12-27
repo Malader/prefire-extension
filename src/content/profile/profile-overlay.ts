@@ -3,11 +3,7 @@ import type {
   PlayerMapProfileResponse,
   PublicMapsListResponse,
 } from "../../shared/api-types";
-import {
-  BETA_MAPS,
-  SETTINGS_STORAGE_KEY,
-  SUPPORTED_PHASES,
-} from "../../shared/constants";
+import { BETA_MAPS, SETTINGS_STORAGE_KEY } from "../../shared/constants";
 import { sendMessage } from "../../shared/messaging";
 import { t } from "../../shared/i18n";
 import {
@@ -19,17 +15,28 @@ import { attachSoonTip } from "../shared/soon-tip";
 import { decodeGrid } from "../../render/grid-decoder";
 import { renderHeatmap } from "../../render/heatmap-canvas";
 import { renderPlayerCard } from "../../render/player-card";
-import { resolveBackendUrl } from "../../render/replay-launcher";
 import { createReplayEmbed, type ReplayEmbed } from "../shared/replay-embed";
 import { loadRadarImage } from "../../render/radar-loader";
 import { escapeHtml, escapeAttr, safeAvatarUrl } from "../../shared/sanitize";
 import { humanizeError } from "../../shared/humanize-error";
+import { mountOverlayShell, type OverlayShell, type OverlayShellConfig } from "../shared/overlay-shell";
 import {
-  mountOverlayShell,
-  type OverlayShell,
-  type OverlayShellConfig,
-} from "../shared/overlay-shell";
-import { track } from "../shared/track";
+  cachedProfile,
+  fetchPlayerSeason,
+  fetchSeasons,
+  isRateLimited,
+  msUntilFamilyFree,
+  SEASON_LOOKBACK_GAP_MS,
+  type SeasonInfo,
+} from "../room/faceit-internal-api";
+import {
+  activeSeason,
+  buildSeasonEloView,
+  earlierSeasons,
+  summarizePrevSeason,
+  type PrevSeasonLookup,
+  type SeasonEloView,
+} from "./season-elo";
 
 interface FaceitPlayerInfo {
   player_id: string;
@@ -38,44 +45,29 @@ interface FaceitPlayerInfo {
   country?: string;
   level?: number;
   elo?: number;
-  verified?: boolean;
 }
 
 type PhaseFamily = "opening" | "mid" | "late";
-/** A single grid side (matches the `${family}_grid_${side}` API keys). */
-type Side = "ct" | "t";
-/** What the side segment offers: one side, or both layers on one canvas. */
-type SideChoice = Side | "both";
 
+type Side = "ct" | "t";
+
+type SideChoice = Side | "both";
 const SIDE_CHOICES: SideChoice[] = ["ct", "t", "both"];
 
-/** Segment-button caption of a side choice. */
 function sideButtonLabel(side: SideChoice): string {
-  // CT and T are jargon and stay as they are; "both sides" is localised, as in
-  // the settings.
   return side === "both" ? t("controls.bothShort") : side.toUpperCase();
 }
 
-/** Heatmap-heading label of a side choice ("both" renders CT+T on one canvas). */
 function sideLabel(side: SideChoice): string {
   return side === "both" ? "CT+T" : side.toUpperCase();
 }
 
-/**
- * «Default side» (options → profileDefaultSide): which side segment the
- * overlay starts on. Read straight from chrome.storage.local (no service
- * worker round-trip); missing/unreadable blob falls back to the advertised
- * default, both.
- */
 async function readDefaultSide(): Promise<SideChoice> {
   try {
     const got = await chrome.storage.local.get(SETTINGS_STORAGE_KEY);
-    const blob = got?.[SETTINGS_STORAGE_KEY];
-    const v =
-      blob && typeof blob === "object"
-        ? (blob as { profileDefaultSide?: unknown }).profileDefaultSide
-        : undefined;
-    return v === "ct" || v === "t" || v === "both" ? v : "both";
+    const settings = got[SETTINGS_STORAGE_KEY] as { profileDefaultSide?: unknown } | undefined;
+    const side = settings?.profileDefaultSide;
+    return side === "ct" || side === "t" ? side : "both";
   } catch {
     return "both";
   }
@@ -90,10 +82,8 @@ interface ProfileOverlayState {
   profile: PlayerMapProfileResponse | null;
   phaseFamily: PhaseFamily;
   side: SideChoice;
-  /** The live embedded tactical-map viewer. It holds a window listener and a
-   * timer, so it must be torn down through destroy(), never by clearing
-   * innerHTML. */
   replayEmbed: ReplayEmbed | null;
+  seasonView: SeasonEloView | null;
   destroyed: boolean;
 }
 
@@ -112,6 +102,7 @@ export async function mountProfileOverlay(
     phaseFamily: "opening",
     side: await readDefaultSide(),
     replayEmbed: null,
+    seasonView: null,
     destroyed: false,
   };
 
@@ -123,45 +114,16 @@ export async function mountProfileOverlay(
     }
   });
   destroyObserver.observe(document.body, { childList: true, subtree: false });
-
   shell.setStatus("neutral", t("status.loading"));
-
-  // ─── Resolve FACEIT player ───
-  try {
-    const lookup = await sendMessage<FaceitPlayerInfo | null>({
-      kind: "get_player_id_by_nickname",
-      nickname,
-    });
-    if (state.destroyed) return shell;
-    if (!lookup.ok) {
-      renderErrorState(state, t("profile.err.faceitLoad"), humanizeError(lookup.error));
-      shell.setStatus("err", "FACEIT");
-      return shell;
-    }
-    if (!lookup.data) {
-      renderErrorState(
-        state,
-        t("profile.err.playerNotFoundTitle"),
-        t("profile.err.playerNotFoundBody"),
-      );
-      shell.setStatus("err", t("status.noData"));
-      return shell;
-    }
-    state.player = lookup.data;
-  } catch (e) {
-    renderErrorState(state, t("profile.err.faceitLoad"), humanizeError(e));
-    shell.setStatus("err", "FACEIT");
-    return shell;
-  }
-
-  // ─── Render identity card immediately while map list loads ───
+  // The profile header can use cached FACEIT data. The map below always uses sample data.
+  state.player = (await cachedProfile(nickname)) ?? { nickname, player_id: "" };
+  if (state.destroyed) return shell;
+  void loadSeasonElo(state);
   renderIdentity(state);
   appendSkeleton(state);
   shell.setStatus("neutral", t("status.maps"));
-
-  // ─── Fetch maps list ───
   try {
-    const maps = await sendMessage<PublicMapsListResponse>({ kind: "list_maps" });
+    const maps = await sendMessage({ kind: "list_maps" });
     if (state.destroyed) return shell;
     if (!maps.ok) {
       renderErrorState(state, t("profile.err.serviceTitle"), humanizeError(maps.error));
@@ -174,14 +136,10 @@ export async function mountProfileOverlay(
     shell.setStatus("err", t("status.noConnection"));
     return shell;
   }
-
-  shell.setStatus("ok", "live");
+  shell.setStatus("warn", "DEMO");
   renderMain(state);
-  track("profile_overlay_shown");
 
-  // Restore last-viewed map for this player if available; else pick the first
-  // map with radar.
-  const lastMapKey = `prefire_last_map_${state.player?.player_id ?? state.nickname}`;
+  const lastMapKey = `prefire_last_map_${state.player?.player_id || state.nickname}`;
   let chosenMap: string | undefined;
   try {
     const remembered = await chrome.storage.local.get(lastMapKey);
@@ -193,29 +151,20 @@ export async function mountProfileOverlay(
     ) {
       chosenMap = last;
     }
-  } catch {
-    /* ignore */
-  }
+  } catch {}
   if (!chosenMap) {
-    chosenMap = state.maps?.maps.find(
-      (m) => m.has_radar && BETA_MAPS.has(m.name.toLowerCase()),
-    )?.name;
+    chosenMap = state.maps?.maps.find((m) => m.has_radar && BETA_MAPS.has(m.name.toLowerCase()))?.name;
   }
   if (chosenMap) {
     void selectMap(state, chosenMap);
   }
-
   return shell;
 }
-
-// ─── Builders ────────────────────────────────────────────
 
 function clearBody(state: ProfileOverlayState): void {
   state.shell.body.innerHTML = "";
 }
 
-/** Tear down the live tactical-map embed. Clearing innerHTML would remove it
- *  from the DOM but leave its window listener and timer running. */
 function dropReplayEmbed(state: ProfileOverlayState): void {
   state.replayEmbed?.destroy();
   state.replayEmbed = null;
@@ -223,25 +172,23 @@ function dropReplayEmbed(state: ProfileOverlayState): void {
 
 function renderIdentity(state: ProfileOverlayState): void {
   clearBody(state);
+
   const id = document.createElement("div");
   id.className = "id-card";
+
   const p = state.player;
-  // nickname/country are attacker-controlled FACEIT API strings, escape before
-  // they reach innerHTML (level/elo are typed numbers and safe).
   const initials = escapeHtml((p?.nickname || state.nickname).slice(0, 2));
   const lvlBadge = p?.level ? `<span class="lvl-badge">${p.level}</span>` : "";
   const eloPill = p?.elo ? `<span class="elo">${p.elo} ELO</span>` : "";
   const country = p?.country ? `· ${escapeHtml(p.country.toUpperCase())}` : "";
-  const verified = p?.verified ? `<span class="verified">✓</span>` : "";
   const avatarUrl = safeAvatarUrl(p?.avatar);
   const avatarStyle = avatarUrl
     ? `style="background-image:url('${escapeAttr(avatarUrl)}');background-color:transparent;color:transparent"`
     : "";
-
   id.innerHTML = `
     <div class="id-avatar" ${avatarStyle}>${initials}${lvlBadge}</div>
     <div class="id-meta">
-      <div class="id-name">${escapeHtml(p?.nickname || state.nickname)}${verified}</div>
+      <div class="id-name">${escapeHtml(p?.nickname || state.nickname)}</div>
       <div class="id-sub">
         ${eloPill}
         <span>${country}</span>
@@ -249,6 +196,170 @@ function renderIdentity(state: ProfileOverlayState): void {
     </div>
   `;
   state.shell.body.appendChild(id);
+  paintSeasonBadge(state);
+}
+
+async function readSeasonPeakEnabled(): Promise<boolean> {
+  try {
+    const got = await chrome.storage.local.get(SETTINGS_STORAGE_KEY);
+    const settings = got[SETTINGS_STORAGE_KEY] as { seasonPeakEnabled?: unknown } | undefined;
+    return settings?.seasonPeakEnabled !== false;
+  } catch (e) {
+    console.warn("[prefire] season peak setting unreadable, assuming on:", e);
+    return true;
+  }
+}
+
+function prevCaption(view: { prevUnknown: boolean; prevScanned: number }): string {
+  if (view.prevUnknown) {
+    return `<span class="season-prev">${escapeHtml(t("profile.season.prevUnavailable"))}</span>`;
+  }
+  if (view.prevScanned === 0) return "";
+  return `<span class="season-prev">${escapeHtml(t("profile.season.prevUnknown", { n: view.prevScanned }))}</span>`;
+}
+
+function formatDelta(drop: number): string {
+  return `\u2212${Math.abs(drop)}`;
+}
+
+function seasonBadgeHtml(view: SeasonEloView | null): string {
+  if (!view) return "";
+  if (view.kind === "calibrating") {
+    const counted = view.played !== null;
+    const pill =
+      `<span class="season calibrating" title="${escapeAttr(
+        counted
+          ? t("profile.season.calibratingTitle", {
+              n: view.seasonNumber,
+              played: view.played ?? 0,
+              required: view.required,
+            })
+          : t("profile.season.calibratingTitleNoCount", { n: view.seasonNumber }),
+      )}">` +
+      `${escapeHtml(
+        counted
+          ? t("profile.season.calibrating", {
+              played: view.played ?? 0,
+              required: view.required,
+            })
+          : t("profile.season.calibratingNoCount"),
+      )}</span>`;
+
+    const prev = view.prev
+      ? `<span class="season-prev" title="${escapeAttr(
+          t("profile.season.prevTitle", {
+            n: view.prev.number,
+            final: view.prev.final,
+            peak: view.prev.peak,
+          }),
+        )}">${escapeHtml(t("profile.season.prev", { n: view.prev.number, peak: view.prev.peak }))}</span>`
+      : prevCaption(view);
+    return pill + prev;
+  }
+  if (view.atPeak) {
+    return (
+      `<span class="season at-peak" title="${escapeAttr(t("profile.season.atPeakTitle", { n: view.seasonNumber, peak: view.peak }))}">` +
+      `${escapeHtml(t("profile.season.atPeak", { peak: view.peak }))}</span>`
+    );
+  }
+  return (
+    `<span class="season" title="${escapeAttr(
+      t("profile.season.dropTitle", {
+        n: view.seasonNumber,
+        peak: view.peak,
+        current: view.current,
+        delta: formatDelta(view.drop),
+      }),
+    )}">` +
+    `${escapeHtml(t("profile.season.drop", { n: view.seasonNumber, peak: view.peak }))}` +
+    `<span class="delta">${escapeHtml(formatDelta(view.drop))}</span></span>`
+  );
+}
+
+function paintSeasonBadge(state: ProfileOverlayState): void {
+  const sub = state.shell.body.querySelector(".id-sub");
+  if (!sub) return;
+  const view = state.seasonView;
+  paintSeasonGroup(sub, view ? JSON.stringify(view) : "", seasonBadgeHtml(view));
+}
+
+function paintSeasonGroup(sub: Element, sig: string, html: string): void {
+  const existing = sub.querySelector<HTMLElement>('[data-season="badge"]');
+  if ((existing?.dataset.sig ?? "") === sig) return;
+  existing?.remove();
+  if (!html) return;
+  const box = document.createElement("span");
+  box.className = "season-group";
+  box.dataset.season = "badge";
+  box.dataset.sig = sig;
+  box.innerHTML = html;
+
+  const after = sub.querySelector(".elo");
+  if (after) after.insertAdjacentElement("afterend", box);
+  else sub.insertAdjacentElement("afterbegin", box);
+}
+
+const PREV_SEASON_LOOKBACK = 3;
+const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
+
+async function findLastPlayedSeason(
+  state: ProfileOverlayState,
+  playerId: string,
+  candidates: readonly SeasonInfo[],
+): Promise<PrevSeasonLookup | null> {
+  const recentSeasons = candidates.slice(0, PREV_SEASON_LOOKBACK);
+  let scanned = 0;
+  for (const info of recentSeasons) {
+    if (state.destroyed || isRateLimited("match-rounds")) break;
+    const waitMs = msUntilFamilyFree("match-rounds", SEASON_LOOKBACK_GAP_MS);
+    if (waitMs > 0) await sleep(waitMs);
+    if (state.destroyed) return null;
+    const data = await fetchPlayerSeason(playerId, info.seasonId);
+    if (state.destroyed) return null;
+    if (data === null) break;
+    if (data.eloHistory === null) break;
+    if (data.eloHistory.length === 0 && data.matches !== 0) break;
+    scanned++;
+
+    const summary = summarizePrevSeason(info, data);
+    if (summary) return { summary, scanned };
+  }
+  // Only a completed search can confirm that no previous rating is available.
+  return scanned === recentSeasons.length ? { summary: null, scanned } : null;
+}
+
+async function loadSeasonElo(state: ProfileOverlayState): Promise<void> {
+  const playerId = state.player?.player_id;
+  if (!playerId) return;
+  if (!(await readSeasonPeakEnabled())) return;
+  if (state.destroyed) return;
+  try {
+    const seasons = await fetchSeasons();
+    if (state.destroyed || !seasons) return;
+    const active = activeSeason(seasons);
+    if (!active) return;
+    const activeData = await fetchPlayerSeason(playerId, active.seasonId);
+    if (state.destroyed || !activeData) return;
+    let prev: PrevSeasonLookup | null = { summary: null, scanned: 0 };
+    if (activeData.isCalibrating) {
+      prev = await findLastPlayedSeason(state, playerId, earlierSeasons(seasons, active));
+      if (state.destroyed) return;
+    }
+    state.seasonView = buildSeasonEloView({
+      activeInfo: active,
+      activeData,
+      prev,
+      liveElo: state.player?.elo ?? null,
+    });
+  } catch (e) {
+    console.warn("[prefire] season elo fetch failed:", e);
+    return;
+  }
+  try {
+    if (state.seasonView) paintSeasonBadge(state);
+  } catch (e) {
+    console.warn("[prefire] season badge render failed:", e);
+  }
 }
 
 function appendSkeleton(state: ProfileOverlayState): void {
@@ -268,13 +379,11 @@ function appendSkeleton(state: ProfileOverlayState): void {
 function renderMain(state: ProfileOverlayState): void {
   renderIdentity(state);
 
-  // Map tabs: beta maps first, the rest marked as coming later via a tooltip.
   const tabs = document.createElement("div");
   tabs.className = "map-tabs";
+
   const sortedMaps = [...(state.maps?.maps ?? [])].sort(
-    (a, b) =>
-      Number(BETA_MAPS.has(b.name.toLowerCase())) -
-      Number(BETA_MAPS.has(a.name.toLowerCase())),
+    (a, b) => Number(BETA_MAPS.has(b.name.toLowerCase())) - Number(BETA_MAPS.has(a.name.toLowerCase())),
   );
   for (const m of sortedMaps) {
     const inBeta = BETA_MAPS.has(m.name.toLowerCase());
@@ -296,10 +405,10 @@ function renderMain(state: ProfileOverlayState): void {
   }
   state.shell.body.appendChild(tabs);
 
-  // Phase + side controls
   const phaseRow = document.createElement("div");
   phaseRow.className = "ctrl-row";
   phaseRow.innerHTML = `<span class="ctrl-label">${escapeHtml(t("controls.phase"))}</span>`;
+
   const phaseSeg = document.createElement("div");
   phaseSeg.className = "seg";
   for (const family of ["opening", "mid", "late"] as PhaseFamily[]) {
@@ -319,16 +428,13 @@ function renderMain(state: ProfileOverlayState): void {
   const sideRow = document.createElement("div");
   sideRow.className = "ctrl-row";
   sideRow.innerHTML = `<span class="ctrl-label">${escapeHtml(t("controls.side"))}</span>`;
+
   const sideSeg = document.createElement("div");
   sideSeg.className = `seg side-${state.side}`;
-  // Marker so refreshControls finds the side segment without matching the
-  // (now localised) label text.
   sideSeg.dataset.seg = "side";
   for (const s of SIDE_CHOICES) {
     const b = document.createElement("button");
     b.textContent = sideButtonLabel(s);
-    // refreshControls matches side buttons on this marker (not on text,
-    // the caption "BOTH" differs from the heading label "CT+T").
     b.dataset.side = s;
     if (state.side === s) b.classList.add("on");
     b.addEventListener("click", () => {
@@ -341,14 +447,12 @@ function renderMain(state: ProfileOverlayState): void {
   sideRow.appendChild(sideSeg);
   state.shell.body.appendChild(sideRow);
 
-  // Content area placeholder, selectMap fills it
   const content = document.createElement("div");
   content.className = "content-area";
   content.style.display = "flex";
   content.style.flexDirection = "column";
   content.style.gap = "12px";
   state.shell.body.appendChild(content);
-
   if (!state.selectedMap) {
     const hint = document.createElement("div");
     hint.className = "empty-state";
@@ -384,13 +488,10 @@ async function selectMap(state: ProfileOverlayState, mapName: string): Promise<v
   if (!state.player) return;
   state.selectedMap = mapName;
   refreshControls(state);
-  // Persist last-viewed map for this player so we land on it next time.
   try {
-    const lastMapKey = `prefire_last_map_${state.player.player_id}`;
+    const lastMapKey = `prefire_last_map_${state.player.player_id || state.nickname}`;
     await chrome.storage.local.set({ [lastMapKey]: mapName });
-  } catch {
-    /* ignore */
-  }
+  } catch {}
   const content = ensureContent(state);
   dropReplayEmbed(state);
   content.innerHTML = `
@@ -400,25 +501,15 @@ async function selectMap(state: ProfileOverlayState, mapName: string): Promise<v
   `;
   state.shell.setStatus("neutral", t("status.loading"));
   try {
-    const res = await sendMessage<PlayerMapProfileResponse>({
+    const res = await sendMessage({
       kind: "get_player_profile",
-      player_id: state.player.player_id,
       map_name: mapName,
-      phases: [...SUPPORTED_PHASES],
     });
-    // Stale-response guard: a second selectMap may have raced this one, the
-    // slower (older) response must not overwrite the newer map's render (same
-    // pattern as loadAllPlayers in ../room/room-overlay.ts).
     if (state.destroyed || state.selectedMap !== mapName) return;
     if (!res.ok) {
-      // A concurrent selectMap for the same map may have created an embed
-      // already. Kill its listener and timer before removing the DOM, otherwise
-      // both would outlive the wipe.
       dropReplayEmbed(state);
       content.innerHTML = "";
       if (res.error === "PROFILE_NOT_FOUND") {
-        // Genuine unknown route/player (the endpoint no longer 404s for a
-        // missing profile, that arrives as a 200 `empty` handled below).
         renderEmptyMapState(state, content, mapName);
       } else {
         content.appendChild(makeErrorState(t("profile.err.loadFailedTitle"), humanizeError(res.error)));
@@ -427,18 +518,12 @@ async function selectMap(state: ProfileOverlayState, mapName: string): Promise<v
       return;
     }
     state.profile = res.data;
-    dropReplayEmbed(state); // same-map race: tear the embed down before wiping the DOM
+    dropReplayEmbed(state);
     content.innerHTML = "";
 
-    // Read-time status drives the honest empty/building states. The heatmap is
-    // gated on grid data (res.data.radar, from stored replay tracks OR read-time
-    // features), NOT on the textual profile: a player can have stored movement
-    // yet no compatible features (e.g. after a feature_version bump). Stats render
-    // only when features exist; the heatmap renders whenever grids arrived.
     const pres = readProfilePresentation(res.data);
     const hasHeatmap = !!res.data.radar;
     if (!pres.hasFeatures && !hasHeatmap) {
-      // Nothing to draw at all: no feature profile and no stored-track heatmap.
       if (pres.status === "empty") {
         renderEmptyMapState(state, content, mapName);
       } else {
@@ -449,12 +534,15 @@ async function selectMap(state: ProfileOverlayState, mapName: string): Promise<v
       }
       return;
     }
+    state.shell.setStatus("warn", "DEMO");
 
-    state.shell.setStatus("ok", "live");
+    const mark = document.createElement("strong");
+    mark.className = "build-chip";
+    mark.textContent = "DEMO · " + t("demo.sample");
+    content.appendChild(mark);
     if (pres.hasFeatures) {
       content.appendChild(renderPlayerCard(res.data));
     }
-    // Honest progress line for a still-building (or ready-with-pending) profile.
     const progress = profileProgressLine(pres);
     if (progress) {
       const chip = document.createElement("div");
@@ -462,14 +550,12 @@ async function selectMap(state: ProfileOverlayState, mapName: string): Promise<v
       chip.textContent = progress;
       content.appendChild(chip);
     }
-
-    // Heatmap card, directly under the phase and side controls that drive it.
     if (res.data.radar) {
       const card = document.createElement("div");
       card.className = "heatmap-card";
       card.innerHTML = `
         <div class="heatmap-head">
-          <h4>${state.phaseFamily} · ${escapeHtml(mapName)} · ${sideLabel(state.side)}</h4>
+          <h4>DEMO · ${state.phaseFamily} · ${escapeHtml(mapName)} · ${sideLabel(state.side)}</h4>
           <div class="right"></div>
         </div>
         <div class="heatmap-canvas-wrap"><canvas></canvas></div>
@@ -477,29 +563,14 @@ async function selectMap(state: ProfileOverlayState, mapName: string): Promise<v
       content.appendChild(card);
       await renderHeatmapForState(state);
     }
-
-    // ───── Tactical map: an embedded collapsible viewer showing movement and
-    // grenades over the last N matches, placed below the heatmap ─────
-    try {
-      const backendBase = await resolveBackendUrl();
-      if (!state.destroyed && state.selectedMap === mapName && state.player) {
-        // Re-selecting the same map may have arrived concurrently, leaving the
-        // previous embed's listener and timer alive. Tear it down first.
-        dropReplayEmbed(state);
-        state.replayEmbed = createReplayEmbed({
-          backendBase,
-          player: state.player.nickname || state.nickname,
-          playerId: state.player.player_id,
-          map: mapName,
-        });
-        content.appendChild(state.replayEmbed.el);
-      }
-    } catch {
-      /* the embed is best-effort; never block the profile render */
+    if (!state.destroyed && state.selectedMap === mapName) {
+      dropReplayEmbed(state);
+      state.replayEmbed = createReplayEmbed();
+      content.appendChild(state.replayEmbed.el);
     }
   } catch (e) {
-    if (state.destroyed || state.selectedMap !== mapName) return; // stale failure
-    dropReplayEmbed(state); // same-map race: tear the embed down before wiping the DOM
+    if (state.destroyed || state.selectedMap !== mapName) return;
+    dropReplayEmbed(state);
     content.innerHTML = "";
     content.appendChild(makeErrorState(t("common.loadError"), humanizeError(e)));
     state.shell.setStatus("err", t("status.error"));
@@ -523,32 +594,30 @@ async function renderHeatmapForState(state: ProfileOverlayState): Promise<void> 
   if (!state.profile || !state.profile.radar || !state.selectedMap) return;
   const head = state.shell.body.querySelector<HTMLHeadingElement>(".heatmap-card .heatmap-head h4");
   if (head) {
-    head.textContent = `${state.phaseFamily} · ${state.selectedMap} · ${sideLabel(state.side)}`;
+    head.textContent = `DEMO · ${state.phaseFamily} · ${state.selectedMap} · ${sideLabel(state.side)}`;
   }
   const canvas = state.shell.body.querySelector<HTMLCanvasElement>(".heatmap-card canvas");
   if (!canvas) return;
-
   const radar = state.profile.radar;
-  const grids = state.profile.decoded_grids ?? {};
-  const gridOf = (s: Side): GridPayload | null | undefined =>
-    (grids as Record<string, GridPayload | null | undefined>)[`${state.phaseFamily}_grid_${s}`];
+  const grids = state.profile.decoded_grids;
+  const gridOf = (side: Side) => grids?.[`${state.phaseFamily}_grid_${side}`];
+  let passes: Array<{
+    payload: GridPayload;
+    ramp: Side;
+  }>;
 
-  // Rendering passes. "both" draws CT and T onto one canvas, each with its own
-  // colour ramp. A single side draws itself, and when it has no data it falls
-  // back to the opposite side rather than showing an empty heatmap; that
-  // fallback determines both the ramp and the caption.
-  let passes: Array<{ payload: GridPayload; ramp: Side }>;
   let label: string;
   if (state.side === "both") {
     passes = [];
-    for (const s of ["ct", "t"] as Side[]) {
-      const g = gridOf(s);
-      if (g) passes.push({ payload: g, ramp: s });
+    for (const side of ["ct", "t"] as const) {
+      const payload = gridOf(side);
+      if (payload) passes.push({ payload, ramp: side });
     }
     if (passes.length === 0) return;
     label = passes.map((p) => p.ramp.toUpperCase()).join("+");
   } else {
     const grid = gridOf(state.side);
+    // If only one layer exists, the heading and color must describe the layer we draw.
     const otherSide: Side = state.side === "ct" ? "t" : "ct";
     const payload = grid ?? gridOf(otherSide) ?? null;
     if (!payload) return;
@@ -557,14 +626,13 @@ async function renderHeatmapForState(state: ProfileOverlayState): Promise<void> 
     label = `${effectiveSide.toUpperCase()}${grid ? "" : t("profile.otherSideSuffix")}`;
   }
   if (head) {
-    head.textContent = `${state.phaseFamily} · ${state.selectedMap} · ${label}`;
+    head.textContent = `DEMO · ${state.phaseFamily} · ${state.selectedMap} · ${label}`;
   }
-
   canvas.width = radar.width;
   canvas.height = radar.height;
+
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
-
   try {
     const img = await loadRadarImage(state.selectedMap);
     if (state.destroyed) return;
@@ -574,13 +642,11 @@ async function renderHeatmapForState(state: ProfileOverlayState): Promise<void> 
         width: radar.width,
         height: radar.height,
         colorRamp: pass.ramp,
-        // Two layers on one canvas, drawn slightly transparent so both read.
         alpha: passes.length > 1 ? 0.5 : undefined,
       });
     }
-    canvas.classList.add("painted"); // fade in on the first paint
+    canvas.classList.add("painted");
   } catch (e) {
-    // Silently skip render error
     console.warn("[prefire] heatmap render failed:", e);
   }
 }
@@ -596,16 +662,7 @@ function makeEmptyState(title: string, body: string): HTMLElement {
   return el;
 }
 
-/**
- * An honest "no data for this map" state, plus a row of quick-pick buttons for
- * the other selectable maps. Shared by the genuine-404 path and by the case
- * where the profile is reported as empty at read time.
- */
-function renderEmptyMapState(
-  state: ProfileOverlayState,
-  content: HTMLElement,
-  mapName: string,
-): void {
+function renderEmptyMapState(state: ProfileOverlayState, content: HTMLElement, mapName: string): void {
   const empty = makeEmptyState(
     t("profile.noMapDataTitle"),
     t("profile.noMapDataBody", { map: mapName }),
@@ -630,9 +687,6 @@ function renderEmptyMapState(
   state.shell.setStatus("warn", t("status.noData"));
 }
 
-/** The "profile is still being built" placeholder: demos are still being
- *  parsed, so there is nothing to draw yet. Deliberately distinct from the
- *  empty state, which means there is genuinely no data. */
 function makeBuildingState(title: string, body: string): HTMLElement {
   const el = document.createElement("div");
   el.className = "empty-state building";
@@ -657,6 +711,7 @@ function makeErrorState(title: string, body: string): HTMLElement {
 
 function renderErrorState(state: ProfileOverlayState, title: string, body: string): void {
   renderIdentity(state);
+
   const wrap = document.createElement("div");
   wrap.appendChild(makeErrorState(title, body));
   state.shell.body.appendChild(wrap);

@@ -1,107 +1,59 @@
-// Best-effort sender for the FACEIT match-room chat.
-//
-// FACEIT's chat DOM is not a stable contract (styled-components class hashes,
-// occasional markup reshuffles), so this module deliberately uses WIDE
-// selectors: "a textarea / contenteditable somewhere inside a container whose
-// class mentions Chat". Deliberately NO page-wide fallback: typing into and
-// submitting an arbitrary textarea (a report dialog, a support form) is far
-// worse than a missed chat message. It may miss after a FACEIT redesign,
-// callers must treat a `null` input / `false` send as a soft failure (see
-// position-picker).
-//
-// No chrome.* and no i18n here, pure DOM, unit-testable under happy-dom.
-
-/** Containers the extension itself injected, never treat them as FACEIT chat. */
 const OWN_INJECTION_SELECTOR =
   "[data-prefire-position-picker],[data-prefire-inline],[data-prefire-replay-panel]";
 
-/**
- * FACEIT surfaces that are NOT the room chat but whose class chain also
- * mentions "Chat": the site-wide chat and DM drawer lives in the account
- * sidebar, and popovers and modals mount through portals. Sending a callout
- * into a private message or someone else's conversation is far worse than not
- * sending it at all, and this module is already required to degrade to a
- * "chat not found" state. The set mirrors NON_ROSTER_CONTEXT_SELECTOR in
- * faceit-selectors.ts.
- */
 const FOREIGN_SURFACE_SELECTOR =
   '[class*="Sidebar"],[class*="Portal"],[class*="Modal"],[class*="Notification"],' +
   '[class*="Search"],[data-popper-placement]';
+
+const ROOM_CHAT_MARKER = '[class*="RenderMatchRoom"]';
 
 function isOurs(el: Element): boolean {
   return el.closest(OWN_INJECTION_SELECTOR) !== null;
 }
 
 function inForeignSurface(el: Element): boolean {
-  return el.closest(FOREIGN_SURFACE_SELECTOR) !== null;
+  const surface = el.closest(FOREIGN_SURFACE_SELECTOR);
+  if (surface === null) return false;
+
+  const marker = el.closest(ROOM_CHAT_MARKER);
+  if (marker !== null && surface.contains(marker)) return false;
+  return el.querySelector(ROOM_CHAT_MARKER) === null;
 }
 
-/** Cheap "not obviously hidden" check. Deliberately does NOT use offsetParent /
- *  getBoundingClientRect: happy-dom doesn't lay out, and on the live page a
- *  chat input that exists in the DOM is normally interactable. */
 function isCandidate(el: Element): boolean {
   if (isOurs(el)) return false;
   if (inForeignSurface(el)) return false;
-  if ((el as HTMLElement).hidden) return false;
-  if (el instanceof HTMLTextAreaElement && el.disabled) return false;
-  const style = (el as HTMLElement).style;
-  if (style && style.display === "none") return false;
+  if (el.closest('[hidden],[inert],[aria-hidden="true"],[aria-disabled="true"]')) return false;
+  if (
+    el.matches(':disabled,[aria-readonly="true"]') ||
+    (el instanceof HTMLTextAreaElement && el.readOnly)
+  )
+    return false;
+  for (let node: Element | null = el; node; node = node.parentElement) {
+    const style = getComputedStyle(node);
+    if (style.display === "none" || style.visibility === "hidden") return false;
+  }
   return true;
 }
 
-/**
- * Locate the room-chat input inside `root` (normally `document`).
- *
- * Search order:
- *  (a) `textarea` inside a container whose class contains "Chat";
- *  (b) `[contenteditable="true"]` inside such a container.
- *
- * There is deliberately no page-wide fallback: a mis-targeted textarea would
- * get the message TYPED AND SUBMITTED into a foreign form. Anything inside the
- * extension's own injected UI, or inside another surface such as the DM
- * sidebar, a portal or a modal, is skipped.
- */
-export function findChatInput(root: ParentNode): HTMLTextAreaElement | HTMLElement | null {
-  for (const ta of root.querySelectorAll<HTMLTextAreaElement>('[class*="Chat"] textarea')) {
-    if (isCandidate(ta)) return ta;
-  }
-  for (const ce of root.querySelectorAll<HTMLElement>('[class*="Chat"] [contenteditable="true"]')) {
-    if (isCandidate(ce)) return ce;
-  }
-  return null;
-}
-
-/** The team-chat section heading, in either language. Taken from a live room,
- *  where each section carries a ChatSection__Header with its name. */
 const TEAM_HEADER_RE = /команд|team/i;
 
-/**
- * The input of the TEAM chat specifically. A room page has exactly two
- * `ChatSection__Container` sections, the general one and the team one. They are
- * NOT told apart by which is collapsed: the user may collapse the team chat and
- * expand the general one, and a callout would then go to the opponents. The
- * team section is identified by its `ChatSection__Header` text, and for an
- * unfamiliar locale by FACEIT's stable DOM order, where the team section comes
- * second. A message is only sent while that section is EXPANDED; if it is
- * collapsed this returns null and the caller retries. Any other markup counts
- * as unrecognised and also returns null: sending a callout to the wrong place
- * is worse than not sending it.
- */
 export function findTeamChatInput(root: ParentNode): HTMLTextAreaElement | HTMLElement | null {
   const sections = Array.from(
     root.querySelectorAll<HTMLElement>('div[class*="ChatSection__Container"]'),
   ).filter((s) => !isOurs(s) && !inForeignSurface(s));
-  if (sections.length !== 2) return null;
+  if (sections.length === 0) return null;
 
   const headerOf = (s: HTMLElement): string =>
     s.querySelector('[class*="ChatSection__Header"]')?.textContent?.trim() ?? "";
+  // Some localized rooms have no recognizable header. Only use the position
+  // of the team chat when the page presents exactly two chat sections.
   const byHeader = sections.filter((s) => TEAM_HEADER_RE.test(headerOf(s)));
-  // Both headings match the team pattern, so the markup is not recognised and
-  // nothing is sent.
-  if (byHeader.length > 1) return null;
-  const team = byHeader[0] ?? sections[1];
 
-  if (team.querySelector('[class*="ChatSection__Collapse"]')) return null;
+  if (byHeader.length > 1) return null;
+  const team = byHeader[0] ?? (sections.length === 2 ? sections[1] : null);
+  if (!team) return null;
+
   const ta = team.querySelector<HTMLTextAreaElement>("textarea");
   if (ta && isCandidate(ta)) return ta;
   const ce = team.querySelector<HTMLElement>('[contenteditable="true"]');
@@ -110,11 +62,6 @@ export function findTeamChatInput(root: ParentNode): HTMLTextAreaElement | HTMLE
 }
 
 function setTextareaValue(ta: HTMLTextAreaElement, text: string): void {
-  // React-controlled inputs ignore a plain `ta.value = ...` because React
-  // patches the `value` property on the *instance*; going through the
-  // prototype's native setter makes the change visible to React's next
-  // `input` event read. happy-dom may not expose the descriptor the same
-  // way, fall back to direct assignment there.
   const desc = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value");
   if (desc && desc.set) {
     desc.set.call(ta, text);
@@ -123,7 +70,7 @@ function setTextareaValue(ta: HTMLTextAreaElement, text: string): void {
   }
 }
 
-function pressEnter(target: HTMLElement): void {
+function pressEnter(target: HTMLElement, stillCurrent: () => boolean): void {
   const init = {
     bubbles: true,
     cancelable: true,
@@ -132,16 +79,15 @@ function pressEnter(target: HTMLElement): void {
     keyCode: 13,
     which: 13,
   } as KeyboardEventInit;
-  target.dispatchEvent(new KeyboardEvent("keydown", init));
-  target.dispatchEvent(new KeyboardEvent("keyup", init));
+  const unhandled = target.dispatchEvent(new KeyboardEvent("keydown", init));
+  if (unhandled && stillCurrent()) target.dispatchEvent(new KeyboardEvent("keyup", init));
 }
 
-/** Find a send button that belongs to the same form / chat container as the
- *  input: an explicit submit button, or any button whose aria-label mentions
- *  "send". Returns null when there is none (Enter alone usually suffices). */
 function findSendButton(input: HTMLElement): HTMLButtonElement | null {
-  const scope = input.closest("form") ?? input.closest('[class*="Chat"]');
+  const section = input.closest('[class*="ChatSection__Container"]');
+  const scope = input.closest("form") ?? input.parentElement?.closest('[class*="Chat"]');
   if (!scope) return null;
+  if (section && !section.contains(scope)) return null;
   const submit = scope.querySelector<HTMLButtonElement>('button[type="submit"]');
   if (submit && !isOurs(submit)) return submit;
   for (const btn of scope.querySelectorAll<HTMLButtonElement>("button[aria-label]")) {
@@ -151,45 +97,81 @@ function findSendButton(input: HTMLElement): HTMLButtonElement | null {
   return null;
 }
 
-/** How long the Enter path gets to clear the input before the send-button
- *  fallback fires. React flushes its state (and empties the input) within a
- *  microtask/frame, 80ms is comfortably past that. */
-const SEND_BUTTON_FALLBACK_MS = 80;
+const EDITOR_UPDATE_MS = 80;
 
-function readValue(input: HTMLElement): string {
+export function readValue(input: HTMLElement): string {
   return input instanceof HTMLTextAreaElement || input.tagName === "TEXTAREA"
     ? (input as HTMLTextAreaElement).value
     : (input.textContent ?? "");
 }
 
-/**
- * Put `text` into the chat input and fire the events that make FACEIT send it:
- * a bubbling `input` event (so the React state picks the text up), then an
- * Enter keydown/keyup pair. The explicit send button (if any) is clicked only
- * as a DEFERRED fallback, and only if the input still holds our text by then,
- * i.e. Enter did not send. Clicking it synchronously would race React's async
- * input clear and double-send.
- *
- * Returns `true` once the events were dispatched. This is best-effort: `true`
- * does not guarantee FACEIT accepted the message.
- */
-export function sendChatMessage(input: HTMLElement, text: string): boolean {
-  if (!input || !input.isConnected) return false;
-
-  if (input instanceof HTMLTextAreaElement || input.tagName === "TEXTAREA") {
-    setTextareaValue(input as HTMLTextAreaElement, text);
-  } else {
-    // contenteditable (or unknown), text lives in the node's content.
-    input.textContent = text;
-  }
-  input.dispatchEvent(new Event("input", { bubbles: true }));
-
-  pressEnter(input);
-  const button = findSendButton(input);
+export async function sendChatMessage(
+  input: HTMLElement,
+  text: string,
+  isCurrent: () => boolean = () => true,
+  verifySettings: () => Promise<boolean> = async () => true,
+): Promise<boolean> {
+  const usable = () => input.isConnected && isCandidate(input) && isCurrent();
+  if (!input || !text || !usable() || readValue(input) !== "") return false;
+  const textarea = input instanceof HTMLTextAreaElement;
+  // Use one send action. A delayed input clear cannot tell us whether Enter worked.
+  const button = textarea ? null : findSendButton(input);
+  const write = (value: string): void => {
+    if (textarea) setTextareaValue(input, value);
+    else input.textContent = value;
+  };
+  const update = new Event("input", { bubbles: true });
+  let edited = false;
+  const onEdit = (event: Event) => {
+    if (event !== update) edited = true;
+  };
+  const ours = () => !edited && readValue(input) === text;
+  const ready = () => usable() && ours();
+  let dispatched = false;
+  const onManualSend = () => {
+    if (ours()) dispatched = true;
+  };
+  const onKey = (event: KeyboardEvent) => {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) onManualSend();
+  };
+  // Manual submission during the editor update also counts as the one send.
   if (button) {
-    window.setTimeout(() => {
-      if (input.isConnected && readValue(input) === text) button.click();
-    }, SEND_BUTTON_FALLBACK_MS);
+    button.addEventListener("click", onManualSend, true);
+    input.addEventListener("keydown", onKey, true);
   }
-  return true;
+  input.addEventListener("input", onEdit, true);
+  input.addEventListener("beforeinput", onEdit, true);
+  try {
+    write(text);
+    input.dispatchEvent(update);
+    if (dispatched) return true;
+    if (!ready()) return false;
+    if (button) {
+      await new Promise<void>((resolve) => window.setTimeout(resolve, EDITOR_UPDATE_MS));
+      if (dispatched) return true;
+      if (!ready() || !(await verifySettings()) || !ready()) return dispatched;
+      if (dispatched) return true;
+      if (button !== findSendButton(input) || !button.isConnected || !isCandidate(button)) return false;
+      dispatched = true;
+      button.click();
+    } else {
+      dispatched = true;
+      pressEnter(input, ready);
+    }
+    return true;
+  } catch (error) {
+    // After dispatch, delivery is unknown. A retry could duplicate the message.
+    if (dispatched) return true;
+    throw error;
+  } finally {
+    button?.removeEventListener("click", onManualSend, true);
+    input.removeEventListener("keydown", onKey, true);
+    input.removeEventListener("input", onEdit, true);
+    input.removeEventListener("beforeinput", onEdit, true);
+    // Never clear a draft that the user started or edited during the wait.
+    if (!dispatched && input.isConnected && ours()) {
+      write("");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  }
 }

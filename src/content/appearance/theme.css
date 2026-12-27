@@ -1,0 +1,129 @@
+html[data-pf-accent],
+html[data-pf-accent] :is(body, #__next, [data-theme]) {
+  --f-core-primary-enabled: var(--pf-accent) !important;
+  --f-core-primary-hover: var(--pf-accent-hover) !important;
+  --f-core-primary-focused: var(--pf-accent-hover) !important;
+  --f-core-primary-active: var(--pf-accent-pressed) !important;
+  --f-core-primary-high: color-mix(in srgb, var(--pf-accent) 24%, transparent) !important;
+  --f-core-primary-medium: color-mix(in srgb, var(--pf-accent) 16%, transparent) !important;
+  --f-core-primary-low: color-mix(in srgb, var(--pf-accent) 8%, transparent) !important;
+  --f-focus-visible-outline: 1px solid var(--pf-accent-text) !important;
+  --f-palette-orange-0: color-mix(in srgb, var(--pf-accent), white 90%) !important;
+  --f-palette-orange-10: color-mix(in srgb, var(--pf-accent), white 78%) !important;
+  --f-palette-orange-20: color-mix(in srgb, var(--pf-accent), white 58%) !important;
+  --f-palette-orange-30: color-mix(in srgb, var(--pf-accent), white 40%) !important;
+  --f-palette-orange-40: var(--pf-accent-hover) !important;
+  --f-palette-orange-50: var(--pf-accent) !important;
+  --f-palette-orange-60: var(--pf-accent-pressed) !important;
+  --f-palette-orange-70: color-mix(in srgb, var(--pf-accent), black 24%) !important;
+  --f-palette-orange-80: color-mix(in srgb, var(--pf-accent), black 36%) !important;
+  --f-palette-orange-90: color-mix(in srgb, var(--pf-accent), black 48%) !important;
+  --f-palette-orange-100: color-mix(in srgb, var(--pf-accent), black 60%) !important;
+  accent-color: var(--pf-accent);
+}
+
+:where(html[data-pf-accent]) :where(svg[data-level], svg[class*="SkillIcon"]) {
+  --f-palette-orange-30: #ff9164;
+  --f-palette-orange-40: #ff612b;
+  --f-palette-orange-50: #ff4b00;
+  --f-palette-orange-60: #e04200;
+}
+
+html[data-pf-accent]
+  :is(button, a, [role="button"], span):is(
+    [data-variant="primary"],
+    :is([class$="_primary"], [class*="_primary "]):is([class$="_fill"], [class*="_fill "])
+  ):not(:disabled, [data-disabled], [aria-disabled="true"], [class*="_loading"]) {
+  background-color: var(--f-core-primary-enabled) !important;
+  color: var(--pf-accent-ink) !important;
+  &:hover {
+    background-color: var(--f-core-primary-hover) !important;
+  }
+  &:active {
+    background-color: var(--f-core-primary-active) !important;
+  }
+}
+
+html[data-pf-accent] [class*="_primary"]:is([class*="_outline"], [class*="_text"]) {
+  --_btn-accent: var(--pf-accent-text);
+  --_btn-accent-hover: color-mix(in srgb, var(--pf-accent-text), white 14%);
+}
+
+html[data-pf-accent] [class*="_primary"][class*="_count"] {
+  --_badge-fg: var(--pf-accent-ink);
+}
+
+html[data-pf-accent] :is([class*="_balance"], [class*="_faceitPoint"], [class*="_primaryIcon"]) {
+  --f-core-primary-enabled: var(--pf-accent-text);
+}
+
+html[data-pf-accent]
+  :is(a, button, [role="tab"]):is(
+    [aria-current="page"],
+    [aria-selected="true"],
+    [data-variant="link"][class*="_primary"]
+  ) {
+  color: var(--pf-accent-text) !important;
+}
+
+html[data-pf-accent]
+  :is([fill="#ff5500" i], [fill="#ff4b00" i], [fill="#f50" i]):not(
+    [data-level],
+    [data-level] *,
+    [class*="SkillIcon"] *,
+    [class*="RankIcon"] *
+  ) {
+  fill: var(--pf-accent-text) !important;
+}
+
+html[data-pf-accent] {
+  --pf-canvas: color-mix(in srgb, #060606 94%, var(--pf-accent));
+  --pf-base: color-mix(in srgb, #121212 92%, var(--pf-accent));
+  --pf-panel: color-mix(in srgb, #1d1d1d 90%, var(--pf-accent));
+  --pf-raised: color-mix(in srgb, #242424 88%, var(--pf-accent));
+  --pf-top: color-mix(in srgb, #2e2e2e 87%, var(--pf-accent));
+}
+
+html:is([data-pf-accent], [data-pf-wallpaper]),
+html:is([data-pf-accent], [data-pf-wallpaper]) :is(body, #__next, [data-theme]) {
+  --f-surface-level-0: var(--pf-canvas, #060606) !important;
+  --f-surface-level-1: var(--pf-base, #121212) !important;
+  --f-surface-level-2: var(--pf-panel, #1d1d1d) !important;
+  --f-surface-level-3: var(--pf-raised, #242424) !important;
+  --f-surface-level-4: var(--pf-top, #2e2e2e) !important;
+}
+
+html[data-pf-wallpaper]
+  :is(
+    body,
+    #__next,
+    #canvas-wrapper,
+    #canvas-body,
+    main[class*="_canvas"],
+    [class*="_frame"]:has(> [class*="_shell"]),
+    [class*="_shell"]:has(> main[class*="_canvas"]),
+    [class*="styles__Wrapper"][class*="_frame"],
+    [class*="styles__CanvasHolder"],
+    #canvas-wrapper > [class*="styles__MainHolder"],
+    [class*="Matchmaking__Background"]
+  ) {
+  background-color: transparent !important;
+}
+
+html[data-pf-wallpaper] [class*="Matchmaking__Background"],
+html[data-pf-wallpaper] [class*="Matchmaking__Background"]::before,
+html[data-pf-wallpaper] [class*="Matchmaking__Background"]::after {
+  background-image: none !important;
+}
+
+html[data-pf-wallpaper] :is(#canvas-wrapper, #canvas-body, main[class*="_canvas"]) {
+  --f-surface-level-0: color-mix(in srgb, var(--pf-canvas, #060606) 70%, transparent) !important;
+  --f-surface-level-1: color-mix(in srgb, var(--pf-base, #121212) 84%, transparent) !important;
+  --f-surface-level-2: color-mix(in srgb, var(--pf-panel, #1d1d1d) 90%, transparent) !important;
+}
+
+html[data-pf-wallpaper] :is([role="dialog"], [role="menu"], [role="listbox"]) {
+  --f-surface-level-0: var(--pf-canvas, #060606) !important;
+  --f-surface-level-1: var(--pf-base, #121212) !important;
+  --f-surface-level-2: var(--pf-panel, #1d1d1d) !important;
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" font-family="sans-serif">
+  <rect width="600" height="600" fill="#10151c"/>
+  <defs>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0H0V30" stroke="#262b31" fill="none" />
+    </pattern>
+  </defs>
+  <rect width="600" height="600" fill="url(#grid)" />
+  <path
+    d="M40 95H187V47H293V75H397V47H552V260H528V342H513V449H462V502H316V546H152V447H51V348H80V219H40ZM130 215V352H180V270H273V185H201V215ZM332 189V325H435V274H475V181H397V189ZM244 340V443H267V417H356V375H312V340Z"
+    fill="#3f4856"
+    stroke="#929dac"
+    stroke-width="2"
+    fill-rule="evenodd"
+  />
+  <g fill="#242b35" stroke="#929dac" stroke-width="2">
+    <rect x="72" y="124" width="27" height="42" />
+    <rect x="143" y="168" width="28" height="21" />
+    <rect x="59" y="366" width="24" height="41" />
+    <rect x="143" y="409" width="32" height="25" />
+    <rect x="224" y="499" width="47" height="24" />
+    <rect x="255" y="134" width="19" height="32" />
+    <rect x="352" y="126" width="24" height="14" />
+    <rect x="306" y="334" width="43" height="20" />
+    <rect x="404" y="389" width="45" height="36" />
+    <rect x="376" y="345" width="27" height="18" />
+    <rect x="475" y="389" width="22" height="44" />
+  </g>
+  <g fill="#b3bdcc" text-anchor="middle" font-weight="800">
+    <text x="136" y="137" font-size="34">B</text>
+    <text x="461" y="423" font-size="34">A</text>
+    <text x="193" y="525" font-size="20" fill="#60b8ff">CT</text>
+    <text x="480" y="82" font-size="20" fill="#ffa53f">T</text>
+  </g>
+</svg>

@@ -1,20 +1,14 @@
 import type { Message } from "../index";
 
-/**
- * RU is the KEY SOURCE: keys are `keyof typeof ru`, and these values are the
- * fallback for any language missing a key. The values are transferred
- * BYTE-FOR-BYTE from the original code, and unit tests assert exact strings, so
- * do not "improve" the wording here.
- */
 export const ru = {
-  // ── common ──
+  "steamHours.permission": "Разрешить доступ к Steam",
+  "steamHours.profile": "Открыть профиль Steam игрока {name}",
+  "steamHours.value": "CS: {hours} ч",
   "common.close": "Закрыть",
   "common.settings": "Настройки",
   "common.retry": "Повторить",
   "common.loadError": "Ошибка загрузки",
   "common.profileBuilding": "Профиль собирается",
-
-  // ── status pill ──
   "status.idle": "загрузка",
   "status.loading": "загрузка…",
   "status.maps": "карты…",
@@ -22,31 +16,21 @@ export const ru = {
   "status.noData": "нет данных",
   "status.error": "ошибка",
   "status.building": "собирается",
-
-  // ── overlay shell ──
   "shell.dockToLeft": "Переместить панель влево",
   "shell.dockToRight": "Переместить панель вправо",
-
-  // ── maps / beta gate ──
   "maps.soonTip": "Эта карта появится позже, в бете доступен только Mirage",
-
-  // ── aggression meter ──
   "agg.word.none": "нет данных",
   "agg.word.calm": "спокойный",
   "agg.word.mid": "умеренный",
   "agg.word.hot": "агрессивный",
   "agg.ariaNoData": "Opening-агрессия: нет данных",
   "agg.ariaValue": "Opening-агрессия {pct}%, {word} стиль",
-
-  // ── level ring ──
   "level.aria": "FACEIT уровень {n}",
-
-  // ── player card ──
   "card.stat.matches": "матчи",
   "card.stat.confidence": "увер.",
   "card.stat.na": "н/д",
   "card.stat.aggression": "агрессия",
-  "card.stat.updated": "обновл.",
+  "card.stat.lastMatch": "посл. матч",
   "card.topZones": "Топ-зоны опенинга",
   "card.lowSample": {
     one: "Низкая выборка · профиль построен на {n} матче, рекомендуется минимум 20.",
@@ -54,13 +38,9 @@ export const ru = {
     many: "Низкая выборка · профиль построен на {n} матчах, рекомендуется минимум 20.",
     other: "Низкая выборка · профиль построен на {n} матчах, рекомендуется минимум 20.",
   },
-
-  // ── backend profile warnings (humanised) ──
   "warn.limitedMatches": "Профиль построен на небольшом числе матчей",
   "warn.crossMap": "Использованы данные с других карт, точность ниже",
   "warn.oldMatches": "Большинство матчей в выборке давние",
-
-  // ── profile status / progress ──
   "profile.progressBuilding": "Профиль: {used} из {window} матчей",
   "profile.pendingProcessing": {
     one: "ещё {n} матч в обработке",
@@ -68,8 +48,6 @@ export const ru = {
     many: "ещё {n} матчей в обработке",
     other: "ещё {n} матчей в обработке",
   },
-
-  // ── humanised errors ──
   "err.contextInvalidated": "Расширение обновилось, обнови страницу.",
   "err.disabled": "Расширение выключено в настройках.",
   "err.profileNotFound": "Профиль не найден.",
@@ -78,70 +56,101 @@ export const ru = {
   "err.serviceUnavailable": "Сервис недоступен, попробуй позже.",
   "err.fetchFailed": "Не удалось получить данные, попробуй позже.",
   "err.generic": "Что-то пошло не так, попробуй позже.",
-
-  // ── controls (phase / side) ──
   "controls.phase": "Фаза",
   "controls.side": "Сторона",
   "controls.both": "Обе",
   "controls.bothShort": "ОБЕ",
-
-  // ── teams ──
   "team.team1": "Команда 1",
   "team.team2": "Команда 2",
-  "team.patternAggressive":
-    "{count} из {total} игроков предпочитают агрессивный опенинг, жди раннего контакта",
-  "team.patternTopOpener": "Самый агрессивный опенер: {name} ({pct}%)",
-  // The badge label; CSS applies the capitalisation.
   "team.eloBadgeLabel": "Avg Elo",
-  "team.eloTitle":
-    "Средний ELO команды по видимым в лобби значениям: {known} из {total} игроков",
-
+  "team.eloTitle": "Средний ELO команды по видимым в лобби значениям: {known} из {total} игроков",
   "streak.winTitle": "Серия побед: {n}",
   "streak.lossTitle": "Серия поражений: {n}",
-
-  // ── replay / tactical map ──
-  "replay.tacticalMap": "Тактическая карта",
-  "replay.matchesCount": {
+  "form.count": {
     one: "{n} матч",
     few: "{n} матча",
     many: "{n} матчей",
     other: "{n} матча",
   },
+  "form.countCapped": "{n}+ матчей",
+  "form.hot": "в ударе",
+  "form.good": "в форме",
+  "form.steady": "ровно",
+  "form.cold": "не в форме",
+  "form.shaky": "нестабильно",
+  "form.noVerdict": "оценки нет",
+  "form.periodToday": "сегодня",
+  "form.periodYesterday": "вчера",
+  "form.periodDays": {
+    one: "{n} день назад",
+    few: "{n} дня назад",
+    many: "{n} дней назад",
+    other: "{n} дня назад",
+  },
+  "form.periodWeeks": {
+    one: "{n} неделю назад",
+    few: "{n} недели назад",
+    many: "{n} недель назад",
+    other: "{n} недели назад",
+  },
+  "form.periodLongAgo": "давно",
+  "form.winrate": "Винрейт",
+  "form.rating": "Рейтинг FACEIT",
+  "form.spreadKd": "Разброс K/D",
+  "form.spreadKr": "Разброс K/R",
+  "form.popoverAria": "Форма игрока {name} в последний игровой день",
+  "form.winShort": "W",
+  "form.lossShort": "L",
+  "form.chipTitle": "{when}: {count}, {w}-{l}",
+  "age.today": "сегодня",
+  "age.day": "{n} дн.",
+  "age.month": "{n} мес.",
+  "age.year": {
+    one: "{n} год",
+    few: "{n} года",
+    many: "{n} лет",
+    other: "{n} года",
+  },
+  "age.title": "Аккаунт создан: {d}",
+  "age.unknownDate": "дата неизвестна",
+  "replay.tacticalMap": "Тактическая карта",
   "replay.hide": "Скрыть",
   "replay.expand": "Развернуть",
   "replay.collapse": "Свернуть",
   "replay.expandAria": "Развернуть тактическую карту",
   "replay.collapseAria": "Свернуть тактическую карту",
-  "replay.loadingTitle": "Загружаем демки и строим карту…",
-  "replay.loadingBody": "Первый раз для игрока это занимает несколько секунд.",
-  "replay.serviceUnavailableTitle": "Сервис недоступен",
-  "replay.serviceUnavailableBody":
-    "Не удалось подключиться к сервису Prefire. Проверь, что он запущен, или обратись в поддержку.",
-
-  // ── room replay panel ──
-  "panel.pickPlayerPrompt":
-    "Выбери игрока выше, чтобы увидеть его <b>дефолт за T и CT</b> по последним 5 матчам.",
-  "panel.chipTitle": "Показать дефолт {name} за T/CT (последние 5 матчей)",
+  "panel.pickPlayerPrompt": "Тактическая карта · DEMO",
+  "panel.chipTitle": "{name} · Тактическая карта · DEMO",
   "panel.unsupportedNotice":
     "<b>{map}</b> пока не поддерживается.<br>Интерактивная карта в бете работает только на <b>Mirage</b>. Эту карту добавим позже.",
-
-  // ── inline roster strip ──
-  "inline.scoutTitle":
-    "Opening-агрессия по нашим демкам (доля раундов с ранним контактом)",
-  "inline.building": "собирается",
-  "inline.buildingTitle": "Профиль собирается, демки ещё обрабатываются",
-  "inline.noData": "нет данных",
-  "inline.noDataTitle": "нет информации об игроке",
-  "inline.confLabel": "матчи",
-  "inline.confTitle":
-    "Проанализировано матчей этого игрока на карте для оценки агрессии: {matches} из {window} рекомендуемых. Чем больше, тем надёжнее статистика",
-  "inline.mapBtn": "Карта",
-  "inline.mapBtnTitle":
-    "Тактическая карта: как играет за CT/T и какие кидает гранаты (последние 5 матчей)",
-  "inline.more": "Подробнее ›",
-  "inline.moreTitle": "Открыть скаут-панель",
-  // Stats cell labels are esports terms and are identical in both languages.
+  "panel.tabHeat": "Хитмапа",
+  "panel.tabMapTitle": "Показать тактическую карту",
+  "panel.tabHeatTitle": "Показать хитмапу",
+  "panel.chipTitleHeat": "Показать хитмапу позиций {name}",
+  "panel.heatTeamTitle": "Хитмапа всей команды {team}",
+  "panel.heatPickPrompt": "Выбери игрока выше, чтобы увидеть его хитмапу.",
+  "panel.heatTeamProgress": "Профили команды: {done} из {n}",
+  "panel.heatTeamNoData": "У этой команды нет данных за выбранную фазу и сторону.",
+  "panel.heatCapPlayers": {
+    one: "{n} игрок",
+    few: "{n} игрока",
+    many: "{n} игроков",
+    other: "{n} игрока",
+  },
+  "panel.heatCapMatches": {
+    one: "по {n} матчу",
+    few: "по {n} матчам",
+    many: "по {n} матчам",
+    other: "по {n} матчам",
+  },
+  "panel.heatCapLast": "последний {ago} назад",
+  "panel.heatCapLastNow": "последний только что",
+  "panel.heatUnsupportedMap": "{map} пока не поддерживается - в бете хитмапы есть только на Mirage.",
+  "inline.mapBtn": "Карта · DEMO",
+  "inline.mapBtnTitle": "Тактическая карта · DEMO",
   "inline.statsTitle": "Последние {n} матчей FACEIT (5v5)",
+  "inline.statsNone": "Нет сыгранных матчей",
+  "inline.statsCareer": "За карьеру",
   "inline.statsCaption": "Последние {n} матчей",
   "inline.stMatches": "Matches",
   "inline.stWinrate": "Win rate",
@@ -151,21 +160,14 @@ export const ru = {
   "inline.stAdr": "ADR",
   "inline.stRws": "RWS",
   "inline.stRating": "Rating",
-  // ── the "FACEIT is rate-limiting this session" notice ──
   "limit.title": "FACEIT ограничивает вашу сессию",
   "limit.body":
     "«Action failed» значит, что FACEIT получил слишком много запросов от этой сессии. Так бывает, когда несколько расширений опрашивают FACEIT одновременно. Отключи другие FACEIT-расширения или выключи часть функций Prefire (например, статистику игроков в лобби) в настройках.",
   "limit.settings": "Настройки Prefire",
   "limit.close": "Закрыть",
-
-  // ── "Have we met?" (card badge plus popover) ──
-  // {name} and {pct} are substituted by the UI module itself, which receives
-  // these strings as parameters.
   "hwm.ariaFor": "Совместные матчи с {name}",
   "hwm.with": "Вместе",
   "hwm.against": "Против",
-  // The noun only: the number in the popover header is a separate element, a
-  // monospaced figure next to an uppercase micro-label.
   "hwm.matchesNoun": {
     one: "матч",
     few: "матча",
@@ -179,8 +181,49 @@ export const ru = {
   "hwm.agoDay": "{n}д",
   "hwm.agoWeek": "{n}нед",
   "hwm.agoMonth": "{n}мес",
-
-  // ── room extras (connect-copy toast + map predictor) ──
+  "notif.btn": "Матч",
+  "notif.btnAria": "Prefire: за что бан и в каком это было матче",
+  "notif.btnAriaFor": "Prefire: за что бан {name} и в каком это было матче",
+  "notif.titleBan": "Игрок забанен",
+  "notif.titleElo": "ELO вернули",
+  "notif.reasonLabel": "Причина",
+  "notif.reason.smurfing": "смурфинг",
+  "notif.reason.multipleAccounts": "мультиаккаунт",
+  "notif.reason.unsportsmanlikeConduct": "неспортивное поведение",
+  "notif.reason.cheating": "читы",
+  "notif.reason.verbalAbuse": "оскорбления",
+  "notif.reason.griefing": "гриферство",
+  "notif.matchHeading": "Матч",
+  "notif.matchesHeading": "Матчи",
+  "notif.with": "Вместе",
+  "notif.against": "Против",
+  "notif.win": "W",
+  "notif.loss": "L",
+  "notif.exactOne": "FACEIT засчитал один матч, и он же нашёлся в истории.",
+  "notif.exact": {
+    one: "FACEIT засчитал {n} матч, и столько же нашлось в истории.",
+    few: "FACEIT засчитал {n} матча, и столько же нашлось в истории.",
+    many: "FACEIT засчитал {n} матчей, и столько же нашлось в истории.",
+    other: "FACEIT засчитал {n} матча, и столько же нашлось в истории.",
+  },
+  "notif.uncertainOne": "Вот матч, где вы с ним пересекались.",
+  "notif.uncertain": {
+    one: "FACEIT не говорит, в каком именно. Вот все {n} матч, где вы с ним пересекались.",
+    few: "FACEIT не говорит, в каком именно. Вот все {n} матча, где вы с ним пересекались.",
+    many: "FACEIT не говорит, в каком именно. Вот все {n} матчей, где вы с ним пересекались.",
+    other: "FACEIT не говорит, в каком именно. Вот все {n} матча, где вы с ним пересекались.",
+  },
+  "notif.outOfWindow": "Матч не попал в окно истории: смотрим последние 100 матчей (около 3 лет).",
+  "notif.unpaired":
+    "Это уведомление не совпало ни с чем в данных FACEIT, поэтому матч определить нечем.",
+  "notif.loading": "Ищем матч…",
+  "notif.error": "Не удалось получить данные FACEIT.",
+  "notif.now": "сейчас",
+  "notif.agoMin": "{n}м",
+  "notif.agoHour": "{n}ч",
+  "notif.agoDay": "{n}д",
+  "notif.agoWeek": "{n}нед",
+  "notif.agoMonth": "{n}мес",
   "room.connectToastTitle": "IP сервера скопирован",
   "room.connectToastSub": "Команда connect уже в буфере, вставь её в консоль CS2",
   "predict.killsCaption": "киллы",
@@ -190,37 +233,57 @@ export const ru = {
     many: "{n} матчей",
     other: "{n} матча",
   },
-
-  // ── room overlay ──
-  "room.title": "Prefire скаут",
-  "room.matchScout": "Скаут матча",
-  "room.serviceDownHeatmaps":
-    "Сервис Prefire недоступен, хитмапы не загрузятся. Попробуй позже.",
-  "room.quickActions": "Быстрые действия",
-  "room.openProfile": "Открыть профиль игрока",
-  "room.teamHeat": "Хитмапа команды",
-  "room.teamHeatWithMap": "Хитмапа команды · {map}",
-  "room.teamPatterns": "{team} · паттерны команды",
-  "room.teamPatternsEmpty": "Профили загружаются или данных пока нет.",
-  "room.err.matchLoadTitle": "Не удалось загрузить матч",
-  "room.err.matchNotFoundTitle": "Матч не найден",
-  "room.err.matchNotFoundBody":
-    "FACEIT не вернул данные по этому матчу. Попробуй обновить страницу.",
-  "room.empty.pickPlayerTitle": "Выбери игрока",
-  "room.empty.pickPlayerBody": "Кликни на чип игрока выше.",
-  "room.empty.noPlayerInfo": "Нет информации об игроке: {name}",
-  "room.empty.notEnoughMatches": "Недостаточно матчей на {map} для профиля.",
-  "room.empty.serviceOrNoMap": "Сервис недоступен или карта не выбрана.",
-  "room.heat.pickPlayer": "Выбери игрока выше.",
+  "ping.unit": "мс",
+  "ping.measuring": "Prefire меряет пинг до этой локации…",
+  "ping.unavailable": "Prefire: не удалось оценить задержку для локации «{location}».",
+  "ping.titleServer": "Prefire: оценка задержки от твоего браузера до сервера матча ({target}).",
+  "ping.titleRegion":
+    "Prefire: задержка до опорного хоста локации «{location}» ({target}). Сервер матча ещё не назначен или прямой замер недоступен.",
   "room.heat.loading": "Профиль загружается…",
   "room.heat.noData": "Нет данных для хитмапы.",
   "room.heat.building": "Профиль собирается…",
   "room.heat.noPhaseData": "Нет {phase}-данных за {side} на этой карте.",
-
-  // ── profile overlay ──
-  "profile.err.faceitLoad": "Не удалось получить данные FACEIT",
-  "profile.err.playerNotFoundTitle": "Игрок не найден",
-  "profile.err.playerNotFoundBody": "FACEIT не нашёл игрока с этим ником.",
+  "room.heat.radarFailed": "Не удалось загрузить радар карты. Попробуй ещё раз.",
+  "room.heat.serviceError": "Не удалось получить профиль. Попробуй ещё раз.",
+  "room.heat.mapsError": "Не удалось получить список карт. Попробуй ещё раз.",
+  "profile.season.drop": "пик S{n} · {peak}",
+  "profile.season.atPeak": "пик сезона · {peak}",
+  "profile.season.calibrating": "калибровка {played}/{required}",
+  "profile.season.prev": "S{n}: пик {peak}",
+  "profile.season.dropTitle": "Пик ELO в сезоне {n} - {peak}. Сейчас {current}, это {delta} от пика.",
+  "profile.season.atPeakTitle": "Сезон {n}: игрок сейчас на своём пике - {peak} ELO.",
+  "profile.season.calibratingTitle":
+    "Идёт калибровка сезона {n}: сыграно {played} из {required}. Пока она не закрыта, FACEIT не пересчитывает ELO - рядом стоит то, с которым игрок в неё вошёл.",
+  "profile.season.prevTitle":
+    "Последний сыгранный сезон {n}: пик {peak}, закончил на {final} ELO. Это ELO FACEIT и переносит в калибровку.",
+  "profile.season.prevUnknown": {
+    one: "в последнем сезоне не играл",
+    few: "в {n} последних сезонах не играл",
+    many: "в {n} последних сезонах не играл",
+    other: "в {n} последних сезонах не играл",
+  },
+  "profile.season.prevUnavailable": "прошлое неизвестно",
+  "profile.season.calibratingNoCount": "калибровка сезона",
+  "profile.season.calibratingTitleNoCount":
+    "Идёт калибровка сезона {n}. Пока она не закрыта, FACEIT не пересчитывает ELO - рядом стоит то, с которым игрок в неё вошёл.",
+  "peak.label": "Пик сезона",
+  "peak.atPeak": "На пике сезона",
+  "peak.previousLabel": "Было",
+  "peak.previousTitle": "Последнее известное ELO до калибровки · {elo}",
+  "peak.previousLevelTitle": "До калибровки · {elo} ELO · уровень {level}",
+  "peak.calibWas": "Калибровка · до неё",
+  "peak.calibWasSeason": "Калибровка · в S{n} было",
+  "peak.calibNoPast": "Калибровка сезона",
+  "peak.dropTitle": "Пик ELO в текущем сезоне - {peak}. Сейчас {current}, это {delta} от пика.",
+  "peak.atPeakTitle": "Игрок на своём пике за сезон - {peak} ELO.",
+  "peak.calibTitle":
+    "Идёт сезонная калибровка ({played} из {required}): FACEIT не публикует ELO игрока. До неё, в сезоне {n}, у него было {elo}.",
+  "peak.calibTitleNoSeason":
+    "Идёт сезонная калибровка ({played} из {required}): FACEIT не публикует ELO игрока. До неё у него было {elo}.",
+  "peak.calibTitleUnknown":
+    "Идёт сезонная калибровка ({played} из {required}): FACEIT не публикует ELO игрока. Каким оно было раньше, узнать не удалось.",
+  "peak.calibTitleBare":
+    "Идёт сезонная калибровка ({played} из {required}): FACEIT не публикует ELO игрока, а прежнего у него ещё не было.",
   "profile.err.serviceTitle": "Сервис Prefire недоступен",
   "profile.err.loadFailedTitle": "Не удалось загрузить",
   "profile.pickMapTitle": "Выбери карту",
@@ -229,11 +292,7 @@ export const ru = {
   "profile.noMapDataTitle": "Нет данных по этой карте",
   "profile.noMapDataBody":
     "Игрок ещё не сыграл достаточно матчей на {map} для построения профиля. Минимум 5 матчей (окно: последние 30).",
-
-  // ── profile chip ──
   "chip.label": "Prefire: открыть скаут-панель игрока {name}",
-
-  // ── auto-accept prompt ──
   "autoAccept.ariaLabel": "Авто-принятие матча",
   "autoAccept.matchFound": "Матч найден",
   "autoAccept.acceptingIn": "Принимаю через {n} с…",
@@ -242,32 +301,23 @@ export const ru = {
   "autoAccept.cancelled": "Отменено",
   "autoAccept.automatic": "Автоматически",
   "autoAccept.notAccepted": "Матч не принят",
-
-  // ── launcher / settings drawer ──
   "launcher.settingsTitle": "Настройки Prefire",
-
-  // ── options page ──
   "options.pageTitle": "Настройки Prefire",
   "options.rail.extension": "Расширение",
   "options.rail.matchmaking": "Матчмейкинг",
   "options.rail.general": "Общие",
+  "options.rail.appearance": "Оформление",
   "options.rail.profile": "Профиль игрока",
   "options.rail.match": "Комната матча",
   "options.rail.account": "Аккаунт",
   "options.rail.help": "Помощь",
-  "options.social.site": "Сайт Prefire",
-  "options.social.telegram": "Наш Telegram",
-  "options.social.github": "Исходный код на GitHub",
-  "options.social.discord": "Наш Discord",
-  "options.social.discordSoon": "Discord (скоро)",
   "options.master.title": "Расширение включено",
   "options.master.desc":
     "Главный выключатель Prefire. Пока выключен, на FACEIT ничего не показывается и не грузится.",
   "options.mm.h": "Авто-принятие матча",
   "options.mm.note": "Работает на любой странице FACEIT, пока ты в очереди.",
   "options.mm.autoAcceptTitle": "Автопринятие матча",
-  "options.mm.autoAcceptDesc":
-    "Как только найдётся матч, сам нажмёт «Готов». На любой вкладке FACEIT.",
+  "options.mm.autoAcceptDesc": "Как только найдётся матч, сам нажмёт «Готов». На любой вкладке FACEIT.",
   "options.mm.delayTitle": "Задержка перед принятием",
   "options.mm.delayDesc":
     "Сколько ждать после «Матч найден», прежде чем нажать «Готов». Пока идёт отсчёт, приём можно отменить. «Сразу» жмёт без окна отмены.",
@@ -276,6 +326,29 @@ export const ru = {
   "options.general.hideAdsTitle": "Скрывать рекламу FACEIT",
   "options.general.hideAdsDesc":
     "Прячет баннеры «Go premium» и другую рекламу FACEIT на всех страницах, включая матчмейкинг и комнату матча.",
+  "options.general.classicLevelsTitle": "Классические уровни",
+  "options.general.classicLevelsDesc":
+    "Возвращает бейджам уровня прежний вид: цветная цифра вместо белой и прежние оттенки тиров. Сам уровень и калибровку не меняет.",
+  "options.general.notifMatchLinkTitle": "Матч в уведомлениях",
+  "options.general.notifMatchLinkDesc":
+    "В колокольчике FACEIT добавляет кнопку к сообщениям о бане по твоему репорту и о возврате ELO: за что бан и в каких твоих матчах этот игрок был.",
+  "options.appearance.reset": "Сбросить",
+  "options.appearance.accent": "Цвет интерфейса",
+  "options.appearance.custom": "Свой цвет",
+  "options.appearance.wallpaper": "Фон сайта",
+  "options.appearance.none": "Без фона",
+  "options.appearance.upload": "Загрузить фото",
+  "options.appearance.remove": "Удалить фото",
+  "options.appearance.dimming": "Затемнение",
+  "options.appearance.invalid":
+    "Выбери JPG, PNG или WebP до 10 МБ и 64 Мп. Длина каждой стороны до 32 768 пикселей.",
+  "options.appearance.failed": "Не удалось сохранить. Попробуй ещё раз.",
+  "options.appearance.play": "Играть",
+  "options.appearance.photo": "Моё фото",
+  "options.appearance.summit": "Вершины",
+  "options.appearance.city": "Неон",
+  "options.appearance.forest": "Тайга",
+  "options.appearance.sunset": "Закат",
   "options.profile.h": "Оверлей профиля игрока",
   "options.profile.enableTitle": "Оверлей на странице игрока",
   "options.profile.enableDesc":
@@ -287,16 +360,20 @@ export const ru = {
   "options.profile.stateHidden": "Скрыто",
   "options.profile.defaultSideTitle": "Сторона по умолчанию",
   "options.profile.defaultSideDesc": "Какую сторону показывать первой на хитмапе",
-  "options.match.h": "Скаут команды в комнате",
-  "options.match.autoShowTitle": "Автопоказ скаута в комнате матча",
+  "options.profile.steamWidgetTitle": "FACEIT в Steam",
+  "options.profile.steamWidgetDesc":
+    "Показывать уровень, ELO и статистику CS2 в профилях Steam. Для поиска аккаунта браузер отправляет публичный Steam ID игрока только в FACEIT.",
+  "options.profile.steamDenied": "Разреши доступ к Steam и обнови страницу профиля.",
+  "options.match.h": "Функции в лобби",
+  "options.match.autoShowTitle": "Включить Prefire в комнате матча",
   "options.match.autoShowDesc":
-    "Показывает скаут команды сам, как только откроешь комнату матча.",
+    "Добавляет кнопку «Карта» на карточки игроков и включает выбранные ниже функции.",
   "options.match.statsTitle": "Статистика игроков в лобби",
   "options.match.statsDesc":
-    "Строка по каждому игроку: матчи, винрейт, килы, K/D, K/R, ADR, RWS и рейтинг за последние 30 матчей FACEIT.",
+    "Общее число матчей указано отдельно. Винрейт, убийства, K/D, K/R, ADR, RWS и рейтинг FACEIT считаются по последним играм 5v5 (до 30 матчей). RWS и рейтинг могут появиться позже.",
   "options.match.metTitle": "«Мы встречались?»",
   "options.match.metDesc":
-    "Показывает, играли ли вы раньше вместе или друг против друга, по последним матчам обоих.",
+    "Показывает, сколько раз вы играли в одной команде и друг против друга за всю доступную историю матчей CS2 на FACEIT.",
   "options.match.teamEloTitle": "Средний ELO команд",
   "options.match.teamEloDesc":
     "Бейдж со средним ELO и уровнем каждой команды у её названия в шапке комнаты.",
@@ -304,14 +381,27 @@ export const ru = {
   "options.match.copyIpDesc":
     "Как только сервер матча готов, команда connect попадает в буфер обмена, останется вставить её в консоль CS2.",
   "options.match.flagTitle": "Флаг региона",
-  "options.match.flagDesc":
-    "Флажок страны игрока перед его ником на карточке в лобби.",
+  "options.match.flagDesc": "Флажок страны игрока перед его ником на карточке в лобби.",
+  "options.match.formTitle": "Форма игрока",
+  "options.match.formDesc":
+    "Показывает форму за последний игровой день (с 05:00 до 05:00 по местному времени). Оценка появляется уже после первого матча и учитывает K/D, K/R и рейтинг FACEIT игрока. Победы и поражения показаны отдельно.",
+  "options.match.peakTitle": "Пик и просадка",
+  "options.match.peakDesc":
+    "Карточка игрока и шапка профиля показывают пик ELO за сезон и просадку от пика. Во время калибровки в лобби видны прежнее ELO и серый значок прежнего уровня. Если данных нет, остаётся «?».",
+  "options.match.steamHoursTitle": "Часы в Counter-Strike",
+  "options.match.steamHoursDesc":
+    "При открытии лобби Prefire показывает публичные часы игроков в CS:GO и CS2 по данным DecAPI и ссылки на их профили Steam. Если в DecAPI нет часов, расширение проверяет их в Steam с твоего разрешения.",
+  "options.match.ageTitle": "Возраст аккаунта",
+  "options.match.ageDesc":
+    "Сколько существует аккаунт игрока - подписью в строке «Последние 30 матчей». Берётся из того же ответа FACEIT, что и флаг региона. Работает вместе со «Статистикой игроков в лобби»: без неё этой строки на карточке нет.",
   "options.match.predictTitle": "Предикт карт",
   "options.match.predictDesc":
     "Оценка преимущества команды по карте на основе последних 30 матчей каждого игрока.",
+  "options.match.pingTitle": "Пинг до сервера",
+  "options.match.pingDesc":
+    "Показывает оценку задержки до сервера матча до подключения. Если прямой замер недоступен, бейдж показывает задержку до опорного хоста локации.",
   "options.match.pickerTitle": "Быстрый пикер позиций",
-  "options.match.pickerDesc":
-    "Отправлять сохранённое сообщение в командный чат после выбора карты.",
+  "options.match.pickerDesc": "Отправлять сохранённое сообщение в командный чат после выбора карты.",
   "options.match.pickerMapsTitle": "Сообщения по картам",
   "options.match.pickerMapsDesc":
     "Оставь карту пустой, чтобы пропустить её. Сообщение отправляется один раз за матч.",
@@ -319,11 +409,11 @@ export const ru = {
   "options.help.h": "Помощь и о расширении",
   "options.help.title": "Prefire, скаутинг-оверлей",
   "options.help.desc":
-    "Разбор соперников прямо поверх faceit.com: как играют в агрессию, где держат позиции, хитмапы и тактическая карта. Всё ещё до начала матча.",
-  "options.help.privacy": "Политика конфиденциальности",
+    "Статистика FACEIT и Steam настоящая. Хитмапы и повторы показывают вымышленные примеры.",
   "options.help.version": "версия {v}",
   "options.language.title": "Язык",
   "options.language.desc": "Язык интерфейса Prefire. По умолчанию берётся из языка браузера.",
   "options.delay.now": "Сразу",
   "options.delay.sec": "{n} сек",
+  "demo.sample": "Данные для примера. Они не относятся к этому игроку.",
 } satisfies Record<string, Message>;

@@ -1,21 +1,15 @@
 import type { MessageKey } from "../keys";
 import type { Message } from "../index";
 
-/**
- * English translation. Typed `Record<MessageKey, Message>` so a missing key is
- * a COMPILE error (translation completeness is enforced by the type checker).
- * Written in CS2 / FACEIT scouting voice, nade, entry, retake, peek, hold,
- * clutch, opener, not literal calques of the Russian.
- */
 export const en: Record<MessageKey, Message> = {
-  // ── common ──
+  "steamHours.permission": "Allow Steam access",
+  "steamHours.profile": "Open {name}’s Steam profile",
+  "steamHours.value": "CS: {hours} h",
   "common.close": "Close",
   "common.settings": "Settings",
   "common.retry": "Retry",
   "common.loadError": "Load error",
   "common.profileBuilding": "Building profile",
-
-  // ── status pill ──
   "status.idle": "loading",
   "status.loading": "loading…",
   "status.maps": "maps…",
@@ -23,50 +17,34 @@ export const en: Record<MessageKey, Message> = {
   "status.noData": "no data",
   "status.error": "error",
   "status.building": "building",
-
-  // ── overlay shell ──
   "shell.dockToLeft": "Move panel left",
   "shell.dockToRight": "Move panel right",
-
-  // ── maps / beta gate ──
   "maps.soonTip": "This map is coming later, only Mirage is available in the beta",
-
-  // ── aggression meter ──
   "agg.word.none": "no data",
   "agg.word.calm": "passive",
   "agg.word.mid": "balanced",
   "agg.word.hot": "aggressive",
   "agg.ariaNoData": "Opening aggression: no data",
   "agg.ariaValue": "Opening aggression {pct}%, {word} style",
-
-  // ── level ring ──
   "level.aria": "FACEIT level {n}",
-
-  // ── player card ──
   "card.stat.matches": "matches",
   "card.stat.confidence": "conf.",
   "card.stat.na": "n/a",
   "card.stat.aggression": "aggression",
-  "card.stat.updated": "updated",
+  "card.stat.lastMatch": "last match",
   "card.topZones": "Top opening zones",
   "card.lowSample": {
     one: "Low sample · profile built on {n} match, 20 recommended.",
     other: "Low sample · profile built on {n} matches, 20 recommended.",
   },
-
-  // ── backend profile warnings (humanised) ──
   "warn.limitedMatches": "Profile built on a small number of matches",
   "warn.crossMap": "Uses data from other maps, so accuracy is lower",
   "warn.oldMatches": "Most matches in the sample are old",
-
-  // ── profile status / progress ──
   "profile.progressBuilding": "Profile: {used} of {window} matches",
   "profile.pendingProcessing": {
     one: "{n} more match processing",
     other: "{n} more matches processing",
   },
-
-  // ── humanised errors ──
   "err.contextInvalidated": "Extension updated, reload the page.",
   "err.disabled": "Extension is turned off in settings.",
   "err.profileNotFound": "Profile not found.",
@@ -75,66 +53,86 @@ export const en: Record<MessageKey, Message> = {
   "err.serviceUnavailable": "Service unavailable, try again later.",
   "err.fetchFailed": "Couldn't fetch the data, try again later.",
   "err.generic": "Something went wrong, try again later.",
-
-  // ── controls (phase / side) ──
   "controls.phase": "Phase",
   "controls.side": "Side",
   "controls.both": "Both",
   "controls.bothShort": "BOTH",
-
-  // ── teams ──
   "team.team1": "Team 1",
   "team.team2": "Team 2",
-  "team.patternAggressive":
-    "{count} of {total} players prefer aggressive openings, so expect early contact",
-  "team.patternTopOpener": "Most aggressive opener: {name} ({pct}%)",
   "team.eloBadgeLabel": "Avg Elo",
-  "team.eloTitle":
-    "Average team ELO from the values visible in the lobby: {known} of {total} players",
-
+  "team.eloTitle": "Average team ELO from the values visible in the lobby: {known} of {total} players",
   "streak.winTitle": "Win streak: {n}",
   "streak.lossTitle": "Loss streak: {n}",
-
-  // ── replay / tactical map ──
-  "replay.tacticalMap": "Tactical map",
-  "replay.matchesCount": {
+  "form.count": {
     one: "{n} match",
     other: "{n} matches",
   },
+  "form.countCapped": "{n}+ matches",
+  "form.hot": "on fire",
+  "form.good": "in form",
+  "form.steady": "steady",
+  "form.cold": "off form",
+  "form.shaky": "inconsistent",
+  "form.noVerdict": "no read yet",
+  "form.periodToday": "today",
+  "form.periodYesterday": "yesterday",
+  "form.periodDays": {
+    one: "{n} day ago",
+    other: "{n} days ago",
+  },
+  "form.periodWeeks": {
+    one: "{n} week ago",
+    other: "{n} weeks ago",
+  },
+  "form.periodLongAgo": "long ago",
+  "form.winrate": "Winrate",
+  "form.rating": "FACEIT Rating",
+  "form.spreadKd": "K/D spread",
+  "form.spreadKr": "K/R spread",
+  "form.popoverAria": "Last play day of {name}",
+  "form.winShort": "W",
+  "form.lossShort": "L",
+  "form.chipTitle": "{when}: {count}, {w}-{l}",
+  "age.today": "today",
+  "age.day": "{n}d",
+  "age.month": "{n}mo",
+  "age.year": "{n}y",
+  "age.title": "Account created: {d}",
+  "age.unknownDate": "date unknown",
+  "replay.tacticalMap": "Tactical map",
   "replay.hide": "Hide",
   "replay.expand": "Expand",
   "replay.collapse": "Collapse",
   "replay.expandAria": "Expand the tactical map",
   "replay.collapseAria": "Collapse the tactical map",
-  "replay.loadingTitle": "Loading demos and building the map…",
-  "replay.loadingBody": "The first run for a player takes a few seconds.",
-  "replay.serviceUnavailableTitle": "Service unavailable",
-  "replay.serviceUnavailableBody":
-    "Couldn't reach the Prefire service. Make sure it's running, or contact support.",
-
-  // ── room replay panel ──
-  "panel.pickPlayerPrompt":
-    "Pick a player above to see their <b>T and CT defaults</b> from the last 5 matches.",
-  "panel.chipTitle": "Show {name}'s T/CT defaults (last 5 matches)",
+  "panel.pickPlayerPrompt": "Tactical map · DEMO",
+  "panel.chipTitle": "{name} · Tactical map · DEMO",
   "panel.unsupportedNotice":
     "<b>{map}</b> isn't supported yet.<br>The interactive map in the beta works on <b>Mirage</b> only. We'll add this map later.",
-
-  // ── inline roster strip ──
-  "inline.scoutTitle":
-    "Opening aggression from our demos (share of rounds with early contact)",
-  "inline.building": "building",
-  "inline.buildingTitle": "Profile is building, demos are still processing",
-  "inline.noData": "no data",
-  "inline.noDataTitle": "no info on this player",
-  "inline.confLabel": "matches",
-  "inline.confTitle":
-    "Player's matches on this map analysed for the aggression read: {matches} of {window} recommended. The more matches, the more reliable the stat",
-  "inline.mapBtn": "Map",
-  "inline.mapBtnTitle":
-    "Tactical map: how they play CT/T and which nades they throw (last 5 matches)",
-  "inline.more": "Details ›",
-  "inline.moreTitle": "Open the scout panel",
+  "panel.tabHeat": "Heatmap",
+  "panel.tabMapTitle": "Show the tactical map",
+  "panel.tabHeatTitle": "Show the heatmap",
+  "panel.chipTitleHeat": "Show {name}'s position heatmap",
+  "panel.heatTeamTitle": "Whole-team heatmap: {team}",
+  "panel.heatPickPrompt": "Pick a player above to see their heatmap.",
+  "panel.heatTeamProgress": "Team profiles: {done} of {n}",
+  "panel.heatTeamNoData": "This team has no data for the selected phase and side.",
+  "panel.heatCapPlayers": {
+    one: "{n} player",
+    other: "{n} players",
+  },
+  "panel.heatCapMatches": {
+    one: "from {n} match",
+    other: "from {n} matches",
+  },
+  "panel.heatCapLast": "last one {ago} ago",
+  "panel.heatCapLastNow": "last one just now",
+  "panel.heatUnsupportedMap": "{map} isn't supported yet - in the beta, heatmaps cover Mirage only.",
+  "inline.mapBtn": "Map · DEMO",
+  "inline.mapBtnTitle": "Tactical map · DEMO",
   "inline.statsTitle": "Last {n} FACEIT matches (5v5)",
+  "inline.statsNone": "No matches played",
+  "inline.statsCareer": "Career stats",
   "inline.statsCaption": "Last {n} matches",
   "inline.stMatches": "Matches",
   "inline.stWinrate": "Win rate",
@@ -146,10 +144,9 @@ export const en: Record<MessageKey, Message> = {
   "inline.stRating": "Rating",
   "limit.title": "FACEIT is rate-limiting your session",
   "limit.body":
-    "\"Action failed\" means FACEIT received too many requests from this session. This happens when several extensions poll FACEIT at once. Disable other FACEIT extensions, or turn off some Prefire features (e.g. lobby player stats) in the settings.",
+    '"Action failed" means FACEIT received too many requests from this session. This happens when several extensions poll FACEIT at once. Disable other FACEIT extensions, or turn off some Prefire features (e.g. lobby player stats) in the settings.',
   "limit.settings": "Prefire settings",
   "limit.close": "Close",
-
   "hwm.ariaFor": "Shared match history with {name}",
   "hwm.with": "With",
   "hwm.against": "Versus",
@@ -164,8 +161,44 @@ export const en: Record<MessageKey, Message> = {
   "hwm.agoDay": "{n}d",
   "hwm.agoWeek": "{n}w",
   "hwm.agoMonth": "{n}mo",
-
-  // ── room extras (connect-copy toast + map predictor) ──
+  "notif.btn": "Match",
+  "notif.btnAria": "Prefire: what the ban was for and which match it came from",
+  "notif.btnAriaFor": "Prefire: what {name} was banned for and which match it came from",
+  "notif.titleBan": "Player banned",
+  "notif.titleElo": "Elo returned",
+  "notif.reasonLabel": "Reason",
+  "notif.reason.smurfing": "smurfing",
+  "notif.reason.multipleAccounts": "multiple accounts",
+  "notif.reason.unsportsmanlikeConduct": "unsportsmanlike conduct",
+  "notif.reason.cheating": "cheating",
+  "notif.reason.verbalAbuse": "verbal abuse",
+  "notif.reason.griefing": "griefing",
+  "notif.matchHeading": "Match",
+  "notif.matchesHeading": "Matches",
+  "notif.with": "With",
+  "notif.against": "Versus",
+  "notif.win": "W",
+  "notif.loss": "L",
+  "notif.exactOne": "FACEIT counted one match, and that's the one in your history.",
+  "notif.exact": {
+    other: "FACEIT counted {n} matches, and they all turned up in your history.",
+  },
+  "notif.uncertainOne": "Here's the match you were both in.",
+  "notif.uncertain": {
+    other: "FACEIT doesn't say which one. Here are all {n} matches you were both in.",
+  },
+  "notif.outOfWindow":
+    "The match is outside the history window: we read your last 100 matches (about 3 years).",
+  "notif.unpaired":
+    "Couldn't tie this notification to FACEIT's data, so there is no way to tell which match it was.",
+  "notif.loading": "Looking for the match…",
+  "notif.error": "Couldn't fetch FACEIT data.",
+  "notif.now": "now",
+  "notif.agoMin": "{n}m",
+  "notif.agoHour": "{n}h",
+  "notif.agoDay": "{n}d",
+  "notif.agoWeek": "{n}w",
+  "notif.agoMonth": "{n}mo",
   "room.connectToastTitle": "Server IP copied",
   "room.connectToastSub": "The connect command is in your clipboard, paste it into the CS2 console",
   "predict.killsCaption": "kills",
@@ -173,37 +206,56 @@ export const en: Record<MessageKey, Message> = {
     one: "{n} match",
     other: "{n} matches",
   },
-
-  // ── room overlay ──
-  "room.title": "Prefire scout",
-  "room.matchScout": "Match scout",
-  "room.serviceDownHeatmaps":
-    "Prefire service unavailable, heatmaps won't load. Try again later.",
-  "room.quickActions": "Quick actions",
-  "room.openProfile": "Open player profile",
-  "room.teamHeat": "Team heatmap",
-  "room.teamHeatWithMap": "Team heatmap · {map}",
-  "room.teamPatterns": "{team} · team patterns",
-  "room.teamPatternsEmpty": "Profiles are loading or there's no data yet.",
-  "room.err.matchLoadTitle": "Couldn't load the match",
-  "room.err.matchNotFoundTitle": "Match not found",
-  "room.err.matchNotFoundBody":
-    "FACEIT returned no data for this match. Try refreshing the page.",
-  "room.empty.pickPlayerTitle": "Pick a player",
-  "room.empty.pickPlayerBody": "Click a player chip above.",
-  "room.empty.noPlayerInfo": "No info on this player: {name}",
-  "room.empty.notEnoughMatches": "Not enough matches on {map} for a profile.",
-  "room.empty.serviceOrNoMap": "Service unavailable or no map selected.",
-  "room.heat.pickPlayer": "Pick a player above.",
+  "ping.unit": "ms",
+  "ping.measuring": "Prefire is measuring the ping to this location…",
+  "ping.unavailable": "Prefire: could not estimate latency for {location}.",
+  "ping.titleServer": "Prefire: estimated latency to the match server ({target}) from your browser.",
+  "ping.titleRegion":
+    "Prefire: latency to the reference host for {location} ({target}). The match server is unassigned or the direct estimate is unavailable.",
   "room.heat.loading": "Loading profile…",
   "room.heat.noData": "No data for the heatmap.",
   "room.heat.building": "Building profile…",
   "room.heat.noPhaseData": "No {phase} data on the {side} side for this map.",
-
-  // ── profile overlay ──
-  "profile.err.faceitLoad": "Couldn't fetch FACEIT data",
-  "profile.err.playerNotFoundTitle": "Player not found",
-  "profile.err.playerNotFoundBody": "FACEIT found no player with this nickname.",
+  "room.heat.radarFailed": "Couldn't load the map radar. Try again.",
+  "room.heat.serviceError": "Couldn't load the profile. Try again.",
+  "room.heat.mapsError": "Couldn't load the map list. Try again.",
+  "profile.season.drop": "S{n} peak · {peak}",
+  "profile.season.atPeak": "season peak · {peak}",
+  "profile.season.calibrating": "calibrating {played}/{required}",
+  "profile.season.prev": "S{n} peak {peak}",
+  "profile.season.dropTitle":
+    "Season {n} peak ELO was {peak}. Now {current}, which is {delta} off the peak.",
+  "profile.season.atPeakTitle": "Season {n}: the player is at their peak right now - {peak} ELO.",
+  "profile.season.calibratingTitle":
+    "Season {n} calibration in progress: {played} of {required} played. FACEIT does not recalculate ELO until it closes - the number beside this is what the player entered it with.",
+  "profile.season.prevTitle":
+    "Last season played ({n}): peak {peak}, finished at {final} ELO - the ELO FACEIT carries into calibration.",
+  "profile.season.prevUnknown": {
+    one: "no games last season",
+    other: "no games in the last {n} seasons",
+  },
+  "profile.season.prevUnavailable": "earlier seasons unknown",
+  "profile.season.calibratingNoCount": "calibrating",
+  "profile.season.calibratingTitleNoCount":
+    "Season {n} calibration in progress. FACEIT does not recalculate ELO until it closes - the number beside this is what the player entered it with.",
+  "peak.label": "Season peak",
+  "peak.atPeak": "At season peak",
+  "peak.previousLabel": "Was",
+  "peak.previousTitle": "Last known ELO before calibration · {elo}",
+  "peak.previousLevelTitle": "Before calibration · {elo} ELO · Level {level}",
+  "peak.calibWas": "Calibrating · was",
+  "peak.calibWasSeason": "Calibrating · in S{n} was",
+  "peak.calibNoPast": "Season calibration",
+  "peak.dropTitle": "Current-season peak ELO was {peak}. Now {current}, {delta} off the peak.",
+  "peak.atPeakTitle": "The player is at their season peak - {peak} ELO.",
+  "peak.calibTitle":
+    "Season calibration in progress ({played} of {required}): FACEIT publishes no ELO. Before it, in season {n}, they were at {elo}.",
+  "peak.calibTitleNoSeason":
+    "Season calibration in progress ({played} of {required}): FACEIT publishes no ELO. Before it they were at {elo}.",
+  "peak.calibTitleUnknown":
+    "Season calibration in progress ({played} of {required}): FACEIT publishes no ELO, and the earlier rating could not be read.",
+  "peak.calibTitleBare":
+    "Season calibration in progress ({played} of {required}): FACEIT publishes no ELO, and there is no earlier rating yet.",
   "profile.err.serviceTitle": "Prefire service unavailable",
   "profile.err.loadFailedTitle": "Couldn't load",
   "profile.pickMapTitle": "Pick a map",
@@ -212,11 +264,7 @@ export const en: Record<MessageKey, Message> = {
   "profile.noMapDataTitle": "No data for this map",
   "profile.noMapDataBody":
     "This player hasn't played enough matches on {map} to build a profile. Minimum 5 matches (window: last 30).",
-
-  // ── profile chip ──
   "chip.label": "Prefire: open the scout panel for {name}",
-
-  // ── auto-accept prompt ──
   "autoAccept.ariaLabel": "Auto-accept match",
   "autoAccept.matchFound": "Match found",
   "autoAccept.acceptingIn": "Accepting in {n}s…",
@@ -225,27 +273,18 @@ export const en: Record<MessageKey, Message> = {
   "autoAccept.cancelled": "Cancelled",
   "autoAccept.automatic": "Automatically",
   "autoAccept.notAccepted": "Match not accepted",
-
-  // ── launcher / settings drawer ──
   "launcher.settingsTitle": "Prefire settings",
-
-  // ── options page ──
   "options.pageTitle": "Prefire settings",
   "options.rail.extension": "Extension",
   "options.rail.matchmaking": "Matchmaking",
   "options.rail.general": "General",
+  "options.rail.appearance": "Appearance",
   "options.rail.profile": "Player profile",
   "options.rail.match": "Match room",
   "options.rail.account": "Account",
   "options.rail.help": "Help",
-  "options.social.site": "Prefire website",
-  "options.social.telegram": "Our Telegram",
-  "options.social.github": "Source code on GitHub",
-  "options.social.discord": "Our Discord",
-  "options.social.discordSoon": "Discord (coming soon)",
   "options.master.title": "Extension enabled",
-  "options.master.desc":
-    "Prefire's master switch. While off, nothing shows or loads on FACEIT.",
+  "options.master.desc": "Prefire's master switch. While off, nothing shows or loads on FACEIT.",
   "options.mm.h": "Auto-accept match",
   "options.mm.note": "Works on any FACEIT page while you're in queue.",
   "options.mm.autoAcceptTitle": "Auto-accept match",
@@ -259,6 +298,29 @@ export const en: Record<MessageKey, Message> = {
   "options.general.hideAdsTitle": "Hide FACEIT ads",
   "options.general.hideAdsDesc":
     "Hides «Go premium» banners and other FACEIT ads on every page, including matchmaking and the match room.",
+  "options.general.classicLevelsTitle": "Classic level badges",
+  "options.general.classicLevelsDesc":
+    "Puts the old look back on level badges: a coloured number instead of the white one, and the former tier shades. The level itself and calibration stay as FACEIT reports them.",
+  "options.general.notifMatchLinkTitle": "Match in notifications",
+  "options.general.notifMatchLinkDesc":
+    "Adds a button to FACEIT's bell notifications about a ban from your report and about returned Elo: what the ban was for, and which of your matches that player was in.",
+  "options.appearance.reset": "Reset",
+  "options.appearance.accent": "Accent color",
+  "options.appearance.custom": "Custom color",
+  "options.appearance.wallpaper": "Site background",
+  "options.appearance.none": "No background",
+  "options.appearance.upload": "Upload photo",
+  "options.appearance.remove": "Remove photo",
+  "options.appearance.dimming": "Dimming",
+  "options.appearance.invalid":
+    "Choose a JPG, PNG or WebP up to 10 MB and 64 MP, with neither side longer than 32,768 px.",
+  "options.appearance.failed": "Couldn’t save. Try again.",
+  "options.appearance.play": "Play",
+  "options.appearance.photo": "My photo",
+  "options.appearance.summit": "Peaks",
+  "options.appearance.city": "Neon",
+  "options.appearance.forest": "Taiga",
+  "options.appearance.sunset": "Sunset",
   "options.profile.h": "Player profile overlay",
   "options.profile.enableTitle": "Overlay on the player page",
   "options.profile.enableDesc":
@@ -270,16 +332,20 @@ export const en: Record<MessageKey, Message> = {
   "options.profile.stateHidden": "Hidden",
   "options.profile.defaultSideTitle": "Default side",
   "options.profile.defaultSideDesc": "Which side to show first on the heatmap",
-  "options.match.h": "Team scout in the room",
-  "options.match.autoShowTitle": "Auto-show scout in the match room",
+  "options.profile.steamWidgetTitle": "FACEIT on Steam",
+  "options.profile.steamWidgetDesc":
+    "Show level, ELO and CS2 stats on Steam profiles. Your browser sends the player’s public Steam ID only to FACEIT to find the account.",
+  "options.profile.steamDenied": "Allow access to Steam and reload the profile page.",
+  "options.match.h": "Lobby features",
+  "options.match.autoShowTitle": "Enable Prefire in the match room",
   "options.match.autoShowDesc":
-    "Shows the team scout automatically as soon as you open a match room.",
+    "Adds a “Map” button to player cards and enables the features selected below.",
   "options.match.statsTitle": "Player stats in the lobby",
   "options.match.statsDesc":
-    "A row per player: matches, win rate, kills, K/D, K/R, ADR, RWS and rating over the last 30 FACEIT matches.",
-  "options.match.metTitle": "\"Have we met?\"",
+    "See each player’s total match count. Win rate, kills, K/D, K/R, ADR, RWS and FACEIT Rating cover up to 30 recent 5v5 matches. RWS and Rating may load later.",
+  "options.match.metTitle": '"Have we met?"',
   "options.match.metDesc":
-    "Shows whether you've played with or against each other before, based on both players' recent matches.",
+    "Shows how many times you played as teammates and as opponents across your full available CS2 match history on FACEIT.",
   "options.match.teamEloTitle": "Average team ELO",
   "options.match.teamEloDesc":
     "A badge with each team's average ELO and level next to its name in the room header.",
@@ -287,26 +353,38 @@ export const en: Record<MessageKey, Message> = {
   "options.match.copyIpDesc":
     "The moment the match server is ready, the connect command lands in your clipboard, ready to paste into the CS2 console.",
   "options.match.flagTitle": "Region flag",
-  "options.match.flagDesc":
-    "The player's country flag next to their nickname on the lobby card.",
+  "options.match.flagDesc": "The player's country flag next to their nickname on the lobby card.",
+  "options.match.formTitle": "Player form",
+  "options.match.formDesc":
+    "Shows form for the player’s most recent match day (05:00 to 05:00 local time). Starting with the first match, Prefire rates form using the player’s K/D, K/R and FACEIT Rating. Wins and losses appear separately.",
+  "options.match.peakTitle": "Peak & drawdown",
+  "options.match.peakDesc":
+    "The player card and profile header show this season’s peak ELO and the drop from that peak. During calibration, the lobby shows the player’s previous ELO and a gray badge for their previous level. If no data is available, “?” stays in place.",
+  "options.match.steamHoursTitle": "Counter-Strike playtime",
+  "options.match.steamHoursDesc":
+    "Lobby cards show public CS:GO and CS2 playtime from DecAPI and link to each player’s Steam profile. With your permission, Prefire also checks Steam for missing playtime.",
+  "options.match.ageTitle": "Account age",
+  "options.match.ageDesc":
+    'How long the player\'s account has existed, captioned in the "Last 30 matches" row. Read from the same FACEIT response as the region flag. Needs "Player stats in the lobby": without that row there is nothing to caption.',
   "options.match.predictTitle": "Map prediction",
   "options.match.predictDesc":
     "Team advantage estimate per map, based on each player's last 30 matches.",
+  "options.match.pingTitle": "Server ping",
+  "options.match.pingDesc":
+    "Shows estimated latency to the match server before you join. If a direct estimate is unavailable, the badge shows latency to a reference host for the location.",
   "options.match.pickerTitle": "Quick position picker",
-  "options.match.pickerDesc":
-    "Send your saved message to team chat once the map is selected.",
+  "options.match.pickerDesc": "Send your saved message to team chat once the map is selected.",
   "options.match.pickerMapsTitle": "Messages per map",
-  "options.match.pickerMapsDesc":
-    "Leave a map blank to skip it. The message is sent once per match.",
+  "options.match.pickerMapsDesc": "Leave a map blank to skip it. The message is sent once per match.",
   "options.match.pickerMsgPlaceholder": "Message",
   "options.help.h": "Help & about",
   "options.help.title": "Prefire scouting overlay",
   "options.help.desc":
-    "Break down opponents right over faceit.com: how aggressively they play, where they hold, heatmaps and the tactical map. All before the match starts.",
-  "options.help.privacy": "Privacy policy",
+    "FACEIT and Steam features use live data. Heatmaps and replays use fictional examples.",
   "options.help.version": "version {v}",
   "options.language.title": "Language",
   "options.language.desc": "Prefire interface language. Defaults to your browser language.",
   "options.delay.now": "Instantly",
   "options.delay.sec": "{n} sec",
+  "demo.sample": "Sample data only. These figures do not describe the player.",
 };

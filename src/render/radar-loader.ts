@@ -1,35 +1,29 @@
 import { sendMessage } from "../shared/messaging";
 
-// map_name → in-flight/resolved data-URL promise. Caching the promise (not the
-// string) dedupes concurrent loads for the same map onto a single fetch.
+// Concurrent views share the same data URL. Each owns its decoded image.
 const cache = new Map<string, Promise<string>>();
 
-async function fetchRadarDataUrl(map_name: string): Promise<string> {
-  const res = await sendMessage<string>({
+async function fetchRadarDataUrl(mapName: string): Promise<string> {
+  const res = await sendMessage({
     kind: "fetch_radar_image",
-    map_name,
+    map_name: mapName,
   });
   if (!res.ok) {
     throw new Error(res.error);
   }
   if (typeof res.data !== "string" || res.data.length === 0) {
-    throw new Error(`radar image for "${map_name}" is empty`);
+    throw new Error(`radar image for "${mapName}" is empty`);
   }
   return res.data;
 }
 
-/**
- * Fetch (and cache) the radar PNG for a map via the background service worker.
- * Returns a decoded HTMLImageElement ready for compositing onto a canvas.
- */
-export async function loadRadarImage(map_name: string): Promise<HTMLImageElement> {
-  let pending = cache.get(map_name);
+export async function loadRadarImage(mapName: string): Promise<HTMLImageElement> {
+  let pending = cache.get(mapName);
   if (!pending) {
-    pending = fetchRadarDataUrl(map_name);
-    cache.set(map_name, pending);
-    // A failed or empty load is not memoised, so the next call retries.
+    pending = fetchRadarDataUrl(mapName);
+    cache.set(mapName, pending);
     pending.catch(() => {
-      if (cache.get(map_name) === pending) cache.delete(map_name);
+      if (cache.get(mapName) === pending) cache.delete(mapName);
     });
   }
   const dataUrl = await pending;
@@ -37,8 +31,4 @@ export async function loadRadarImage(map_name: string): Promise<HTMLImageElement
   img.src = dataUrl;
   await img.decode();
   return img;
-}
-
-export function clearRadarCache(): void {
-  cache.clear();
 }

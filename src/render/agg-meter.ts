@@ -1,26 +1,13 @@
-// Aggression meter: the single visual indicator for opening aggression (0..1).
-// Used in three places: the inline strip on the roster (room-inline), the player
-// chips and roster cards (room-overlay), and the stat row of the player card.
-//
-// Three appearances, switched by the AGG_VARIANT constant:
-//   "bar", a horizontal micro-scale with a gradient (default)
-//   "arc", a radial 270-degree gauge
-//   "dot", a minimal coloured dot
-//
-// Colour scale: calm (cool grey-blue) → moderate (sand) → aggressive (the brand
-// orange). The value is passed into CSS through the --agg custom property, and
-// a change animates through a pure CSS transition, with no JS animation.
-
 import { t, type MessageKey } from "../shared/i18n";
+import { FONT_MONO } from "../shared/fonts";
 
 export type AggVariant = "bar" | "arc" | "dot";
-export type AggSize = "xs" | "s" | "m";
-export type AggBand = "none" | "calm" | "mid" | "hot";
 
-/** The indicator variant used across the whole app (one line). */
+export type AggSize = "xs" | "s" | "m";
+
+export type AggBand = "none" | "calm" | "mid" | "hot";
 export const AGG_VARIANT: AggVariant = "bar";
 
-/** Shared thresholds (player-card and room-inline used to disagree). */
 export function aggBand(agg: number | null): AggBand {
   if (agg === null || !Number.isFinite(agg)) return "none";
   if (agg >= 0.5) return "hot";
@@ -35,29 +22,22 @@ const AGG_WORD_KEY: Record<AggBand, MessageKey> = {
   hot: "agg.word.hot",
 };
 
-/** The localised word for a band ("calm", "aggressive", and so on). */
 export function aggWord(band: AggBand): string {
   return t(AGG_WORD_KEY[band]);
 }
 
 function aggAria(agg: number | null): string {
   const pct = agg === null ? null : Math.round(agg * 100);
-  return pct === null
-    ? t("agg.ariaNoData")
-    : t("agg.ariaValue", { pct, word: aggWord(aggBand(agg)) });
+  return pct === null ? t("agg.ariaNoData") : t("agg.ariaValue", { pct, word: aggWord(aggBand(agg)) });
 }
 
 export interface AggMeterOpts {
   variant?: AggVariant;
   size?: AggSize;
-  /** Show the word label alongside the meter. */
   showWord?: boolean;
-  /** Skeleton state while the profile loads. */
   loading?: boolean;
 }
 
-/** The indicator's HTML. Inserted through innerHTML; no escaping is needed, as
- *  every value is numeric or static. */
 export function aggMeterHtml(agg: number | null, opts: AggMeterOpts = {}): string {
   const a = agg != null && Number.isFinite(agg) ? agg : null;
   const cssVal = a === null ? 0 : Math.min(1, Math.max(0, a));
@@ -67,9 +47,7 @@ export function aggMeterHtml(agg: number | null, opts: AggMeterOpts = {}): strin
   const pct = a === null ? null : Math.round(a * 100);
   const val = opts.loading ? "…" : pct === null ? "—" : `${pct}%`;
   const aria = aggAria(a);
-  const word = opts.showWord
-    ? `<span class="agg-meter__word">${aggWord(band)}</span>`
-    : "";
+  const word = opts.showWord ? `<span class="agg-meter__word">${aggWord(band)}</span>` : "";
   const core =
     variant === "arc"
       ? `<svg viewBox="0 0 20 20" aria-hidden="true"><circle class="agg-meter__ring" pathLength="100" cx="10" cy="10" r="8"/><circle class="agg-meter__arc" pathLength="100" cx="10" cy="10" r="8"/></svg>`
@@ -84,38 +62,6 @@ export function aggMeterHtml(agg: number | null, opts: AggMeterOpts = {}): strin
   );
 }
 
-/** Update an already rendered indicator (host is the .agg-meter itself or its
- *  container). */
-export function updateAggMeter(
-  host: HTMLElement,
-  agg: number | null,
-  opts: { loading?: boolean } = {},
-): void {
-  const m = host.classList.contains("agg-meter")
-    ? host
-    : host.querySelector<HTMLElement>(".agg-meter");
-  if (!m) return;
-  const a = agg != null && Number.isFinite(agg) ? agg : null;
-  const cssVal = a === null ? 0 : Math.min(1, Math.max(0, a));
-  const band = aggBand(a);
-  const pct = a === null ? null : Math.round(a * 100);
-  m.dataset.band = band;
-  if (opts.loading) m.dataset.loading = "1";
-  else delete m.dataset.loading;
-  m.style.setProperty("--agg", String(cssVal));
-  const aria = aggAria(a);
-  m.setAttribute("aria-label", aria);
-  m.title = aria;
-  const val = m.querySelector<HTMLElement>(".agg-meter__val");
-  if (val) val.textContent = opts.loading ? "…" : pct === null ? "—" : `${pct}%`;
-  const word = m.querySelector<HTMLElement>(".agg-meter__word");
-  if (word) word.textContent = aggWord(band);
-}
-
-/**
- * Indicator styles. Injected into both shadow roots: overlay-shell.ts
- * concatenates them with overlay.css, and room-inline.ts with its own CSS.
- */
 export const AGG_METER_CSS = `
 .agg-meter{
   --agg:0;
@@ -131,7 +77,7 @@ export const AGG_METER_CSS = `
 .agg-meter[data-band="mid"]{ --agg-c:var(--agg-c-mid); }
 .agg-meter[data-band="hot"]{ --agg-c:var(--agg-c-hot); }
 .agg-meter__val{
-  font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-family:${FONT_MONO};
   font-weight:600; color:#d6d6d6; font-variant-numeric:tabular-nums;
   letter-spacing:-0.02em; transition:color .25s linear;
 }
@@ -140,7 +86,7 @@ export const AGG_METER_CSS = `
 .agg-meter[data-loading] .agg-meter__val{ color:#8a8a8a; font-weight:500; }
 .agg-meter__word{ font-size:.86em; font-weight:500; color:#a3a3a3; }
 
-/* ── variant: horizontal bar ── */
+
 .agg-meter--bar .agg-meter__track{
   position:relative; overflow:hidden; border-radius:999px;
   background:rgba(255,255,255,.1);
@@ -153,7 +99,7 @@ export const AGG_METER_CSS = `
   transition:width .55s cubic-bezier(.22,.8,.35,1), background-color .25s linear;
 }
 
-/* ── variant: radial arc (270 degrees, pathLength=100) ── */
+
 .agg-meter--arc svg{ display:block; transform:rotate(135deg); flex-shrink:0; }
 .agg-meter--arc .agg-meter__ring,
 .agg-meter--arc .agg-meter__arc{ fill:none; stroke-width:3; }
@@ -165,7 +111,7 @@ export const AGG_METER_CSS = `
 }
 .agg-meter--arc[data-band="none"] .agg-meter__arc{ stroke-dasharray:0 100; }
 
-/* ── variant: coloured dot ── */
+
 .agg-meter--dot .agg-meter__pip{
   position:relative; border-radius:50%; flex-shrink:0;
   background:var(--agg-c);
@@ -182,7 +128,7 @@ export const AGG_METER_CSS = `
   70%,100%{ transform:scale(2.1); opacity:0; }
 }
 
-/* ── sizes ── */
+
 .agg-meter--xs{ gap:4px; }
 .agg-meter--xs .agg-meter__val{ font-size:9.5px; }
 .agg-meter--xs .agg-meter__track{ width:26px; height:3px; }

@@ -1,17 +1,10 @@
-import type {
-  PlayerMapProfileResponse,
-  ZoneFrequencyResponse,
-} from "../shared/api-types";
+import type { PlayerMapProfileResponse, ZoneFrequencyResponse } from "../shared/api-types";
 import { aggMeterHtml } from "./agg-meter";
 import { readOpeningAggression } from "../shared/profile-read";
 import { escapeHtml } from "../shared/sanitize";
 import { t } from "../shared/i18n";
+import { relTimeCompact } from "../shared/rel-time";
 
-/**
- * Build a DOM fragment for a player profile card (v2 layout).
- * Identity row is rendered separately by profile-overlay.ts.
- * This produces: stat-row, top-zones insight card.
- */
 export function renderPlayerCard(profile: PlayerMapProfileResponse): DocumentFragment {
   const frag = renderPlayerInfo(profile);
   const zones = renderTopZones(profile);
@@ -19,49 +12,42 @@ export function renderPlayerCard(profile: PlayerMapProfileResponse): DocumentFra
   return frag;
 }
 
-/**
- * Compact player information as a stat row. Sample quality is already visible
- * in the figures themselves and in the profile-status line, so no separate
- * warning chips are rendered. Zones are rendered separately (renderTopZones) so
- * the scout panel can place them below the heatmaps.
- */
 export function renderPlayerInfo(profile: PlayerMapProfileResponse): DocumentFragment {
   const frag = document.createDocumentFragment();
-
-  // ───── 4-stat row ─────
   const statRow = document.createElement("div");
   statRow.className = "stat-row";
-  const ar = readOpeningAggression(profile.aggression_profile);
-  const conf = Number(profile.confidence_score);
-  const agePretty = formatRelativeTime(profile.updated_at);
+
+  const aggression = readOpeningAggression(profile.aggression_profile);
+  const confidence = Number(profile.confidence_score);
+  const agePretty = relTimeCompact(profile.last_match_at) || "—";
   statRow.innerHTML = `
     <div class="stat">
       <span class="stat-val">${profile.matches_used}<span class="stat-sub">/${profile.window_size}</span></span>
       <span class="stat-label">${escapeHtml(t("card.stat.matches"))}</span>
     </div>
     <div class="stat">
-      <span class="stat-val orange">${Number.isFinite(conf) ? conf.toFixed(2) : escapeHtml(t("card.stat.na"))}</span>
+      <span class="stat-val orange">${Number.isFinite(confidence) ? confidence.toFixed(2) : escapeHtml(t("card.stat.na"))}</span>
       <span class="stat-label">${escapeHtml(t("card.stat.confidence"))}</span>
     </div>
     <div class="stat stat--agg">
-      <span class="stat-val">${aggMeterHtml(ar, { size: "m" })}</span>
+      <span class="stat-val">${aggMeterHtml(aggression, { size: "m" })}</span>
       <span class="stat-label">${escapeHtml(t("card.stat.aggression"))}</span>
     </div>
     <div class="stat">
       <span class="stat-val">${escapeHtml(agePretty)}</span>
-      <span class="stat-label">${escapeHtml(t("card.stat.updated"))}</span>
+      <span class="stat-label">${escapeHtml(t("card.stat.lastMatch"))}</span>
     </div>
   `;
   frag.appendChild(statRow);
   return frag;
 }
 
-/** The "top opening zones" card, or null when there are no zones. */
 export function renderTopZones(profile: PlayerMapProfileResponse): HTMLElement | null {
   const zones = extractZones(profile.opening_top_zones);
   if (zones.length === 0) return null;
   const card = document.createElement("div");
   card.className = "insight-card";
+
   const maxFreq = Math.max(...zones.map((z) => z.frequency), 0.001);
   const zonesHtml = zones
     .slice(0, 5)
@@ -89,26 +75,23 @@ export function renderTopZones(profile: PlayerMapProfileResponse): HTMLElement |
 
 function extractZones(obj: Record<string, unknown>): ZoneFrequencyResponse[] {
   if (!obj || typeof obj !== "object") return [];
-  const top = (obj as { top?: unknown }).top;
-  if (Array.isArray(top)) {
-    return top.filter(isZoneEntry);
-  }
-  // The seeded shape: { ct: [...], t: [...] }, flatten and dedupe by name.
-  const ct = (obj as { ct?: unknown }).ct;
-  const t = (obj as { t?: unknown }).t;
-  if (Array.isArray(ct) || Array.isArray(t)) {
+  const { top, ct, t: tZones } = obj;
+  if (Array.isArray(top)) return top.filter(isZoneEntry);
+  if (Array.isArray(ct) || Array.isArray(tZones)) {
     const all: ZoneFrequencyResponse[] = [];
     if (Array.isArray(ct)) all.push(...ct.filter(isZoneEntry));
-    if (Array.isArray(t)) all.push(...t.filter(isZoneEntry));
+    if (Array.isArray(tZones)) all.push(...tZones.filter(isZoneEntry));
     return all.sort((a, b) => b.frequency - a.frequency);
   }
-  // Fallback: dict of name -> {frequency, count}
   const out: ZoneFrequencyResponse[] = [];
   for (const [name, val] of Object.entries(obj)) {
     if (typeof val === "number") {
       out.push({ name, frequency: val, count: 0 });
     } else if (val && typeof val === "object" && "frequency" in val) {
-      const v = val as { frequency: number; count?: number };
+      const v = val as {
+        frequency: number;
+        count?: number;
+      };
       out.push({ name, frequency: v.frequency, count: v.count ?? 0 });
     }
   }
@@ -122,18 +105,4 @@ function isZoneEntry(v: unknown): v is ZoneFrequencyResponse {
     typeof (v as ZoneFrequencyResponse).name === "string" &&
     typeof (v as ZoneFrequencyResponse).frequency === "number"
   );
-}
-
-function formatRelativeTime(iso: string | null | undefined): string {
-  if (!iso) return "—";
-  const t = new Date(iso).getTime();
-  if (!Number.isFinite(t)) return "—";
-  const diff = Math.max(0, Date.now() - t);
-  const m = Math.floor(diff / 60000);
-  if (m < 1) return "now";
-  if (m < 60) return `${m}m`;
-  const h = Math.floor(m / 60);
-  if (h < 24) return `${h}h`;
-  const d = Math.floor(h / 24);
-  return `${d}d`;
 }

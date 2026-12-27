@@ -1,11 +1,3 @@
-// Synchronous, dependency-free i18n runtime for the extension UI.
-//
-// `t(key, params?)` reads the module-level `current` language and returns a
-// finished string, renders never await a promise. `current` starts at
-// SOURCE_LANGUAGE (ru) so pure renderers keep producing the source strings
-// until a content entry point calls setLanguage() from the stored/auto-detected
-// language (see content/shared/language-gate.ts).
-
 import {
   FALLBACK_LANGUAGE,
   isLanguageCode,
@@ -15,54 +7,72 @@ import {
 } from "./registry";
 import { ru } from "./dictionaries/ru";
 import { en } from "./dictionaries/en";
+import { cs } from "./dictionaries/cs";
+import { de } from "./dictionaries/de";
+import { es } from "./dictionaries/es";
+import { fr } from "./dictionaries/fr";
+import { it } from "./dictionaries/it";
+import { nl } from "./dictionaries/nl";
+import { pl } from "./dictionaries/pl";
+import { ptBR } from "./dictionaries/pt-br";
+import { sv } from "./dictionaries/sv";
+import { tr } from "./dictionaries/tr";
+import { uk } from "./dictionaries/uk";
+import { vi } from "./dictionaries/vi";
+import { zhCN } from "./dictionaries/zh-cn";
 import type { MessageKey } from "./keys";
 
-/** Plural variants keyed by the CLDR plural category (one/few/many/other/…). */
 export type PluralForms = Partial<Record<Intl.LDMLPluralRule, string>>;
 
-/** A dictionary value: a flat string, or a set of plural forms selected by `n`. */
 export type Message = string | PluralForms;
+export const DICTIONARIES: Record<LanguageCode, Record<MessageKey, Message>> = {
+  cs,
+  de,
+  en,
+  es,
+  fr,
+  it,
+  nl,
+  pl,
+  "pt-BR": ptBR,
+  ru,
+  sv,
+  tr,
+  uk,
+  vi,
+  "zh-CN": zhCN,
+};
 
-const DICTIONARIES: Record<LanguageCode, Record<MessageKey, Message>> = { ru, en };
-
-/** Active language. Module-scoped so `t()` stays synchronous. */
 let current: LanguageCode = SOURCE_LANGUAGE;
 
 export function getLanguage(): LanguageCode {
   return current;
 }
 
-/** Switch the active language. No-op when `code` is not a registered code. */
 export function setLanguage(code: LanguageCode): void {
   if (isLanguageCode(code)) current = code;
 }
 
-/**
- * Best-effort language from the browser: the first `navigator.languages` (or
- * `navigator.language`) tag whose prefix matches a registry code, else the
- * auto-detection fallback. The "ru-* → ru, else en" rule falls out of the
- * `[ru, en]` registry automatically; adding `de` makes `de-*` resolve on its own.
- */
+function primarySubtag(tag: string): string {
+  return tag.toLowerCase().replace(/_/g, "-").split("-")[0] ?? "";
+}
+
 export function detectLanguage(): LanguageCode {
   const nav = typeof navigator !== "undefined" ? navigator : undefined;
   const tags =
-    nav?.languages && nav.languages.length > 0
-      ? nav.languages
-      : nav?.language
-        ? [nav.language]
-        : [];
+    nav?.languages && nav.languages.length > 0 ? nav.languages : nav?.language ? [nav.language] : [];
   for (const tag of tags) {
-    const lower = String(tag).toLowerCase();
-    const hit = LANGUAGES.find((l) => lower.startsWith(l.code));
+    const lower = String(tag).toLowerCase().replace(/_/g, "-");
+    const exact = LANGUAGES.find((l) => l.code.toLowerCase() === lower);
+    if (exact) return exact.code;
+    const base = primarySubtag(lower);
+    if (!base) continue;
+    const hit = LANGUAGES.find((l) => primarySubtag(l.code) === base);
     if (hit) return hit.code;
   }
   return FALLBACK_LANGUAGE;
 }
 
-/**
- * Resolve a stored settings value into an effective language: a valid stored
- * code wins; anything else (undefined = "auto") falls back to auto-detection.
- */
 export function resolveLanguage(stored: unknown): LanguageCode {
   return isLanguageCode(stored) ? stored : detectLanguage();
 }
@@ -72,19 +82,14 @@ function pickPlural(forms: PluralForms, lang: LanguageCode, n: number): string |
   return forms[rule] ?? forms.other;
 }
 
-/** Raw (un-interpolated) message for a key, walking current → source → key. */
 function rawMessage(key: MessageKey, n: number): string {
-  const order: LanguageCode[] =
-    current === SOURCE_LANGUAGE ? [current] : [current, SOURCE_LANGUAGE];
+  const order: LanguageCode[] = current === SOURCE_LANGUAGE ? [current] : [current, SOURCE_LANGUAGE];
   for (const lang of order) {
     const msg = DICTIONARIES[lang][key];
     if (msg === undefined) continue;
     if (typeof msg === "string") return msg;
     const picked = pickPlural(msg, lang, n);
     if (picked !== undefined) return picked;
-  }
-  if (import.meta.env?.DEV) {
-    console.warn(`[prefire] missing i18n key: ${String(key)}`);
   }
   return String(key);
 }
@@ -97,11 +102,6 @@ function interpolate(text: string, params?: Record<string, string | number>): st
   });
 }
 
-/**
- * Translate `key` in the active language. `{name}` placeholders are filled from
- * `params`; a plural message is selected via `Intl.PluralRules(current)` on
- * `params.n` (fallback `other` → source language → the key itself).
- */
 export function t(key: MessageKey, params?: Record<string, string | number>): string {
   const n = Number(params?.n ?? 0);
   return interpolate(rawMessage(key, n), params);
